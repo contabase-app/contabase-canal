@@ -649,6 +649,118 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
   margin-top: 24px;
 }
 
+.lp-install-compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.lp-install-compact-main,
+.lp-install-compact-side {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.lp-install-compact-main > p {
+  max-width: 58ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+}
+
+.lp-install-compact-main > .lp-install-lede {
+  margin-top: 16px;
+}
+
+.lp-install-points {
+  display: grid;
+  gap: 9px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-install-points li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.lp-install-points .lp-icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--accent-strong);
+}
+
+.lp-install-compact-main .code-block {
+  margin-top: 20px;
+}
+
+.lp-install-compact-main .hero-actions {
+  margin-top: 22px;
+}
+
+.lp-install-compact-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lp-install-compact-side h3,
+.lp-install-compact-side > p {
+  width: 100%;
+}
+
+.lp-install-compact-side h3 {
+  margin-bottom: 6px;
+  font-size: 0.9375rem;
+}
+
+.lp-install-compact-side > p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.lp-install-compact-side .lp-hw-table-wrap {
+  width: 100%;
+}
+
+.lp-install-compact-side .lp-hw-table {
+  font-size: 0.8rem;
+}
+
+.lp-install-compact-side .lp-hw-table th,
+.lp-install-compact-side .lp-hw-table td {
+  padding: 8px 6px;
+}
+
+.lp-install-compact-side .lp-hw-note {
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+}
+
+.lp-install-compact-side .lp-hw-link {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 980px) {
+  .lp-install-compact {
+    grid-template-columns: 1fr;
+  }
+}
+
 [data-beta-pinned][hidden] + .lp-pinned-note {
   display: none;
 }
@@ -741,6 +853,20 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
   width: 14px;
   height: 14px;
   color: var(--accent-strong);
+}
+
+.lp-status-badge--version {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.lp-version-chip {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .lp-stable-soon h3 {

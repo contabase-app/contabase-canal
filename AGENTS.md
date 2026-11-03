@@ -2,8 +2,8 @@
 
 ## Propósito
 Repositório estático do canal público de instalação do ContaBase.
-Servido via Cloudflare Pages em `get-contabase.pages.dev`.
-Domínio futuro: `get.contabase.net`.
+Servido via Cloudflare Pages em `contabase.pages.dev`.
+`get-contabase.pages.dev` permanece como domínio legado de compatibilidade até a migração controlada ser concluída.
 
 ## Regras de Canal
 
@@ -25,9 +25,10 @@ Domínio futuro: `get.contabase.net`.
 
 ### Script de instalação real
 - Código real de instalação está no repositório `contabase-app/contabase` (público).
-- `install.sh` deste canal baixa o `install.sh` real da tag correspondente e executa localmente.
-- O caminho é: `https://raw.githubusercontent.com/contabase-app/contabase/<VERSAO>/scripts/install.sh`
+- O bootstrap deste canal baixa o motor compartilhado de `/bootstrap/` e delega a instalação ao helper da tag correspondente.
+- O caminho do helper real é: `https://raw.githubusercontent.com/contabase-app/contabase/<VERSAO>/scripts/install.sh`
 - Nunca incorporar lógica de instalação real aqui.
+- O snapshot do motor em `public/bootstrap/` é gerado/validado por `scripts/bootstrap/generate.py`; os wrappers `public/install.sh` e `public/beta/install.sh` são gerados a partir de `scripts/bootstrap/entry.sh.in`.
 
 ### Proibições
 - Nunca apontar instalação para branch.
@@ -43,8 +44,20 @@ Domínio futuro: `get.contabase.net`.
 4. GitHub Actions podem ser adicionados no futuro para automação.
 
 ### Domínios
-- `get-contabase.pages.dev` é provisório.
-- `get.contabase.net` será o domínio definitivo.
+- `contabase.pages.dev` é o domínio público ativo.
+- `get-contabase.pages.dev` é o domínio legado, mantido operacional por compatibilidade até que os redirecionamentos e a entrega do novo projeto sejam verificados.
+- Não remover, renomear ou quebrar o projeto Pages antigo sem um plano de redirecionamento aprovado.
+- O plano e o inventário de referências ficam em `docs/dominio-migracao.md`.
+- A URL ativa dos comandos e a URL legada são separadas em `public/assets/site-config.js`; não faça substituições globais cegas.
+
+### Central de instalação `/setup`
+- `public/setup/index.html` é a central estática de métodos (guiado, Docker Compose manual, Release/systemd e Source legado).
+- A versão, a data de publicação, o nome do canal e o nome da próxima versão vêm de `/channels/beta.json`; o canal Stable usa `/channels/stable.json`. Não use fallback silencioso para uma versão antiga.
+- Ao publicar uma nova versão, atualize apenas o manifesto do canal (versão, data, `next_display_name` e `notes_url`). Os textos e comandos da landing page são atualizados pelo navegador.
+- O configurador Docker não envia dados a terceiros e não gera segredos no navegador.
+- A geração de secrets é um comando local em Python, copiado da página e executado no servidor.
+- A preparação da próxima versão é apenas textual e visual; não a apresente como publicada na versão atual.
+- Testes locais: `python3 -m unittest discover -s tests/setup -v` e o teste de navegador descrito em `tests/setup/README.md`.
 
 ### Scripts deste repositório
 - `public/install.sh` — bootstrap do canal recomendado.
@@ -61,7 +74,7 @@ Esta seção é operacional. Ela documenta a demonstração navegável da seçã
 ### Última atualização
 
 - Commit de origem: `a64d70c3b7f59fb97e628ea03e0141f0aa039050` (`style: refine transaction cards, bank logos and mobile swipe hints`).
-- Versão lida de `VERSION`: `v1.0.0-beta.7`.
+- Versão lida de `VERSION` na geração da demonstração (consultar o commit de origem).
 - Mês de referência: `2026-11`.
 - Telas publicadas: **8** (Painel, Lançamentos, Contas, Cartões, Faturas, Metas e Reservas, Relatórios, Multiusuário).
 - Capturas de fallback: **16** (8 telas × desktop/mobile).

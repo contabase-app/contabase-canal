@@ -1,5 +1,6 @@
 (function () {
   var root = document.documentElement;
+  var site = window.ContaBaseSite || { activeOrigin: "https://contabase.pages.dev" };
 
   function currentTheme() {
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -99,6 +100,8 @@
   var versionNodes = document.querySelectorAll("[data-beta-version]");
   var tagNodes = document.querySelectorAll("[data-beta-tag]");
   var dateNodes = document.querySelectorAll("[data-beta-date]");
+  var betaNameNodes = document.querySelectorAll("[data-beta-name]");
+  var nextNameNodes = document.querySelectorAll("[data-next-name]");
   var betaTabMetaNodes = document.querySelectorAll("[data-beta-tab-meta]");
   var statusNodes = document.querySelectorAll("[data-beta-status]");
   var statusTextNodes = document.querySelectorAll("[data-beta-status-text]");
@@ -116,10 +119,6 @@
     statusTextNodes.forEach(function (node) {
       node.textContent = text;
     });
-  }
-
-  function isBetaTag(value) {
-    return typeof value === "string" && /^v\d+\.\d+\.\d+-beta\.\d+$/.test(value);
   }
 
   function formatReleaseDate(value) {
@@ -158,55 +157,70 @@
     });
   }
 
+  function setBetaUnavailable() {
+    versionNodes.forEach(function (node) {
+      node.textContent = "indisponível";
+    });
+    dateNodes.forEach(function (node) {
+      node.textContent = "data indisponível";
+    });
+    betaNameNodes.forEach(function (node) {
+      node.textContent = "Beta";
+    });
+    nextNameNodes.forEach(function (node) {
+      node.textContent = "próxima versão";
+    });
+    betaTabMetaNodes.forEach(function (node) {
+      node.textContent = "indisponível";
+    });
+    setBetaState("Não foi possível validar o canal Beta agora. Consulte as Releases para ver a versão publicada.", "error");
+    if (pinnedBlock) pinnedBlock.hidden = true;
+    if (pinnedCopy) pinnedCopy.disabled = true;
+    resetTagLinks();
+  }
+
   if (versionNodes.length || pinnedBlock) {
-    fetch("/channels/beta.json", { cache: "no-store", credentials: "same-origin" })
-      .then(function (response) {
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.json();
-      })
-      .then(function (manifest) {
-        var version = manifest && manifest.version;
-        if (!isBetaTag(version)) throw new Error("Versão beta inválida no manifest.");
-        var dateLabel = formatReleaseDate(manifest && manifest.published_at);
-        versionNodes.forEach(function (node) {
-          node.textContent = version;
-        });
-        tagNodes.forEach(function (node) {
-          node.textContent = version;
-        });
-        dateNodes.forEach(function (node) {
-          node.textContent = dateLabel;
-        });
-        betaTabMetaNodes.forEach(function (node) {
-          node.textContent = version + " · " + dateLabel;
-        });
-        setBetaState("Canal consultado agora.", "ready");
-        if (pinnedBlock) pinnedBlock.hidden = false;
-        if (pinnedCode) {
-          pinnedCode.textContent = "curl -fsSLo /tmp/contabase-install.sh https://get-contabase.pages.dev/beta/install.sh && CONTABASE_VERSION=" + version + " bash /tmp/contabase-install.sh";
-        }
-        if (pinnedCopy) pinnedCopy.disabled = false;
-        setTagLinks(version);
-      })
-      .catch(function () {
-        versionNodes.forEach(function (node) {
-          node.textContent = "indisponível";
-        });
-        dateNodes.forEach(function (node) {
-          node.textContent = "data indisponível";
-        });
-        betaTabMetaNodes.forEach(function (node) {
-          node.textContent = "indisponível";
-        });
-        setBetaState("Não foi possível consultar o canal Beta agora. Consulte as Releases para ver a versão publicada.", "error");
-        if (pinnedBlock) pinnedBlock.hidden = true;
-        if (pinnedCopy) pinnedCopy.disabled = true;
-        resetTagLinks();
-      });
+    if (!window.ContaBaseChannel) {
+      setBetaUnavailable();
+    } else {
+      window.ContaBaseChannel.load()
+        .then(function (result) {
+          var version = result.version;
+          var dateLabel = result.dateLabel;
+          versionNodes.forEach(function (node) {
+            node.textContent = version;
+          });
+          tagNodes.forEach(function (node) {
+            node.textContent = version;
+          });
+          dateNodes.forEach(function (node) {
+            node.textContent = dateLabel;
+          });
+          betaNameNodes.forEach(function (node) {
+            node.textContent = result.displayName;
+          });
+          nextNameNodes.forEach(function (node) {
+            node.textContent = result.nextDisplayName;
+          });
+          betaTabMetaNodes.forEach(function (node) {
+            node.textContent = version + " · " + dateLabel;
+          });
+          setBetaState("Canal consultado agora.", "ready");
+          if (pinnedBlock) pinnedBlock.hidden = false;
+          if (pinnedCode) {
+            pinnedCode.textContent = "curl -fsSLo /tmp/contabase-install.sh " + site.activeOrigin +
+              "/beta/install.sh && CONTABASE_VERSION=" + version + " bash /tmp/contabase-install.sh";
+          }
+          if (pinnedCopy) pinnedCopy.disabled = false;
+          setTagLinks(version);
+        })
+        .catch(setBetaUnavailable);
+    }
   }
 
   var stableVersionNodes = document.querySelectorAll("[data-stable-version]");
   var stableDateNodes = document.querySelectorAll("[data-stable-date]");
+  var stableNameNodes = document.querySelectorAll("[data-stable-name]");
   var stableStatusNodes = document.querySelectorAll("[data-stable-status]");
   var stableHeroStatusNodes = document.querySelectorAll("[data-stable-hero-status]");
   var stableTabMetaNodes = document.querySelectorAll("[data-stable-tab-meta]");
@@ -220,13 +234,16 @@
     return typeof value === "string" && /^v\d+\.\d+\.\d+$/.test(value);
   }
 
-  if (stableVersionNodes.length || stableSoon || stableReady) {
-    fetch("/channels/stable.json", { cache: "no-store", credentials: "same-origin" })
+  if (stableVersionNodes.length || stableNameNodes.length || stableHeroStatusNodes.length || stableSoon || stableReady) {
+    fetch(site.stableManifest || "/channels/stable.json", { cache: "no-store", credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
       })
       .then(function (manifest) {
+        if (!manifest || manifest.schema_version !== 1 || manifest.channel !== "stable" || manifest.release_type !== "stable") {
+          throw new Error("Manifesto Stable inválido.");
+        }
         var version = manifest && manifest.version;
         var dateLabel = formatReleaseDate(manifest && manifest.published_at);
         if (isStableTag(version)) {
@@ -235,6 +252,11 @@
           });
           stableDateNodes.forEach(function (node) {
             node.textContent = dateLabel;
+          });
+          stableNameNodes.forEach(function (node) {
+            node.textContent = typeof manifest.display_name === "string" && manifest.display_name.trim()
+              ? manifest.display_name.trim()
+              : "Stable";
           });
           stableTabMetaNodes.forEach(function (node) {
             node.textContent = version + " · " + dateLabel;
@@ -248,7 +270,7 @@
           if (stableSoon) stableSoon.hidden = true;
           if (stableReady) stableReady.hidden = false;
           if (stableCode) {
-            stableCode.textContent = "curl -fsSLo /tmp/contabase-install.sh https://get-contabase.pages.dev/install.sh && CONTABASE_VERSION=" + version + " bash /tmp/contabase-install.sh";
+            stableCode.textContent = "curl -fsSLo /tmp/contabase-install.sh " + site.activeOrigin + "/install.sh && CONTABASE_VERSION=" + version + " bash /tmp/contabase-install.sh";
           }
           if (stableCopy) stableCopy.disabled = false;
           stableReleaseLinks.forEach(function (link) {
@@ -262,11 +284,19 @@
         stableDateNodes.forEach(function (node) {
           node.textContent = "sem data de publicação";
         });
+        stableNameNodes.forEach(function (node) {
+          node.textContent = typeof manifest.display_name === "string" && manifest.display_name.trim()
+            ? manifest.display_name.trim()
+            : "Stable";
+        });
         stableTabMetaNodes.forEach(function (node) {
           node.textContent = "Em preparação";
         });
         stableStatusNodes.forEach(function (node) {
           node.textContent = "Canal Stable ainda não publicado.";
+        });
+        stableHeroStatusNodes.forEach(function (node) {
+          node.textContent = "Canal Beta público. Ainda não existe release Stable pública.";
         });
         if (stableSoon) stableSoon.hidden = false;
         if (stableReady) stableReady.hidden = true;
@@ -278,10 +308,16 @@
         stableDateNodes.forEach(function (node) {
           node.textContent = "não foi possível consultar";
         });
+        stableNameNodes.forEach(function (node) {
+          node.textContent = "Stable";
+        });
         stableTabMetaNodes.forEach(function (node) {
           node.textContent = "indisponível";
         });
         stableStatusNodes.forEach(function (node) {
+          node.textContent = "Não foi possível consultar o canal Stable agora. Consulte as Releases.";
+        });
+        stableHeroStatusNodes.forEach(function (node) {
           node.textContent = "Não foi possível consultar o canal Stable agora. Consulte as Releases.";
         });
         if (stableSoon) stableSoon.hidden = false;
@@ -319,7 +355,10 @@
         if (bootstrapPanel) bootstrapPanel.setAttribute("aria-busy", "false");
       })
       .catch(function () {
-        setBootstrapError("Não foi possível carregar o bootstrap agora.\n\nAbra o arquivo original em https://get-contabase.pages.dev/beta/install.sh");
+        setBootstrapError("Não foi possível carregar o bootstrap agora.\n\nAbra o arquivo original em " + site.activeOrigin + "/beta/install.sh");
       });
   }
+
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 })();

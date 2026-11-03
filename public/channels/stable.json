@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
   "channel": "stable",
+  "display_name": "Stable",
+  "next_display_name": null,
   "version": null,
   "release_type": "stable",
   "published_at": null,
