@@ -5,7 +5,7 @@ umask 077
 command -v python3 >/dev/null || { printf '%s\n' 'Erro: Python 3.9+ é necessário; nenhuma dependência será instalada.' >&2; exit 1; }
 python3 -E -s -B -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { printf '%s\n' 'Erro: Python 3.9+ é necessário.' >&2; exit 1; }
 command -v curl >/dev/null || { printf '%s\n' 'Erro: curl é necessário.' >&2; exit 1; }
-CHANNEL_BASE="https://contabase.pages.dev"
+CHANNEL_BASE="https://get-contabase.pages.dev"
 temporary="$(mktemp -d "${TMPDIR:-/tmp}/contabase-entry.XXXXXX")"
 child=''
 cleanup() {
@@ -29,8 +29,8 @@ download() {
   python3 -E -s -B -c 'import hashlib,sys; sys.exit(0 if hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() == sys.argv[2] else 1)' "$temporary/$name" "$digest" \
     || { printf '%s\n' 'Erro: motor divergente do snapshot da entrada; tente novamente após alinhamento do canal.' >&2; exit 1; }
 }
-download contract.py 516145ed0a5b82a2214d1d72c9b14b6568667a79ebfffff2357ecc64c7c351ad
-download transport.py 9b0d862ec8119495c2199561eb6f7baa023948ea64bb238e535e98ce0e03f5f7
+download contract.py 17b6afb95dccd5b50db8e3ba1da73696358124d34240908c09f2c5f077de48f1
+download transport.py 6a5270f42451054935f99062d420d153897e17d107f1499da5619ff6a36d297e
 download engine.py 28e89df9ed61636f7e232951d5afce4ce57afab17d323d47bf51f13cfd2040c3
 python3 -E -s -B "$temporary/engine.py" --entry-channel stable "$@" <&0 &
 child=$!

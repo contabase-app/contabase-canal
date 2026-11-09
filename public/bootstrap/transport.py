@@ -16,7 +16,7 @@ import urllib.request
 
 import contract as c
 
-SITE = 'https://contabase.pages.dev'
+SITE = 'https://get-contabase.pages.dev'
 API = 'https://api.github.com/repos/contabase-app/contabase'
 REPO = 'https://github.com/contabase-app/contabase.git'
 RAW = 'https://raw.githubusercontent.com/contabase-app/contabase'
@@ -42,7 +42,7 @@ def allowed(url):
     c.require(p.scheme == 'https' and not p.username and not p.password
               and p.port in (None, 443) and not p.fragment, 'origem HTTPS não permitida')
     routes = {
-        'contabase.pages.dev': r'/channels/(?:beta|stable|releases-v1)\.json',
+        'get-contabase.pages.dev': r'/channels/(?:beta|stable|releases-v1)\.json',
         'api.github.com': r'/repos/contabase-app/contabase/(?:commits/[^/]+|releases/tags/[^/]+|tarball/[0-9a-f]{40})',
         'raw.githubusercontent.com': r'/contabase-app/contabase/[0-9a-f]{40}/scripts/(?:install-contabase-release\.sh|lib/contabase-bootstrap-adapter\.sh|lib/contabase-update-wrapper\.sh)',
         'github.com': r'/contabase-app/contabase/releases/download/[^/]+/(?:checksums\.txt|contabase-linux-(?:amd64|arm64)\.tar\.gz)',

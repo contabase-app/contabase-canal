@@ -41,13 +41,15 @@ def entry(version=VERSION):
             'published_at': '2000-01-01T00:00:00Z', 'state': 'homologated',
             'methods': {m: {a: dict(proof, **extra) for a in ('amd64', 'arm64')}
                         for m, extra in (('docker', {'index_sha256': 'c' * 64}),
-                                         ('release', {'checksums_sha256': 'd' * 64}), ('source', {}))}}
+                                         ('release', {'checksums_sha256': 'd' * 64}), ('source', {}))},
+            'updater_manifest_sha256': 'e' * 64}
 
 
 class FakeNetwork:
     def __init__(self, catalog=True):
         self.manifest = {'schema_version': 1, 'channel': 'beta', 'version': VERSION,
-                         'release_type': 'beta', 'published_at': '2000-01-01T00:00:00Z'}
+                         'release_type': 'beta', 'published_at': '2000-01-01T00:00:00Z',
+                         'commit': COMMIT, 'updater_manifest_sha256': 'e' * 64}
         self.catalog = {'schema_version': 1, 'releases': [entry(), entry('v2.3.0-beta.9')]} if catalog else None
         self.requests, self.payloads = [], {}
         self.release = {'tag_name': VERSION, 'draft': False, 'prerelease': True,
@@ -58,7 +60,11 @@ class FakeNetwork:
         if url == t.SITE + '/channels/beta.json':
             return copy.deepcopy(self.manifest)
         if url == t.SITE + '/channels/stable.json':
-            return dict(self.manifest, channel='stable', release_type='stable', version=None, published_at=None)
+            stable = dict(self.manifest, channel='stable', release_type='stable',
+                          version=None, published_at=None)
+            stable.pop('commit', None)
+            stable.pop('updater_manifest_sha256', None)
+            return stable
         if url == t.SITE + '/channels/releases-v1.json':
             if self.catalog is None:
                 raise t.Missing()
@@ -120,6 +126,21 @@ class WizardTests(unittest.TestCase):
         with redirect_stdout(output), redirect_stderr(output), patch.object(e, 'target_platform', return_value='arm64'):
             result = e.main(flags, self.net, console or e.Console(), self.probe, env or {})
         return result, output.getvalue()
+
+    def test_f3c_authenticated_manifest_and_catalog_are_consumed(self):
+        result, output = self.execute(self.flags('docker') + ['--plan'])
+        self.assertEqual(result, 0)
+        self.assertIn(VERSION, output)
+
+    def test_beta8_manifest_without_identity_is_rejected(self):
+        for missing in (('commit',), ('updater_manifest_sha256',),
+                        ('commit', 'updater_manifest_sha256')):
+            with self.subTest(missing=missing):
+                self.net = FakeNetwork()
+                for key in missing:
+                    del self.net.manifest[key]
+                with self.assertRaises(c.Rejected):
+                    self.execute(self.flags('docker') + ['--plan'])
 
     def test_dynamic_recommendation_and_frozen_version_in_summary(self):
         result, output = self.execute(self.flags() + ['--plan'])
@@ -661,12 +682,12 @@ class EntryAndTransportTests(unittest.TestCase):
         self.assertNotIn(SENTINEL, str(redirected.headers))
 
     def test_transport_rejects_arbitrary_origins_and_redirects(self):
-        for url in ('http://contabase.pages.dev/channels/beta.json', 'https://evil.example/install.sh',
+        for url in ('http://get-contabase.pages.dev/channels/beta.json', 'https://evil.example/install.sh',
                     'https://raw.githubusercontent.com/evil/repo/main/install.sh',
                     'https://github.com/contabase-app/contabase/branches/main',
-                    'https://contabase.pages.dev.evil.example/channels/beta.json',
-                    'https://user:secret@contabase.pages.dev/channels/beta.json',
-                    'https://get-contabase.pages.dev/channels/beta.json'):
+                    'https://get-contabase.pages.dev.evil.example/channels/beta.json',
+                    'https://user:secret@get-contabase.pages.dev/channels/beta.json',
+                    'https://contabase.pages.dev/channels/beta.json'):
             with self.subTest(url=url), self.assertRaises((c.Rejected, ValueError)):
                 t.allowed(url)
         request = urllib.request.Request(t.SITE + '/channels/beta.json')

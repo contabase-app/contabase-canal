@@ -5,7 +5,7 @@ umask 077
 command -v python3 >/dev/null || { printf '%s\n' 'Erro: Python 3.9+ é necessário; nenhuma dependência será instalada.' >&2; exit 1; }
 python3 -E -s -B -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { printf '%s\n' 'Erro: Python 3.9+ é necessário.' >&2; exit 1; }
 command -v curl >/dev/null || { printf '%s\n' 'Erro: curl é necessário.' >&2; exit 1; }
-CHANNEL_BASE="https://contabase.pages.dev"
+CHANNEL_BASE="https://get-contabase.pages.dev"
 temporary="$(mktemp -d "${TMPDIR:-/tmp}/contabase-entry.XXXXXX")"
 child=''
 cleanup() {

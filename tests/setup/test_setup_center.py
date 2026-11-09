@@ -144,10 +144,6 @@ class StaticContentTests(unittest.TestCase):
             PUBLIC / "assets" / "site.js",
             PUBLIC / "assets" / "setup.js",
             PUBLIC / "assets" / "channel.js",
-            PUBLIC / "install.sh",
-            PUBLIC / "beta" / "install.sh",
-            PUBLIC / "bootstrap" / "transport.py",
-            ROOT / "scripts" / "bootstrap" / "entry.sh.in",
             PUBLIC / "sitemap.xml",
             PUBLIC / "robots.txt",
         )
@@ -391,11 +387,11 @@ class TokenRemovalTests(unittest.TestCase):
 
 
 class BootstrapDomainTests(unittest.TestCase):
-    def test_generated_wrappers_use_new_domain_and_checksums(self):
+    def test_generated_wrappers_use_machine_origin_and_checksums(self):
         for name in ("install.sh", "beta/install.sh"):
             text = read(PUBLIC / name)
-            self.assertIn('CHANNEL_BASE="https://contabase.pages.dev"', text)
-            self.assertNotIn("get-contabase.pages.dev", text)
+            self.assertIn('CHANNEL_BASE="https://get-contabase.pages.dev"', text)
+            self.assertNotIn("https://contabase.pages.dev", text)
             self.assertIn('"$CHANNEL_BASE/bootstrap/$name"', text)
             self.assertRegex(text, r"download contract\.py [0-9a-f]{64}")
             self.assertRegex(text, r"download transport\.py [0-9a-f]{64}")
@@ -411,11 +407,11 @@ class BootstrapDomainTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_transport_allows_only_new_public_origin(self):
+    def test_transport_allows_only_machine_origin(self):
         text = read(PUBLIC / "bootstrap" / "transport.py")
-        self.assertIn("SITE = 'https://contabase.pages.dev'", text)
-        self.assertIn("'contabase.pages.dev':", text)
-        self.assertNotIn("'get-contabase.pages.dev':", text)
+        self.assertIn("SITE = 'https://get-contabase.pages.dev'", text)
+        self.assertIn("'get-contabase.pages.dev':", text)
+        self.assertNotIn("'contabase.pages.dev':", text)
 
 
 if __name__ == "__main__":

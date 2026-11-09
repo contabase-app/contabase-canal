@@ -45,6 +45,13 @@ def channel_for(value):
     return 'beta' if '-beta.' in value else 'stable'
 
 
+AUTHENTICATED_FROM = version('v1.0.0-beta.8')
+
+
+def requires_identity(value):
+    return version(value) >= AUTHENTICATED_FROM
+
+
 def timestamp(value):
     require(isinstance(value, str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', value), 'timestamp')
     try:
@@ -63,11 +70,23 @@ def manifest(data):
     channel = data.get('channel')
     require(channel in ('beta', 'stable') and data.get('release_type') == channel, 'channel')
     require('version' in data and 'published_at' in data, 'manifest fields')
+    identity = ('commit', 'updater_manifest_sha256')
     if data['version'] is None:
         require(channel == 'stable' and data['published_at'] is None, 'unavailable channel')
+        require(not any(key in data for key in identity), 'unavailable channel identity')
     else:
         require(channel_for(data['version']) == channel, 'version outside channel')
         timestamp(data['published_at'])
+        # Legacy manifests before Beta 8 may omit the authenticated updater
+        # identity. Beta 8 and later require both fields, regardless of the
+        # checkout's current VERSION.
+        if requires_identity(data['version']):
+            require(all(key in data for key in identity), 'updater identity required')
+        require(any(key in data for key in identity) == all(key in data for key in identity),
+                'updater identity fields')
+        if 'commit' in data:
+            digest(data['commit'], 40)
+            digest(data['updater_manifest_sha256'])
     return data
 
 
@@ -76,14 +95,19 @@ def catalog(data):
     require(type(data['schema_version']) is int and data['schema_version'] == 1, 'schema')
     require(isinstance(data['releases'], list) and len(data['releases']) <= 1000, 'releases')
     seen = set()
+    fields = {'version', 'channel', 'commit', 'published_at', 'state', 'methods'}
     for entry in data['releases']:
-        require(isinstance(entry, dict) and set(entry) == {
-            'version', 'channel', 'commit', 'published_at', 'state', 'methods'}, 'entry fields')
+        require(isinstance(entry, dict) and set(entry) in (
+            fields, fields | {'updater_manifest_sha256'}), 'entry fields')
         require(channel_for(entry['version']) == entry['channel'], 'entry channel')
         require(entry['version'] not in seen, 'duplicate version')
         seen.add(entry['version'])
         digest(entry['commit'], 40)
         timestamp(entry['published_at'])
+        if requires_identity(entry['version']):
+            require('updater_manifest_sha256' in entry, 'updater identity required')
+        if 'updater_manifest_sha256' in entry:
+            digest(entry['updater_manifest_sha256'])
         require(entry['state'] in ('published', 'homologated', 'withdrawn'), 'state')
         methods = entry['methods']
         require(isinstance(methods, dict) and bool(methods) and set(methods) <= {'docker', 'release', 'source'}, 'methods')
