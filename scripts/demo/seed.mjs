@@ -239,34 +239,6 @@ export async function seedDemo({ base, dbPath, statePath, reference, email, pass
       });
       check("limite " + limit.category, result);
     }
-    for (const box of data.boxes) {
-      result = await postForm("/metas/caixinha", {
-        box_id: "",
-        tipo: "EXPENSE",
-        name: box.name,
-        category_id: "",
-        target_amount: box.target,
-        monthly_recharge: box.monthly,
-        target_month: `${reference.targetYear}-${box.targetMonth}`,
-        monthly_yield_rate: "0",
-        icon_key: box.icon,
-      });
-      check("reserva " + box.name, result);
-    }
-    const boxRows = q("select id, name from boxes");
-    for (const box of data.boxes) {
-      const row = boxRows.find((item) => item.name === box.name);
-      if (!row) throw new Error("reserva não encontrada: " + box.name);
-      for (const amount of box.contributions) {
-        result = await postForm("/metas/caixinha/aporte", {
-          box_id: row.id,
-          amount,
-          _from_sheet: "0",
-          note: "Aporte mensal programado",
-        });
-        if (result.status !== 200) throw new Error("aporte falhou: " + box.name);
-      }
-    }
 
     result = await postForm("/admin/reautenticar", { current_password: password, return_to: "/admin/usuarios" });
     if (result.status !== 200) throw new Error("reautenticação de usuários falhou");
@@ -309,7 +281,6 @@ export async function seedDemo({ base, dbPath, statePath, reference, email, pass
       transactions: txOk,
       paidInvoices: invoiceRows.length,
       limits: data.limits.length,
-      boxes: data.boxes.length,
       users: q("select count(*) as c from users")[0]?.c || 0,
     };
     log(`dados sintéticos prontos: ${JSON.stringify(summary)}`);

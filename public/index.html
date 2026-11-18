@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="/assets/demo-preview.css">
   <script src="/assets/site-config.js" defer></script>
   <script src="/assets/channel.js" defer></script>
+  <script src="/assets/github-stars.js" defer></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/landing.js" defer></script>
 </head>
@@ -54,6 +55,7 @@
 
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="lp-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+    <symbol id="lp-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9L12 2.6z"/></symbol>
     <symbol id="lp-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
     <symbol id="lp-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
     <symbol id="lp-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M4 8h16"/><path d="M8 8l-3 5.2a3 3 0 0 0 6 0L8 8zM16 8l-3 5.2a3 3 0 0 0 6 0L16 8z"/></symbol>
@@ -72,6 +74,7 @@
     <symbol id="lp-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-6.5 6.5"/></symbol>
     <symbol id="lp-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
     <symbol id="lp-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="lp-heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5.2 5.2 0 0 0-7.4 0L12 7.2l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 22l8.8-8.8a5.2 5.2 0 0 0 0-7.4z"/></symbol>
     <symbol id="lp-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="lp-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"/></symbol>
     <symbol id="lp-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v4.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/></symbol>
@@ -88,17 +91,24 @@
         <nav class="desktop-nav" aria-label="Principal">
           <a href="#recursos">Recursos</a>
           <a href="#telas">Telas</a>
-          <a href="#instalacao">Instalação</a>
           <a href="#transparencia">Transparência</a>
           <a href="#ajuda">Ajuda</a>
+          <a class="nav-support" href="/apoiar" data-track="Click Header - Apoiar">
+            <svg class="lp-icon" aria-hidden="true"><use href="#lp-heart"/></svg>
+            Apoiar
+          </a>
         </nav>
 
-        <a class="button button--secondary lp-header-github" href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub">
+        <a class="button button--secondary lp-header-github" href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub" data-github-link>
           <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
           GitHub
+          <span class="lp-stars" data-github-stars hidden aria-hidden="true">
+            <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-star"/></svg>
+            <span data-github-stars-count></span>
+          </span>
         </a>
 
-        <a class="button button--primary lp-header-install" href="#instalacao" data-track="Click Header - Instalar">
+        <a class="button button--primary lp-header-install" href="/setup" data-track="Click Header - Instalar">
           <svg class="lp-icon" aria-hidden="true"><use href="#lp-download"/></svg>
           Instalar
         </a>
@@ -118,12 +128,23 @@
           <nav class="mobile-nav" aria-label="Menu móvel">
             <a href="#recursos">Recursos</a>
             <a href="#telas">Telas</a>
-            <a href="#instalacao">Instalação</a>
             <a href="#transparencia">Transparência</a>
             <a href="#ajuda">Ajuda</a>
-            <a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub">
+            <a class="nav-support" href="/apoiar" data-track="Click Mobile Menu - Apoiar">
+              <svg class="lp-icon" aria-hidden="true"><use href="#lp-heart"/></svg>
+              Apoiar
+            </a>
+            <a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub" data-github-link>
               <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
               GitHub
+              <span class="lp-stars" data-github-stars hidden aria-hidden="true">
+                <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-star"/></svg>
+                <span data-github-stars-count></span>
+              </span>
+            </a>
+            <a href="/setup" data-track="Click Mobile Menu - Instalar">
+              <svg class="lp-icon" aria-hidden="true"><use href="#lp-download"/></svg>
+              Instalar
             </a>
           </nav>
         </details>
@@ -134,7 +155,7 @@
   <main id="conteudo">
     <section class="hero lp-hero" id="top" aria-labelledby="hero-title">
       <div class="wrap lp-hero-grid">
-        <div>
+        <div data-reveal>
           <h1 id="hero-title">Controle suas finanças.<br><span class="lp-h1-accent">Sem entregar seus dados.</span></h1>
 
           <p class="hero-sub">O ContaBase organiza as contas da sua casa e do seu negócio: receitas, despesas, orçamentos e relatórios, rodando no seu próprio servidor. Os dados do app ficam na sua instalação, sem telemetria ou envio para terceiros, e o código é aberto para auditoria.</p>
@@ -144,24 +165,6 @@
               <svg class="lp-icon" aria-hidden="true"><use href="#lp-download"/></svg>
               Ver como instalar
             </a>
-            <a class="button button--secondary" href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Hero - Ver Projeto">
-              <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
-              Ver o projeto
-            </a>
-          </div>
-
-          <p class="hero-status"><span data-stable-hero-status aria-live="polite">Canal Beta público. Ainda não existe release Stable pública.</span> <a href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer" data-track="Click Hero - Ver Releases">Ver releases</a>.</p>
-
-          <div class="lp-quick">
-            <p class="lp-quick-label"><svg class="lp-icon" aria-hidden="true"><use href="#lp-terminal"/></svg> Instalação rápida</p>
-            <div class="cmd" data-copy-name="Instalação Rápida">
-              <code id="heroCmd">curl -fsSLo /tmp/contabase-install.sh https://contabase.pages.dev/beta/install.sh &amp;&amp; bash /tmp/contabase-install.sh</code>
-              <button class="copy-button" type="button" data-copy-target="heroCmd" data-track="Click Install - Instalação Rápida">
-                <span data-copy-label>Copiar</span>
-                <span class="sr-only" data-copy-status aria-live="polite"></span>
-              </button>
-            </div>
-            <p class="lp-quick-note">Se não estiver como root, use <code>sudo bash /tmp/contabase-install.sh</code>.</p>
           </div>
 
           <p class="lp-meta">
@@ -171,27 +174,27 @@
           </p>
         </div>
 
-        <aside class="lp-vault" aria-label="O que roda no seu servidor">
+        <aside class="lp-vault" aria-label="O que roda no seu servidor" data-reveal data-reveal-delay="1">
           <div class="lp-vault-head">
             <img class="lp-vault-mark" src="/assets/branding/logo-mark.png" width="48" height="48" alt="" fetchpriority="high" decoding="async">
             <p class="lp-vault-kicker">Arquitetura</p>
           </div>
-          <p class="lp-vault-title">O cofre fica no seu servidor.</p>
+          <p class="lp-vault-title">O cofre fica <span class="lp-nowrap">no servidor.</span></p>
           <ol class="lp-stack">
             <li>
               <span class="lp-stack-index" aria-hidden="true">01</span>
               <span class="lp-stack-label">Navegador e PWA</span>
-              <span class="lp-stack-note">Acesso por HTTP ou HTTPS</span>
+              <span class="lp-stack-note">HTMX e Tailwind: interface leve e instalável</span>
             </li>
             <li>
               <span class="lp-stack-index" aria-hidden="true">02</span>
-              <span class="lp-stack-label">ContaBase</span>
-              <span class="lp-stack-note">Aplicação Go e interface web</span>
+              <span class="lp-stack-label">Aplicação em Go</span>
+              <span class="lp-stack-note">Páginas renderizadas no servidor, sem nuvem</span>
             </li>
             <li>
               <span class="lp-stack-index" aria-hidden="true">03</span>
-              <span class="lp-stack-label">SQLite, uploads e backups</span>
-              <span class="lp-stack-note">Pastas no disco que você administra</span>
+              <span class="lp-stack-label">SQLite no disco</span>
+              <span class="lp-stack-note">Um arquivo de banco, com uploads e backups seus</span>
             </li>
           </ol>
           <p class="lp-vault-foot">O app não envia telemetria. Sem conta em nuvem. Licença AGPL-3.0.</p>
@@ -201,7 +204,7 @@
 
     <section class="lp-trust" aria-label="Princípios da instalação">
       <div class="wrap">
-        <div class="lp-trust-grid">
+        <div class="lp-trust-grid" data-reveal="fade">
           <div class="lp-trust-item">
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-lock"/></svg>
             <div><strong>Privacidade por padrão</strong><span>O app não envia telemetria</span></div>
@@ -224,15 +227,15 @@
 
     <section class="section" id="recursos" aria-labelledby="recursos-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Recursos</p>
+            <p class="kicker">O que o app faz</p>
             <h2 id="recursos-title">Feito para a vida real: casa, família e negócio</h2>
           </div>
           <p class="section-lede">Uma base única de contas e categorias que serve tanto para o orçamento doméstico quanto para o fluxo de caixa de uma pequena empresa, sem planilhas paralelas.</p>
         </div>
 
-        <div class="lp-feature-lead">
+        <div class="lp-feature-lead" data-reveal>
           <div>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-shield"/></svg>
             <h3>Privacidade em primeiro lugar</h3>
@@ -246,32 +249,32 @@
         </div>
 
         <div class="lp-feature-grid">
-          <article class="lp-feature">
+          <article class="lp-feature" data-reveal>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-wallet"/></svg>
             <h3>Contas e transações</h3>
             <p>Receitas, despesas e transferências entre contas, com categorias e conciliação mensal.</p>
           </article>
-          <article class="lp-feature">
+          <article class="lp-feature" data-reveal>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-chart"/></svg>
             <h3>Orçamentos que funcionam</h3>
             <p>Defina limites por categoria e acompanhe o quanto já foi gasto antes do mês acabar.</p>
           </article>
-          <article class="lp-feature">
+          <article class="lp-feature" data-reveal>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-users"/></svg>
             <h3>Família e multiusuário</h3>
             <p>Cada pessoa com seu acesso, permissões separadas e uma visão consolidada do orçamento da casa.</p>
           </article>
-          <article class="lp-feature">
+          <article class="lp-feature" data-reveal>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-cube"/></svg>
             <h3>Workspaces</h3>
             <p>Separe a vida pessoal e o negócio em ambientes Pessoal e Business, com dados e contexto próprios.</p>
           </article>
-          <article class="lp-feature">
+          <article class="lp-feature" data-reveal>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-building"/></svg>
             <h3>Para pequenas empresas</h3>
             <p>Fluxo de caixa, contas a pagar e receber, e relatórios gerenciais, sem a complexidade de um ERP.</p>
           </article>
-          <article class="lp-feature">
+          <article class="lp-feature" data-reveal>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-export"/></svg>
             <h3>Seus dados, exportáveis</h3>
             <p>Exportação do banco em <code>.db</code> e backup do diretório de dados. Sem prisão de dados.</p>
@@ -282,9 +285,9 @@
 
     <section class="section" id="telas" aria-labelledby="telas-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Telas do sistema</p>
+            <p class="kicker">Demonstração interativa</p>
             <h2 id="telas-title">Veja como é por dentro</h2>
           </div>
           <p class="section-lede">Demonstração parcial com dados fictícios: não é a versão completa e nem tudo funciona. Escolha desktop ou mobile e explore as telas.</p>
@@ -303,7 +306,7 @@
           </label>
         </div>
 
-        <div class="lp-demo-shell" data-demo-shell>
+        <div class="lp-demo-shell" data-demo-shell data-reveal="scale">
           <div class="lp-demo-browser" data-demo-desktop>
             <div class="lp-screen-bar">
               <span class="lp-screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -311,9 +314,9 @@
               <span class="lp-screen-tag" data-demo-tag>Painel</span>
             </div>
             <div class="lp-demo-browser-viewport" data-demo-desktop-viewport>
-              <iframe data-demo-frame="desktop" src="/demo/painel.html" title="Demonstração interativa do ContaBase" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
+              <iframe data-demo-frame="desktop" src="about:blank" title="Demonstração interativa do ContaBase" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
               <div class="lp-demo-fallback" data-demo-fallback="desktop" hidden>
-                <img src="/screenshots/desktop/painel.webp" alt="Captura de tela Painel na visão desktop do ContaBase" decoding="async">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="1440" height="2158" alt="Captura de tela Painel na visão desktop do ContaBase" decoding="async">
               </div>
             </div>
           </div>
@@ -323,7 +326,7 @@
               <div class="lp-demo-phone-viewport">
                 <iframe data-demo-frame="mobile" src="about:blank" title="Demonstração mobile do ContaBase" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
                 <div class="lp-demo-fallback" data-demo-fallback="mobile" hidden>
-                  <img src="/screenshots/mobile/painel.webp" alt="Captura de tela Painel na visão mobile do ContaBase" decoding="async">
+                  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="390" height="3650" alt="Captura de tela Painel na visão mobile do ContaBase" decoding="async">
                 </div>
               </div>
             </div>
@@ -346,21 +349,24 @@
 
     <section class="section" id="instalacao" aria-labelledby="instalacao-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Instalação</p>
+            <p class="kicker">Canal Beta</p>
             <h2 id="instalacao-title">Escolha o caminho de instalação.</h2>
           </div>
-          <p class="section-lede">Docker Compose manual e helpers da tag publicada têm guias próprios. O Bootstrap guiado só executa métodos admitidos por versão e arquitetura.</p>
+          <p class="section-lede">Instalador guiado, Docker Compose, binário da Release com systemd ou código-fonte: cada método tem um passo a passo próprio na central de instalação.</p>
         </div>
 
         <div class="lp-install-compact">
-          <div class="lp-install-compact-main">
+          <div class="lp-install-compact-main" data-reveal>
             <!-- Badge dinâmico: hoje lê o canal Beta. Ao promover Stable, troque data-beta-version por data-stable-version e o comando para /install.sh. -->
             <span class="lp-status-badge lp-status-badge--version">
               <svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg>
               Versão: <span class="lp-version-chip" data-beta-version>consultando...</span>
             </span>
+            <noscript>
+              <p class="field-note">A versão do canal é carregada pelo manifesto. Consulte as <a href="https://github.com/contabase-app/contabase/releases">Releases</a>.</p>
+            </noscript>
             <p class="lp-install-lede">Instale com menos etapas manuais: o instalador guiado verifica o ambiente, prepara a configuração e orienta o primeiro acesso.</p>
 
             <ul class="lp-install-points">
@@ -371,7 +377,7 @@
 
             <div class="code-block" data-copy-name="Instalação guiada Beta">
               <div class="code-head">
-                <span class="code-label">Comando oficial — canal Beta</span>
+                <span class="code-label">Comando oficial: canal Beta</span>
                 <button class="copy-button" type="button" data-copy-target="cmd-home-install" data-track="Click Install - Instalação Guiada">
                   <span data-copy-label>Copiar</span>
                   <span class="sr-only" data-copy-status aria-live="polite"></span>
@@ -384,7 +390,7 @@
             <div class="hero-actions">
               <a class="button button--primary" href="/setup" data-track="Click Install - Ver Todas as Formas">
                 <svg class="lp-icon" aria-hidden="true"><use href="#lp-cube"/></svg>
-                Ver todas as formas de instalação
+                Outros métodos de instalação
               </a>
               <a class="button button--secondary" href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer" data-track="Click Install - Releases">
                 <svg class="lp-icon" aria-hidden="true"><use href="#lp-tag"/></svg>
@@ -393,7 +399,7 @@
             </div>
           </div>
 
-          <aside class="lp-install-compact-side" aria-labelledby="hw-title">
+          <aside class="lp-install-compact-side" aria-labelledby="hw-title" data-reveal>
             <h3 id="hw-title">Hardware recomendado</h3>
             <p>Valores de referência para uma instalação Docker ou LXC/VPS.</p>
             <div class="lp-hw-table-wrap">
@@ -424,16 +430,16 @@
 
     <section class="section" id="transparencia" aria-labelledby="transparencia-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Transparência</p>
+            <p class="kicker">Cadeia verificável</p>
             <h2 id="transparencia-title">Saiba exatamente o que você está executando.</h2>
           </div>
           <p class="section-lede">A instalação pública é uma cadeia de arquivos verificáveis. Cada etapa tem uma responsabilidade e pode ser lida antes da execução.</p>
         </div>
 
         <ol class="lp-flow">
-          <li class="lp-flow-step">
+          <li class="lp-flow-step" data-reveal>
             <span class="lp-flow-node">01</span>
             <div class="lp-flow-card">
               <div class="lp-flow-head">
@@ -448,7 +454,7 @@
               </div>
             </div>
           </li>
-          <li class="lp-flow-step">
+          <li class="lp-flow-step" data-reveal>
             <span class="lp-flow-node">02</span>
             <div class="lp-flow-card">
               <div class="lp-flow-head">
@@ -462,7 +468,7 @@
               </div>
             </div>
           </li>
-          <li class="lp-flow-step">
+          <li class="lp-flow-step" data-reveal>
             <span class="lp-flow-node">03</span>
             <div class="lp-flow-card">
               <div class="lp-flow-head">
@@ -477,7 +483,7 @@
               </div>
             </div>
           </li>
-          <li class="lp-flow-step">
+          <li class="lp-flow-step" data-reveal>
             <span class="lp-flow-node">04</span>
             <div class="lp-flow-card">
               <div class="lp-flow-head">
@@ -493,6 +499,8 @@
             </div>
           </li>
         </ol>
+
+        <p class="note">Links externos abrem em uma nova aba no GitHub. Ao seguir, a visita passa a ser regida pela política de privacidade do GitHub; o ContaBase não envia cookies nem dados da sua navegação.</p>
 
         <div class="code-block" data-copy-name="Transparência - Inspecionar">
           <div class="code-head">
@@ -513,16 +521,16 @@ bash /tmp/contabase-install.sh</code></pre>
 
     <section class="section" id="ajuda" aria-labelledby="ajuda-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Ajuda e projeto</p>
+            <p class="kicker">Links oficiais</p>
             <h2 id="ajuda-title">Documentação, suporte e código-fonte</h2>
           </div>
           <p class="section-lede">A documentação cobre instalação, atualização, backup e operação. O código e o histórico ficam no repositório público.</p>
         </div>
 
         <div class="lp-res-grid">
-          <a class="lp-res" href="https://github.com/contabase-app/contabase/blob/beta/docs/instalacao.md" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Documentacao">
+          <a class="lp-res" data-reveal href="https://github.com/contabase-app/contabase/blob/beta/docs/instalacao.md" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Documentacao">
             <div class="lp-res-top">
               <svg class="lp-icon" aria-hidden="true"><use href="#lp-book"/></svg>
               <svg class="lp-icon lp-res-external" aria-hidden="true"><use href="#lp-external"/></svg>
@@ -531,7 +539,7 @@ bash /tmp/contabase-install.sh</code></pre>
             <span>Guia de instalação, configuração inicial e uso do dia a dia.</span>
           </a>
 
-          <a class="lp-res" href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Codigo Fonte">
+          <a class="lp-res" data-reveal href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Codigo Fonte">
             <div class="lp-res-top">
               <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
               <svg class="lp-icon lp-res-external" aria-hidden="true"><use href="#lp-external"/></svg>
@@ -540,7 +548,7 @@ bash /tmp/contabase-install.sh</code></pre>
             <span>Repositório público e histórico de commits.</span>
           </a>
 
-          <a class="lp-res" href="https://github.com/contabase-app/contabase/issues" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Reportar Problema">
+          <a class="lp-res" data-reveal href="https://github.com/contabase-app/contabase/issues" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Reportar Problema">
             <div class="lp-res-top">
               <svg class="lp-icon" aria-hidden="true"><use href="#lp-alert"/></svg>
               <svg class="lp-icon lp-res-external" aria-hidden="true"><use href="#lp-external"/></svg>
@@ -549,7 +557,7 @@ bash /tmp/contabase-install.sh</code></pre>
             <span>Encontrou um bug ou tem uma sugestão? Abra uma issue.</span>
           </a>
 
-          <a class="lp-res" href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Releases">
+          <a class="lp-res" data-reveal href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Releases">
             <div class="lp-res-top">
               <svg class="lp-icon" aria-hidden="true"><use href="#lp-tag"/></svg>
               <svg class="lp-icon lp-res-external" aria-hidden="true"><use href="#lp-external"/></svg>
@@ -558,7 +566,7 @@ bash /tmp/contabase-install.sh</code></pre>
             <span>Tags, artifacts e checksums publicados.</span>
           </a>
 
-          <a class="lp-res" href="https://github.com/contabase-app/contabase/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Seguranca">
+          <a class="lp-res" data-reveal href="https://github.com/contabase-app/contabase/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Seguranca">
             <div class="lp-res-top">
               <svg class="lp-icon" aria-hidden="true"><use href="#lp-shield"/></svg>
               <svg class="lp-icon lp-res-external" aria-hidden="true"><use href="#lp-external"/></svg>
@@ -567,7 +575,7 @@ bash /tmp/contabase-install.sh</code></pre>
             <span>Como reportar vulnerabilidades.</span>
           </a>
 
-          <a class="lp-res" href="https://github.com/contabase-app/contabase/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Licenca">
+          <a class="lp-res" data-reveal href="https://github.com/contabase-app/contabase/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-track="Click Ajuda - Licenca">
             <div class="lp-res-top">
               <svg class="lp-icon" aria-hidden="true"><use href="#lp-scale"/></svg>
               <svg class="lp-icon lp-res-external" aria-hidden="true"><use href="#lp-external"/></svg>
@@ -581,15 +589,15 @@ bash /tmp/contabase-install.sh</code></pre>
 
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Dúvidas frequentes</p>
+            <p class="kicker">Antes e depois do deploy</p>
             <h2 id="faq-title">Perguntas rápidas</h2>
           </div>
           <p class="section-lede">Respostas curtas para as decisões que aparecem antes e depois do primeiro deploy.</p>
         </div>
 
-        <div class="lp-faq">
+        <div class="lp-faq" data-reveal="fade">
           <details open>
             <summary>Meus dados ficam salvos onde?</summary>
             <p>No banco SQLite da sua instalação, dentro do volume ou diretório que você configurar. O ContaBase não envia dados financeiros para servidores de terceiros.</p>
@@ -620,7 +628,7 @@ bash /tmp/contabase-install.sh</code></pre>
 
     <section class="section" aria-labelledby="cta-title">
       <div class="wrap">
-        <div class="lp-cta">
+        <div class="lp-cta" data-reveal="scale">
           <h2 id="cta-title">Assuma o controle das suas finanças</h2>
           <p>Código aberto, dados no seu servidor<br>e uma instalação guiada para Docker, VPS ou LXC.</p>
           <div class="hero-actions">
@@ -655,6 +663,7 @@ bash /tmp/contabase-install.sh</code></pre>
             <li><a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer">Repositório</a></li>
             <li><a href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
             <li><a href="https://github.com/contabase-app/contabase/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="/apoiar">Apoiar o projeto</a></li>
           </ul>
         </div>
 

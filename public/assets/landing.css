@@ -2,25 +2,36 @@
 
 :root {
   --max: 1366px;
-  --lp-code-bg: #161a20;
-  --lp-code-head: #1e242d;
-  --lp-code-border: #2c3542;
-  --lp-code-text: #eef1f5;
-  --lp-code-muted: #a3acb9;
-  --lp-code-control: #1e242d;
-  --lp-code-control-border: #707b8b;
+  --lp-code-bg: #f8f9fb;
+  --lp-code-head: #eef1f5;
+  --lp-code-border: #e1e5eb;
+  --lp-code-text: #1b2430;
+  --lp-code-muted: #556274;
+  --lp-code-control: #ffffff;
+  --lp-code-control-border: #758195;
+  --lp-code-control-hover: #eef1f5;
+  --lp-code-control-hover-border: #8b95a4;
 }
 
 [data-theme="dark"] {
   --lp-code-bg: #0f131a;
   --lp-code-head: #151a22;
   --lp-code-border: #2a313d;
+  --lp-code-text: #eef1f5;
+  --lp-code-muted: #a3acb9;
   --lp-code-control: #151a22;
+  --lp-code-control-border: #707b8b;
+  --lp-code-control-hover: #29313c;
+  --lp-code-control-hover-border: #8b95a4;
 }
 
 html:not(.js) .copy-button,
 html:not(.js) [data-theme-toggle],
 html:not(.js) .lp-version-line,
+html:not(.js) .lp-status-badge--version,
+html:not(.js) .lp-demo-toolbar,
+html:not(.js) .lp-demo-shell,
+html:not(.js) .lp-demo-foot,
 html:not(.js) [data-stable-status],
 html:not(.js) [data-tabs],
 html:not(.js) [data-switch-channel] {
@@ -68,6 +79,30 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
 .lp-header .button .lp-icon {
   width: 16px;
   height: 16px;
+}
+
+.lp-header .lp-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 3px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lp-header .lp-stars .lp-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--warning);
+}
+
+.lp-header .lp-stars[hidden] {
+  display: none;
 }
 
 .lp-header .desktop-nav a {
@@ -210,7 +245,7 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
 .lp-vault-kicker {
   margin: 0;
   color: var(--accent-strong);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.4;
@@ -218,12 +253,17 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
 }
 
 .lp-vault-title {
-  max-width: 16ch;
+  max-width: none;
   margin: 22px 0 0;
   font-size: clamp(1.45rem, 2.6vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lp-nowrap {
+  white-space: nowrap;
 }
 
 .lp-stack {
@@ -248,7 +288,7 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
   padding-top: 2px;
   color: var(--accent-strong);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -485,7 +525,7 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
   border-radius: 6px;
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1425,8 +1465,8 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
 
 .code-block .copy-button:hover,
 .cmd .copy-button:hover {
-  border-color: #8b95a4;
-  background: #29313c;
+  border-color: var(--lp-code-control-hover-border);
+  background: var(--lp-code-control-hover);
   color: var(--lp-code-text);
 }
 
@@ -1709,6 +1749,54 @@ section[id] {
 
   .lp-meta {
     display: none;
+  }
+}
+
+
+/* Micro-interactions */
+.lp-feature,
+.lp-flow-card {
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.lp-feature:hover,
+.lp-flow-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 20px 42px -34px rgb(0 0 0 / 60%);
+}
+
+.lp-res {
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.lp-res:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px -34px rgb(0 0 0 / 60%);
+}
+
+.lp-demo-browser,
+.lp-demo-phone {
+  transition: transform 260ms var(--ease-out);
+}
+
+.lp-demo-shell:hover .lp-demo-browser,
+.lp-demo-shell:hover .lp-demo-phone {
+  transform: translateY(-2px);
+}
+
+.lp-stars:not([hidden]) {
+  animation: lp-star-pop 380ms var(--ease-out) both;
+}
+
+@keyframes lp-star-pop {
+  from {
+    opacity: 0;
+    transform: translateY(2px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

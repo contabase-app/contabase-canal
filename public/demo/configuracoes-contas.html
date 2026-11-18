@@ -3,7 +3,7 @@
     <meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <meta name="theme-color" content="#161a20">
+    <meta name="theme-color" content="#0e1013">
     <meta name="mobile-web-app-capable" content="yes">
     <title>Configurações | ContaBase</title>
     <meta name="description" content="Sua base financeira privada, self-hosted e sem telemetria.">
@@ -19,25 +19,30 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
 
-    <link rel="stylesheet" href="assets/css/style.css?v=f7d6c798">
+
+    <link rel="stylesheet" href="assets/css/style.css?v=f1ad7b98">
     <link rel="stylesheet" href="assets/css/geist-sans.css?v=297de94b">
-    <link rel="stylesheet" href="assets/css/design-system.css?v=7969c799">
+    <link rel="stylesheet" href="assets/css/design-system.css?v=213aa312">
     <link rel="stylesheet" href="assets/workspace-colors.css" data-workspace-colors="">
-    <link rel="stylesheet" href="assets/css/app-shell.css?v=90f31c0f">
-    <link rel="stylesheet" href="assets/css/ui-tokens.css?v=319da424">
+    <link rel="stylesheet" href="assets/css/app-shell.css?v=bd6a9c91">
+    <link rel="stylesheet" href="assets/css/ui-tokens.css?v=b1535a03">
 
 
 
 
 
 <link rel="stylesheet" href="assets/css/premium.css?v=e4028637">
-<link rel="stylesheet" href="assets/css/configuracoes.css?v=93a31322">
+<link rel="stylesheet" href="assets/css/configuracoes.css?v=5955ad49">
 
-<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="assets/css/sheet-form.css"><script src="demo.js" defer></script></head>
+<script src="demo-theme.js"></script><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="assets/css/sheet-form.css"><script src="demo.js" defer></script></head>
 <body class="cb-v2-body workspace-theme-active" data-workspace-theme="violeta" data-demo-page="configuracoes-contas" data-demo-parent="contas">
 
 
-    <div class="cb-v2" data-app-shell="">
+    <div class="cb-v2" data-app-shell="" data-v2-drawer-delegation-ready="true">
+
+
+<div hidden="" aria-hidden="true"><span id="notification-badge" aria-label="5 notificações não lidas"></span></div>
+
 
 <aside class="cb-v2-sidebar" data-v2-sidebar="" aria-label="Navegação principal" data-v2-sidebar-ready="true">
     <div class="cb-v2-sidebar-header">
@@ -50,7 +55,9 @@
         <button type="button" class="cb-v2-icon-button cb-v2-sidebar-toggle" data-v2-sidebar-toggle="" aria-expanded="true" aria-label="Recolher menu lateral" title="Recolher menu lateral"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="panel-left-close" aria-hidden="true" class="lucide lucide-panel-left-close cb-v2-sidebar-toggle-close"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="panel-left-open" aria-hidden="true" class="lucide lucide-panel-left-open cb-v2-sidebar-toggle-open"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m14 9 3 3-3 3"></path></svg></button>
     </div>
     <div class="cb-v2-sidebar-body">
-        <nav class="cb-v2-nav-list">
+
+<p class="cb-v2-nav-label">Visão geral</p>
+<nav class="cb-v2-nav-list" aria-label="Áreas do ContaBase">
 
 <a class="cb-v2-nav-link " data-v2-nav-section="dashboard" href="painel.html" data-demo-nav=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-dashboard" aria-hidden="true" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span>Painel</span></a>
 <a class="cb-v2-nav-link " data-v2-nav-section="transactions" href="lancamentos.html" data-demo-nav=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="list" aria-hidden="true" class="lucide lucide-list"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg><span>Lançamentos</span></a>
@@ -61,7 +68,8 @@
 <a class="cb-v2-nav-link " data-v2-nav-section="reports" href="relatorios.html" data-demo-nav=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chart-no-axes-combined" aria-hidden="true" class="lucide lucide-chart-no-axes-combined"><path d="M12 16v5"></path><path d="M16 14.639V21"></path><path d="M20 10.656V21"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18.463V21"></path><path d="M8 14.656V21"></path></svg><span>Relatórios</span></a>
 
 
-        </nav>
+</nav>
+
 
 <section class="cb-v2-quick-actions" aria-label="Acesso rápido">
     <p>Acesso rápido</p>
@@ -98,6 +106,7 @@
         <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers-3" aria-hidden="true" class="lucide lucide-layers-3"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span>Workspaces</span></a>
         <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="database-backup" aria-hidden="true" class="lucide lucide-database-backup"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 12a9 3 0 0 0 5 2.69"></path><path d="M21 9.3V5"></path><path d="M3 5v14a9 3 0 0 0 6.47 2.88"></path><path d="M12 12v4h4"></path><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"></path></svg><span>Backups</span></a>
         <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scan-eye" aria-hidden="true" class="lucide lucide-scan-eye"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></svg><span>Auditoria</span></a>
+        <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" aria-hidden="true" class="lucide lucide-refresh-cw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg><span>Atualizações</span></a>
     </div>
 </div>
 
@@ -106,16 +115,21 @@
     </div>
     <div class="cb-v2-sidebar-footer">
         <div class="cb-v2-sidebar-footer-context">
-            <button type="button" class="cb-v2-workspace" data-v2-workspace-trigger="" aria-haspopup="dialog" aria-controls="workspaceDrawer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="house" aria-hidden="true" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Horizonte Digital</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-up" aria-hidden="true" class="lucide lucide-chevron-up"><path d="m18 15-6-6-6 6"></path></svg></button>
+            <button type="button" class="cb-v2-workspace" data-v2-workspace-trigger="" aria-haspopup="dialog" aria-expanded="false" aria-controls="workspaceDrawer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="house" aria-hidden="true" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Horizonte Digital</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-up" aria-hidden="true" class="lucide lucide-chevron-up"><path d="m18 15-6-6-6 6"></path></svg></button>
 
-<div class="cb-v2-sidebar-controls" aria-label="Controles do aplicativo">
+<div class="cb-v2-sidebar-controls" role="group" aria-label="Controles do aplicativo">
     <button type="button" class="cb-v2-icon-button" data-theme-toggle="" data-v2-theme-toggle="" aria-label="Alternar para tema claro" title="Alternar para tema claro" data-v2-theme-ready="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" class="lucide lucide-sun cb-v2-theme-icon-dark" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="lucide lucide-moon cb-v2-theme-icon-light" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
     <a class="cb-v2-icon-button cb-v2-notification-button" href="#" aria-label="Notificações" title="Notificações" data-demo-disabled="" aria-disabled="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span id="notification-badge" aria-label="15 notificações não lidas"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span class="cb-v2-notification-badge" data-notification-badge="" aria-label="5 notificações não lidas"></span>
     </a>
 </div>
 
         </div>
+
+<button type="button" class="cb-v2-nav-link cb-v2-logout-action" aria-label="Sair da conta">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-out" aria-hidden="true" class="lucide lucide-log-out"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg><span>Sair</span>
+</button>
+
     </div>
 </aside>
 
@@ -135,7 +149,7 @@
     <div class="cb-v2-appbar-actions">
         <button type="button" class="cb-v2-icon-button" data-theme-toggle="" data-v2-theme-toggle="" aria-label="Alternar para tema claro" title="Alternar para tema claro" data-v2-theme-ready="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" class="lucide lucide-sun cb-v2-theme-icon-dark" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="lucide lucide-moon cb-v2-theme-icon-light" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
         <a class="cb-v2-icon-button cb-v2-notification-button" href="#" aria-label="Notificações" title="Notificações" data-demo-disabled="" aria-disabled="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span data-notification-badge="" aria-label="15 notificações não lidas" class=""></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span class="cb-v2-notification-badge" data-notification-badge="" aria-label="5 notificações não lidas"></span>
         </a>
     </div>
 </header>
@@ -414,7 +428,9 @@
 <img class="cb-v2-brand-lockup cb-v2-brand-lockup-light" src="assets/branding/logo-light.png?v=4d71de41" alt="" aria-hidden="true">
 <img class="cb-v2-brand-mark" src="assets/branding/logo-mark.png?v=fcda81fd" alt="" aria-hidden="true">
 </a><button type="button" class="cb-v2-icon-button" data-v2-menu-close="" aria-label="Fechar navegação"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
-        <nav class="cb-v2-nav-list">
+
+<p class="cb-v2-nav-label">Visão geral</p>
+<nav class="cb-v2-nav-list" aria-label="Áreas do ContaBase">
 
 <a class="cb-v2-nav-link " data-v2-nav-section="dashboard" href="painel.html" data-demo-nav=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-dashboard" aria-hidden="true" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span>Painel</span></a>
 <a class="cb-v2-nav-link " data-v2-nav-section="transactions" href="lancamentos.html" data-demo-nav=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="list" aria-hidden="true" class="lucide lucide-list"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg><span>Lançamentos</span></a>
@@ -425,7 +441,8 @@
 <a class="cb-v2-nav-link " data-v2-nav-section="reports" href="relatorios.html" data-demo-nav=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chart-no-axes-combined" aria-hidden="true" class="lucide lucide-chart-no-axes-combined"><path d="M12 16v5"></path><path d="M16 14.639V21"></path><path d="M20 10.656V21"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18.463V21"></path><path d="M8 14.656V21"></path></svg><span>Relatórios</span></a>
 
 
-        </nav>
+</nav>
+
 
 <section class="cb-v2-quick-actions" aria-label="Acesso rápido">
     <p>Acesso rápido</p>
@@ -462,6 +479,7 @@
         <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers-3" aria-hidden="true" class="lucide lucide-layers-3"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span>Workspaces</span></a>
         <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="database-backup" aria-hidden="true" class="lucide lucide-database-backup"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 12a9 3 0 0 0 5 2.69"></path><path d="M21 9.3V5"></path><path d="M3 5v14a9 3 0 0 0 6.47 2.88"></path><path d="M12 12v4h4"></path><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"></path></svg><span>Backups</span></a>
         <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scan-eye" aria-hidden="true" class="lucide lucide-scan-eye"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></svg><span>Auditoria</span></a>
+        <a class="cb-v2-nav-sub-link " href="#" data-demo-disabled="" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" aria-hidden="true" class="lucide lucide-refresh-cw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg><span>Atualizações</span></a>
     </div>
 </div>
 
@@ -469,16 +487,21 @@
 
         <div class="cb-v2-drawer-footer">
             <div class="cb-v2-drawer-context">
-                <button type="button" class="cb-v2-workspace cb-v2-drawer-workspace" data-v2-workspace-trigger="" aria-haspopup="dialog" aria-controls="workspaceDrawer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="house" aria-hidden="true" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Horizonte Digital</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-up" aria-hidden="true" class="lucide lucide-chevron-up"><path d="m18 15-6-6-6 6"></path></svg></button>
+                <button type="button" class="cb-v2-workspace cb-v2-drawer-workspace" data-v2-workspace-trigger="" aria-haspopup="dialog" aria-expanded="false" aria-controls="workspaceDrawer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="house" aria-hidden="true" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Horizonte Digital</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-up" aria-hidden="true" class="lucide lucide-chevron-up"><path d="m18 15-6-6-6 6"></path></svg></button>
 
-<div class="cb-v2-sidebar-controls" aria-label="Controles do aplicativo">
+<div class="cb-v2-sidebar-controls" role="group" aria-label="Controles do aplicativo">
     <button type="button" class="cb-v2-icon-button" data-theme-toggle="" data-v2-theme-toggle="" aria-label="Alternar para tema claro" title="Alternar para tema claro" data-v2-theme-ready="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" class="lucide lucide-sun cb-v2-theme-icon-dark" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="lucide lucide-moon cb-v2-theme-icon-light" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
     <a class="cb-v2-icon-button cb-v2-notification-button" href="#" aria-label="Notificações" title="Notificações" data-demo-disabled="" aria-disabled="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span id="notification-badge" aria-label="15 notificações não lidas"></span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span class="cb-v2-notification-badge" data-notification-badge="" aria-label="5 notificações não lidas"></span>
     </a>
 </div>
 
             </div>
+
+<button type="button" class="cb-v2-nav-link cb-v2-logout-action" aria-label="Sair da conta">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-out" aria-hidden="true" class="lucide lucide-log-out"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg><span>Sair</span>
+</button>
+
         </div>
     </div>
 </dialog>
@@ -499,13 +522,37 @@
 
 
 
+
 <footer class="cb-v2-footer">
-    <p>© <span id="current-year">2026</span> ContaBase — AGPL-3.0 — <a href="#" rel="noopener noreferrer" data-demo-disabled="" aria-disabled="true">GitHub</a></p>
-    <p title="Data e hora reconhecidas pelo ContaBase na timezone configurada.">Sistema: 01/11/2026 09:00 · America/Sao_Paulo</p>
-    <p>Versão dev</p>
+    <p class="cb-v2-footer-copyright">© <span id="current-year">2026</span> ContaBase</p>
+    <p class="cb-v2-footer-license">AGPL-3.0</p>
+    <p class="cb-v2-footer-github"><a href="#" rel="noopener noreferrer" data-demo-disabled="" aria-disabled="true">GitHub</a></p>
+    <p class="cb-v2-footer-apoio"><a href="#" rel="noopener noreferrer" data-demo-disabled="" aria-disabled="true">Apoiar o Projeto<span class="sr-only"> (abre em nova aba)</span></a></p>
+    <span class="cb-v2-footer-break" aria-hidden="true"></span>
+    <p class="cb-v2-footer-system" title="Data e hora reconhecidas pelo ContaBase na timezone configurada.">Sistema: 01/11/2026 09:00 · America/Sao_Paulo</p>
+    <p class="cb-v2-footer-version">Versão dev</p>
 </footer>
 
     </div>
+    <aside id="pwa-install-banner" class="cb-pwa-banner" aria-labelledby="pwa-install-title" aria-describedby="pwa-install-text" aria-hidden="true" data-pwa-install-banner="" hidden="">
+        <div class="cb-pwa-banner__head">
+            <span class="cb-pwa-banner__mark" aria-hidden="true">
+                <img src="assets/branding/logo-mark.png?v=fcda81fd" alt="" width="34" height="34">
+            </span>
+            <div class="cb-pwa-banner__copy">
+                <h2 id="pwa-install-title" class="cb-pwa-banner__title">Instale o ContaBase</h2>
+                <p id="pwa-install-text" class="cb-pwa-banner__text">Acesse suas finanças diretamente pelo aplicativo.</p>
+            </div>
+            <button id="pwa-close-btn" type="button" class="cb-pwa-banner__close" aria-label="Dispensar convite de instalação">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+        </div>
+        <button id="pwa-install-btn" type="button" class="cb-pwa-banner__install">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+            <span>Instalar aplicativo</span>
+        </button>
+    </aside>
+
 
 
 
@@ -579,7 +626,7 @@
                 <button type="button" data-type="transferencia" aria-pressed="false" class="tab-button h-11 rounded-lg px-1 ">
                     <span class="flex items-center justify-center gap-1 sm:gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left-right" class="lucide lucide-arrow-left-right hidden h-3.5 w-3.5 sm:block" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
-                        <span>Transferir</span>
+                        <span>Transferência</span>
                     </span>
                 </button>
             </div>
@@ -588,15 +635,14 @@
         <div id="lancamento-form-error-region" class="sheet-error-region" aria-live="assertive" aria-atomic="true">
             <div id="lancamento-form-error" class="hidden"></div>
         </div>
-        <form id="lancamento-form" class="sheet-form sheet-lancamento-form" data-series-edit="false" data-is-edit="false" data-initial-type="despesa" data-initial-origin-id="f28b4eab-96b9-4da4-9e81-7a3eab78de8a" data-initial-date="" data-initial-status="paid" action="#" method="get" data-demo-form="">
+        <form id="lancamento-form" class="sheet-form sheet-lancamento-form" data-series-edit="false" data-is-edit="false" data-return-context="" data-is-business="false" data-explicit-due-differs="false" data-initial-type="despesa" data-initial-origin-id="5d0917ec-fede-41f5-9da9-987226491b15" data-initial-date="" data-initial-status="paid" action="#" method="get" data-demo-form="">
             <input id="tipoLancamento" type="hidden" name="tipo" value="despesa">
 
-            <input id="origemContaId" type="hidden" name="origem_conta_id" value="f28b4eab-96b9-4da4-9e81-7a3eab78de8a">
+            <input id="origemContaId" type="hidden" name="origem_conta_id" value="5d0917ec-fede-41f5-9da9-987226491b15">
             <input id="origemTipo" type="hidden" name="origem_tipo" value="conta">
-            <input id="destinoContaId" type="hidden" name="destino_conta_id" value="f8fb94a5-b3f8-4dc1-9498-329f08c5243b">
+            <input id="destinoContaId" type="hidden" name="destino_conta_id" value="aa80d51d-9617-46b5-a96b-26b1b9ba7f6b">
             <input id="escopoEdicao" type="hidden" name="escopo_edicao" value="single">
 			<input id="invoiceAssignmentMode" type="hidden" name="invoice_assignment_mode" value="auto">
-            <input id="permitirExcedenteCaixinha" type="hidden" name="permitir_excedente_caixinha" value="0">
 
 
             <div class="sheet-amount-panel sheet-amount-panel--premium relative">
@@ -639,12 +685,12 @@
                     </div>
                 </div>
                 <div class="sheet-field">
-                    <label for="dataLancamento" class="sheet-field-label">Data de competência</label>
+                    <label for="dataLancamento" id="dataLancamentoLabel" class="sheet-field-label">Data do lançamento</label>
                     <div class="relative">
                         <span class="sheet-control-icon pointer-events-none absolute inset-y-0 left-4 flex items-center" aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" aria-hidden="true" class="lucide lucide-calendar h-4 w-4"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
                         </span>
-                        <input id="dataLancamento" type="date" name="data" value="2026-11-01" data-auto-payment-default="true" data-today-civil="2026-11-01" data-onclick-el="showPicker" class="sheet-control sheet-control--icon-both">
+                        <input id="dataLancamento" type="date" name="data" value="2026-11-16" data-auto-payment-default="true" data-today-civil="2026-11-16" data-onclick-el="showPicker" class="sheet-control sheet-control--icon-both">
                         <span class="sheet-control-icon pointer-events-none absolute inset-y-0 right-4 flex items-center" aria-hidden="true">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down h-4 w-4"><path d="m6 9 6 6 6-6"></path></svg>
                         </span>
@@ -661,6 +707,11 @@
             </div>
 
 
+
+            <div class="sheet-form-section-head">
+                <h3 class="sheet-form-section-title">Conta e categoria</h3>
+                <p class="sheet-form-section-hint">Origem, destino e classificação do lançamento.</p>
+            </div>
 
             <button id="origemPicker" type="button" aria-haspopup="dialog" class="sheet-picker sheet-account-picker flex w-full items-center justify-between gap-3 rounded-xl border text-left">
                 <span class="flex min-w-0 items-center gap-3">
@@ -777,24 +828,11 @@
                     Atenção: este lançamento pode ultrapassar o limite da categoria.
                 </p>
             </div>
-            <div id="categoryReserveInfo" class="sheet-info hidden">
-                <p class="sheet-info__text">
-                    <span class="sheet-info__label">Reserva:</span>
-                    <span id="reserveInfoText" data-sensitive=""></span>
-                </p>
-                <p class="sheet-info__note">Esta despesa consumirá automaticamente essa reserva.</p>
-            </div>
-
-            <section id="boxOverdraftWarning" class="sheet-notice sheet-notice--warning hidden p-4">
-                <label class="flex items-start gap-3">
-                    <input id="allowBoxOverdraftCheckbox" type="checkbox" class="sheet-checkbox mt-0.5">
-                    <span class="text-xs leading-relaxed">
-                        Esta despesa ultrapassa o Saldo da sua Reserva. Ao confirmar, a despesa será mantida no seu histórico e a reserva ficara com saldo negativo (excedente) até que você faça um novo aporte.
-                    </span>
-                </label>
-            </section>
-
-            <section class="sheet-card sheet-options" aria-label="Parcelamento e recorrência">
+            <section class="sheet-card sheet-options" aria-labelledby="sheetOptionsTitle">
+                <header class="sheet-options-head">
+                    <h3 id="sheetOptionsTitle" class="sheet-options-title">Parcelamento e recorrência</h3>
+                    <p class="sheet-options-hint">Opcional</p>
+                </header>
                 <div class="sheet-option">
                     <input id="parcelada" name="parcelada" type="checkbox" class="toggle-input sr-only">
                     <label for="parcelada" class="toggle-label sheet-option__row">
@@ -937,7 +975,7 @@
                 <div class="space-y-1.5">
                     <p class="sheet-origin-modal__group">Contas</p>
 
-                    <button type="button" data-origin-kind="conta" data-origin-id="f28b4eab-96b9-4da4-9e81-7a3eab78de8a" data-origin-name="Conta Nubank" data-origin-icon="landmark" data-origin-color="#820AD1" data-origin-provider="nubank" data-origin-provider-mark="Nu" data-origin-provider-logo="/assets/institutions/nubank.png?v=95199971" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
+                    <button type="button" data-origin-kind="conta" data-origin-id="5d0917ec-fede-41f5-9da9-987226491b15" data-origin-name="Conta Nubank" data-origin-icon="landmark" data-origin-color="#820AD1" data-origin-provider="nubank" data-origin-provider-mark="Nu" data-origin-provider-logo="/assets/institutions/nubank.png?v=95199971" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg emblem-wrap-solid select-none" data-cb-color="#820AD1">
 
 
@@ -952,7 +990,7 @@
                         </span>
                     </button>
 
-                    <button type="button" data-origin-kind="conta" data-origin-id="f8fb94a5-b3f8-4dc1-9498-329f08c5243b" data-origin-name="Investimentos Itaú" data-origin-icon="building-2" data-origin-color="#EC7000" data-origin-provider="itau" data-origin-provider-mark="Itaú" data-origin-provider-logo="/assets/institutions/itau.png?v=cb213ccc" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
+                    <button type="button" data-origin-kind="conta" data-origin-id="aa80d51d-9617-46b5-a96b-26b1b9ba7f6b" data-origin-name="Investimentos Itaú" data-origin-icon="building-2" data-origin-color="#EC7000" data-origin-provider="itau" data-origin-provider-mark="Itaú" data-origin-provider-logo="/assets/institutions/itau.png?v=cb213ccc" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg emblem-wrap-solid select-none" data-cb-color="#EC7000">
 
 
@@ -967,7 +1005,7 @@
                         </span>
                     </button>
 
-                    <button type="button" data-origin-kind="conta" data-origin-id="114cfcef-9dae-4817-bbec-90bbfa1081cd" data-origin-name="Poupança Itaú" data-origin-icon="building-2" data-origin-color="#EC7000" data-origin-provider="itau" data-origin-provider-mark="Itaú" data-origin-provider-logo="/assets/institutions/itau.png?v=cb213ccc" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
+                    <button type="button" data-origin-kind="conta" data-origin-id="37d11e7b-f413-49e0-a9a0-f2dd1a766d00" data-origin-name="Poupança Itaú" data-origin-icon="building-2" data-origin-color="#EC7000" data-origin-provider="itau" data-origin-provider-mark="Itaú" data-origin-provider-logo="/assets/institutions/itau.png?v=cb213ccc" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg emblem-wrap-solid select-none" data-cb-color="#EC7000">
 
 
@@ -986,7 +1024,7 @@
                 <div id="cartoesModalGroup" class="space-y-1.5">
                     <p class="sheet-origin-modal__group">Cartões</p>
 
-                    <button type="button" data-origin-kind="cartao" data-origin-id="fb4d9aba-e688-4139-9edb-5ba5660d0322" data-origin-name="Cartão Itaú" data-origin-icon="credit-card" data-origin-color="#EC7000" data-origin-provider="itau" data-closing-day="25" data-due-day="5" data-origin-provider-mark="Itaú" data-origin-provider-logo="/assets/institutions/itau.png?v=cb213ccc" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
+                    <button type="button" data-origin-kind="cartao" data-origin-id="6a6c7064-f141-44f9-89ce-b23d413154d2" data-origin-name="Cartão Itaú" data-origin-icon="credit-card" data-origin-color="#EC7000" data-origin-provider="itau" data-closing-day="25" data-due-day="5" data-origin-provider-mark="Itaú" data-origin-provider-logo="/assets/institutions/itau.png?v=cb213ccc" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg emblem-wrap-solid select-none" data-cb-color="#EC7000">
 
 
@@ -1001,7 +1039,7 @@
                         </span>
                     </button>
 
-                    <button type="button" data-origin-kind="cartao" data-origin-id="52002bc4-48ef-47e8-a58b-c345c3434f9f" data-origin-name="Cartão Nubank" data-origin-icon="credit-card" data-origin-color="#820AD1" data-origin-provider="nubank" data-closing-day="20" data-due-day="27" data-origin-provider-mark="Nu" data-origin-provider-logo="/assets/institutions/nubank.png?v=95199971" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
+                    <button type="button" data-origin-kind="cartao" data-origin-id="b3baa676-477c-4fdf-893f-d838c1ec3e9d" data-origin-name="Cartão Nubank" data-origin-icon="credit-card" data-origin-color="#820AD1" data-origin-provider="nubank" data-closing-day="20" data-due-day="27" data-origin-provider-mark="Nu" data-origin-provider-logo="/assets/institutions/nubank.png?v=95199971" class="origin-option sheet-origin-option flex w-full items-center gap-3 rounded-xl border text-left">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg emblem-wrap-solid select-none" data-cb-color="#820AD1">
 
 
@@ -1023,265 +1061,265 @@
 
     <div id="categoriaModal" class="hidden">
 
-        <span class="category-option" data-category-id="d5fa7704-8545-4e7f-97dc-7a924b536c12" data-category-name="Outras Receitas" data-category-icon="banknote-arrow-up" data-category-color="slate" data-category-type="INCOME"></span>
+        <span class="category-option" data-category-id="325a57f4-1ba6-4b7f-885e-22a512b2bd27" data-category-name="Outras Receitas" data-category-icon="banknote-arrow-up" data-category-color="slate" data-category-type="INCOME"></span>
 
-        <span class="category-option" data-category-id="5e42685e-ef16-4ed0-bb63-8fffa189e46e" data-category-name="Presente recebido" data-category-icon="gift" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="d5fa7704-8545-4e7f-97dc-7a924b536c12" data-category-parent-name="Outras Receitas"></span>
+        <span class="category-option" data-category-id="3f79079e-4038-4c35-8fcc-7f923e9a637c" data-category-name="Presente recebido" data-category-icon="gift" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="325a57f4-1ba6-4b7f-885e-22a512b2bd27" data-category-parent-name="Outras Receitas"></span>
 
-        <span class="category-option" data-category-id="1a9dccd3-a082-4a3e-b051-9796645fbc81" data-category-name="Venda de item usado" data-category-icon="trending-up" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="d5fa7704-8545-4e7f-97dc-7a924b536c12" data-category-parent-name="Outras Receitas"></span>
+        <span class="category-option" data-category-id="57171701-896a-40fd-b171-50e73449d80a" data-category-name="Venda de item usado" data-category-icon="trending-up" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="325a57f4-1ba6-4b7f-885e-22a512b2bd27" data-category-parent-name="Outras Receitas"></span>
 
-        <span class="category-option" data-category-id="6d00d294-67d9-4cbb-9101-7f7e27b59117" data-category-name="Rendimentos" data-category-icon="trending-up" data-category-color="slate" data-category-type="INCOME"></span>
+        <span class="category-option" data-category-id="f4e4ea6f-168d-4ea7-8a07-410da8125b8b" data-category-name="Rendimentos" data-category-icon="trending-up" data-category-color="slate" data-category-type="INCOME"></span>
 
-        <span class="category-option" data-category-id="9c637443-591a-4f23-a8aa-559223a1bd98" data-category-name="Aluguel recebido" data-category-icon="house" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="6d00d294-67d9-4cbb-9101-7f7e27b59117" data-category-parent-name="Rendimentos"></span>
+        <span class="category-option" data-category-id="bc732f76-478c-4de8-aed3-080015cc5ff5" data-category-name="Aluguel recebido" data-category-icon="house" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="f4e4ea6f-168d-4ea7-8a07-410da8125b8b" data-category-parent-name="Rendimentos"></span>
 
-        <span class="category-option" data-category-id="03f5d78b-1543-445c-83b8-8eb6e97f1e9a" data-category-name="Cashback" data-category-icon="coins" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="6d00d294-67d9-4cbb-9101-7f7e27b59117" data-category-parent-name="Rendimentos"></span>
+        <span class="category-option" data-category-id="dc5bf0f4-493c-4016-9d57-90f2cc56e153" data-category-name="Cashback" data-category-icon="coins" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="f4e4ea6f-168d-4ea7-8a07-410da8125b8b" data-category-parent-name="Rendimentos"></span>
 
-        <span class="category-option" data-category-id="60ff93b1-d912-4f46-ac30-2214da4786d4" data-category-name="Dividendos" data-category-icon="hand-coins" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="6d00d294-67d9-4cbb-9101-7f7e27b59117" data-category-parent-name="Rendimentos"></span>
+        <span class="category-option" data-category-id="6f894ef9-3162-4d8b-9ae7-9c6089e0ff30" data-category-name="Dividendos" data-category-icon="hand-coins" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="f4e4ea6f-168d-4ea7-8a07-410da8125b8b" data-category-parent-name="Rendimentos"></span>
 
-        <span class="category-option" data-category-id="b052f19c-8d0a-4e6f-b2a8-0e0c55165feb" data-category-name="Juros" data-category-icon="percent" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="6d00d294-67d9-4cbb-9101-7f7e27b59117" data-category-parent-name="Rendimentos"></span>
+        <span class="category-option" data-category-id="bd0f0f85-df8d-40d2-9d2e-5e13c916da8a" data-category-name="Juros" data-category-icon="percent" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="f4e4ea6f-168d-4ea7-8a07-410da8125b8b" data-category-parent-name="Rendimentos"></span>
 
-        <span class="category-option" data-category-id="6b7e5999-6932-4d30-b5f8-786406c5869f" data-category-name="Rendimentos de investimentos" data-category-icon="chart-line" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="6d00d294-67d9-4cbb-9101-7f7e27b59117" data-category-parent-name="Rendimentos"></span>
+        <span class="category-option" data-category-id="145b0d60-3693-458d-935a-a0037ce4ac16" data-category-name="Rendimentos de investimentos" data-category-icon="chart-line" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="f4e4ea6f-168d-4ea7-8a07-410da8125b8b" data-category-parent-name="Rendimentos"></span>
 
-        <span class="category-option" data-category-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-name="Trabalho e Renda" data-category-icon="briefcase" data-category-color="slate" data-category-type="INCOME"></span>
+        <span class="category-option" data-category-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-name="Trabalho e Renda" data-category-icon="briefcase" data-category-color="slate" data-category-type="INCOME"></span>
 
-        <span class="category-option" data-category-id="3e1e20b6-b8da-46d5-a8af-b954bd6aeaa2" data-category-name="13º salário" data-category-icon="circle-dollar-sign" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-parent-name="Trabalho e Renda"></span>
+        <span class="category-option" data-category-id="a0f17ff3-2e60-4aa2-a2f8-c902bdfc894e" data-category-name="13º salário" data-category-icon="circle-dollar-sign" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-parent-name="Trabalho e Renda"></span>
 
-        <span class="category-option" data-category-id="1e1351c9-fcc1-41f6-88c2-72dec392d055" data-category-name="Bônus" data-category-icon="hand-coins" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-parent-name="Trabalho e Renda"></span>
+        <span class="category-option" data-category-id="4317ba21-b49b-41ac-b817-f62484b87d04" data-category-name="Bônus" data-category-icon="hand-coins" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-parent-name="Trabalho e Renda"></span>
 
-        <span class="category-option" data-category-id="397664ef-b97c-4e32-b57c-c2860d02b388" data-category-name="Comissão" data-category-icon="trending-up" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-parent-name="Trabalho e Renda"></span>
+        <span class="category-option" data-category-id="7c06cf6c-37ce-4435-a6d6-b85a414d18dc" data-category-name="Comissão" data-category-icon="trending-up" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-parent-name="Trabalho e Renda"></span>
 
-        <span class="category-option" data-category-id="aae451d6-18ac-4403-81ba-e6cd140736dd" data-category-name="Freelance" data-category-icon="users" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-parent-name="Trabalho e Renda"></span>
+        <span class="category-option" data-category-id="8e9b7027-6bab-4613-a28d-27f97a7e5f44" data-category-name="Freelance" data-category-icon="users" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-parent-name="Trabalho e Renda"></span>
 
-        <span class="category-option" data-category-id="88ec9ac1-97ef-48be-ab1a-fc544f488fd0" data-category-name="Pró-labore" data-category-icon="wallet" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-parent-name="Trabalho e Renda"></span>
+        <span class="category-option" data-category-id="8ae73b36-8af9-4ce0-be62-76eac388dee1" data-category-name="Pró-labore" data-category-icon="wallet" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-parent-name="Trabalho e Renda"></span>
 
-        <span class="category-option" data-category-id="c7788843-7737-4145-a136-8d20fd0c67a4" data-category-name="Reembolso recebido" data-category-icon="repeat" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-parent-name="Trabalho e Renda"></span>
+        <span class="category-option" data-category-id="edc1bccd-efd5-49cd-814f-b10a4e4ced42" data-category-name="Reembolso recebido" data-category-icon="repeat" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-parent-name="Trabalho e Renda"></span>
 
-        <span class="category-option" data-category-id="e6d15926-4ed4-44b7-844e-b3cf4ddd4a30" data-category-name="Salário" data-category-icon="circle-dollar-sign" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="a83be31e-f58e-468d-913f-6471a8aef562" data-category-parent-name="Trabalho e Renda"></span>
+        <span class="category-option" data-category-id="bbb3d47a-b7f8-4a58-a3d7-de986c533811" data-category-name="Salário" data-category-icon="circle-dollar-sign" data-category-color="slate" data-category-type="INCOME" data-category-parent-id="95c5ee72-4712-48c3-bd04-bfb8a1cc4678" data-category-parent-name="Trabalho e Renda"></span>
 
-        <span class="category-option" data-category-id="7b5ced78-7b26-4285-b782-3a2000c8af1b" data-category-name="Alimentação" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="280000" data-limit-spent="106500"></span>
+        <span class="category-option" data-category-id="ded7b64a-b2aa-459d-b82c-e547a3bc5ad0" data-category-name="Alimentação" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="280000" data-limit-spent="106500"></span>
 
-        <span class="category-option" data-category-id="7c5f8c85-71cc-41a0-a0e8-99d4a998256b" data-category-name="Açougue" data-category-icon="salad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7b5ced78-7b26-4285-b782-3a2000c8af1b" data-category-parent-name="Alimentação"></span>
+        <span class="category-option" data-category-id="14ab1b14-fbcd-49a1-b533-7fa5c6a86148" data-category-name="Açougue" data-category-icon="salad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="ded7b64a-b2aa-459d-b82c-e547a3bc5ad0" data-category-parent-name="Alimentação"></span>
 
-        <span class="category-option" data-category-id="c2bc4aa8-5e07-4c91-95e2-02631ffabfad" data-category-name="Feira" data-category-icon="tag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7b5ced78-7b26-4285-b782-3a2000c8af1b" data-category-parent-name="Alimentação"></span>
+        <span class="category-option" data-category-id="6bdbd660-2ae9-461a-b99e-b0dd5e162b7d" data-category-name="Feira" data-category-icon="tag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="ded7b64a-b2aa-459d-b82c-e547a3bc5ad0" data-category-parent-name="Alimentação"></span>
 
-        <span class="category-option" data-category-id="ca8b5b67-2f97-4c11-8966-0e95a020f61c" data-category-name="Hortifruti" data-category-icon="salad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7b5ced78-7b26-4285-b782-3a2000c8af1b" data-category-parent-name="Alimentação"></span>
+        <span class="category-option" data-category-id="28a205cb-0397-44e4-9ba2-4fb6c95672b4" data-category-name="Hortifruti" data-category-icon="salad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="ded7b64a-b2aa-459d-b82c-e547a3bc5ad0" data-category-parent-name="Alimentação"></span>
 
-        <span class="category-option" data-category-id="470d8297-5dca-47a7-9578-1ae445995f58" data-category-name="Itens de cozinha" data-category-icon="tag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7b5ced78-7b26-4285-b782-3a2000c8af1b" data-category-parent-name="Alimentação"></span>
+        <span class="category-option" data-category-id="30b76528-5316-4ebd-9cd9-ddd770d44b8d" data-category-name="Itens de cozinha" data-category-icon="tag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="ded7b64a-b2aa-459d-b82c-e547a3bc5ad0" data-category-parent-name="Alimentação"></span>
 
-        <span class="category-option" data-category-id="6759bb92-1b85-4d13-8228-781cb5cf73e0" data-category-name="Padaria básica" data-category-icon="coffee" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7b5ced78-7b26-4285-b782-3a2000c8af1b" data-category-parent-name="Alimentação"></span>
+        <span class="category-option" data-category-id="36b3ae31-ce8d-40ee-bcbc-f3628f803682" data-category-name="Padaria básica" data-category-icon="coffee" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="ded7b64a-b2aa-459d-b82c-e547a3bc5ad0" data-category-parent-name="Alimentação"></span>
 
-        <span class="category-option" data-category-id="9a727bc0-604a-4bcc-bf78-d3b9d33176a4" data-category-name="Supermercado" data-category-icon="shopping-cart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7b5ced78-7b26-4285-b782-3a2000c8af1b" data-category-parent-name="Alimentação"></span>
+        <span class="category-option" data-category-id="09fc14f6-85f8-4a6c-adc4-bca5ae94431d" data-category-name="Supermercado" data-category-icon="shopping-cart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="ded7b64a-b2aa-459d-b82c-e547a3bc5ad0" data-category-parent-name="Alimentação"></span>
 
-        <span class="category-option" data-category-id="bd1467e1-1dbb-4a4b-815d-e6598cf4f7a1" data-category-name="Casa e Decoração" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="100000" data-limit-spent="50000"></span>
+        <span class="category-option" data-category-id="d23187fa-eb46-4046-9f7d-098f31d196a0" data-category-name="Casa e Decoração" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="100000" data-limit-spent="50000"></span>
 
-        <span class="category-option" data-category-id="304a039d-e85b-457c-9e37-bcd7732a593d" data-category-name="Automação residencial" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="bd1467e1-1dbb-4a4b-815d-e6598cf4f7a1" data-category-parent-name="Casa e Decoração"></span>
+        <span class="category-option" data-category-id="9aaea1fc-00dd-4a63-9b17-1d82d461a118" data-category-name="Automação residencial" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d23187fa-eb46-4046-9f7d-098f31d196a0" data-category-parent-name="Casa e Decoração"></span>
 
-        <span class="category-option" data-category-id="a2343d0f-7a50-4761-86ae-5dc431fff473" data-category-name="Decoração" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="bd1467e1-1dbb-4a4b-815d-e6598cf4f7a1" data-category-parent-name="Casa e Decoração"></span>
+        <span class="category-option" data-category-id="1b75ad5b-2b83-4f44-beef-f9632f59417d" data-category-name="Decoração" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d23187fa-eb46-4046-9f7d-098f31d196a0" data-category-parent-name="Casa e Decoração"></span>
 
-        <span class="category-option" data-category-id="9ac6ca4f-b0a2-4ce2-9aee-f3c0c6cdcedd" data-category-name="Jardinagem" data-category-icon="leaf" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="bd1467e1-1dbb-4a4b-815d-e6598cf4f7a1" data-category-parent-name="Casa e Decoração"></span>
+        <span class="category-option" data-category-id="36019d16-ed88-49ea-accb-b7c54267d4c0" data-category-name="Jardinagem" data-category-icon="leaf" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d23187fa-eb46-4046-9f7d-098f31d196a0" data-category-parent-name="Casa e Decoração"></span>
 
-        <span class="category-option" data-category-id="a11e737d-83d9-4c47-8f06-5d74de3e7ae0" data-category-name="Móveis" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="bd1467e1-1dbb-4a4b-815d-e6598cf4f7a1" data-category-parent-name="Casa e Decoração"></span>
+        <span class="category-option" data-category-id="4179b781-6e5f-4a8d-8129-6ccf06656514" data-category-name="Móveis" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d23187fa-eb46-4046-9f7d-098f31d196a0" data-category-parent-name="Casa e Decoração"></span>
 
-        <span class="category-option" data-category-id="758c5d84-9dad-47e1-bc1e-b4888b5140fa" data-category-name="Organização" data-category-icon="shapes" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="bd1467e1-1dbb-4a4b-815d-e6598cf4f7a1" data-category-parent-name="Casa e Decoração"></span>
+        <span class="category-option" data-category-id="adbf62a8-408e-4ac1-89e8-c67d4f70a974" data-category-name="Organização" data-category-icon="shapes" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d23187fa-eb46-4046-9f7d-098f31d196a0" data-category-parent-name="Casa e Decoração"></span>
 
-        <span class="category-option" data-category-id="2a775cd8-da13-46a1-861d-6a6feaa18be9" data-category-name="Utensílios não essenciais" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="bd1467e1-1dbb-4a4b-815d-e6598cf4f7a1" data-category-parent-name="Casa e Decoração"></span>
+        <span class="category-option" data-category-id="35e5e3d7-2f2b-4bc5-9dfc-7c7bfde2e61b" data-category-name="Utensílios não essenciais" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d23187fa-eb46-4046-9f7d-098f31d196a0" data-category-parent-name="Casa e Decoração"></span>
 
-        <span class="category-option" data-category-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-name="Compras Pessoais" data-category-icon="shopping-cart" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="120000" data-limit-spent="80500"></span>
+        <span class="category-option" data-category-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-name="Compras Pessoais" data-category-icon="shopping-cart" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="120000" data-limit-spent="80500"></span>
 
-        <span class="category-option" data-category-id="ca4e063a-30b3-4f94-9ea1-0603346a828b" data-category-name="Acessórios" data-category-icon="shopping-bag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-parent-name="Compras Pessoais"></span>
+        <span class="category-option" data-category-id="8e2b59bd-bdea-4ac2-8b04-d0592534f32e" data-category-name="Acessórios" data-category-icon="shopping-bag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-parent-name="Compras Pessoais"></span>
 
-        <span class="category-option" data-category-id="31c27250-b121-4b29-b71f-5b258ca1f732" data-category-name="Calçados" data-category-icon="footprints" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-parent-name="Compras Pessoais"></span>
+        <span class="category-option" data-category-id="b8382ef4-8e9b-419c-9a96-67a74dcf2abb" data-category-name="Calçados" data-category-icon="footprints" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-parent-name="Compras Pessoais"></span>
 
-        <span class="category-option" data-category-id="35ec8efd-fafd-41ea-ae4a-b8aca6143e96" data-category-name="Cuidados pessoais" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-parent-name="Compras Pessoais"></span>
+        <span class="category-option" data-category-id="00dd84b4-cb94-4dde-a50d-14ff744d2368" data-category-name="Cuidados pessoais" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-parent-name="Compras Pessoais"></span>
 
-        <span class="category-option" data-category-id="3a971e21-fbe6-4d9a-a137-637acd26c9b0" data-category-name="Eletrônicos" data-category-icon="laptop" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-parent-name="Compras Pessoais"></span>
+        <span class="category-option" data-category-id="84701953-a529-457c-86b0-a45c804b0d59" data-category-name="Eletrônicos" data-category-icon="laptop" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-parent-name="Compras Pessoais"></span>
 
-        <span class="category-option" data-category-id="7cbd45e1-9763-4b28-a196-95796a123ddd" data-category-name="Perfumes/Cosméticos" data-category-icon="scissors" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-parent-name="Compras Pessoais"></span>
+        <span class="category-option" data-category-id="f97459c3-5073-4d79-ae73-09c633c170e3" data-category-name="Perfumes/Cosméticos" data-category-icon="scissors" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-parent-name="Compras Pessoais"></span>
 
-        <span class="category-option" data-category-id="90d38e5d-5ea4-4163-9c47-309dbfc16b77" data-category-name="Presentes" data-category-icon="gift" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-parent-name="Compras Pessoais"></span>
+        <span class="category-option" data-category-id="487257fa-bf68-499c-ae32-c65ef8e56d7e" data-category-name="Presentes" data-category-icon="gift" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-parent-name="Compras Pessoais"></span>
 
-        <span class="category-option" data-category-id="e5a1b83e-c9e6-4c52-b25d-30b33fe185f9" data-category-name="Roupas" data-category-icon="shirt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1833255-50da-4005-a2c9-fbdfed83bace" data-category-parent-name="Compras Pessoais"></span>
+        <span class="category-option" data-category-id="40cd138f-d135-479c-bbbc-638de53edfee" data-category-name="Roupas" data-category-icon="shirt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="996e9cab-d44a-45b6-be2d-c463c75f4a4d" data-category-parent-name="Compras Pessoais"></span>
 
-        <span class="category-option" data-category-id="57965606-093d-49f4-8af3-1894b816c2e6" data-category-name="Doações e Apoio" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE"></span>
+        <span class="category-option" data-category-id="c8692d71-d8dc-4ff1-bb06-10304f7e25ff" data-category-name="Doações e Apoio" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE"></span>
 
-        <span class="category-option" data-category-id="51289b45-2141-4ff1-b048-9bd5d071d00b" data-category-name="Apoio familiar" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="57965606-093d-49f4-8af3-1894b816c2e6" data-category-parent-name="Doações e Apoio"></span>
+        <span class="category-option" data-category-id="a4a84b15-15eb-4e40-986d-b9eea1c15081" data-category-name="Apoio familiar" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c8692d71-d8dc-4ff1-bb06-10304f7e25ff" data-category-parent-name="Doações e Apoio"></span>
 
-        <span class="category-option" data-category-id="babe4b20-396a-4c20-bf6c-b42a877c340a" data-category-name="Caridade" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="57965606-093d-49f4-8af3-1894b816c2e6" data-category-parent-name="Doações e Apoio"></span>
+        <span class="category-option" data-category-id="169e6abb-d682-4bb7-8ff2-cb998c58ef82" data-category-name="Caridade" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c8692d71-d8dc-4ff1-bb06-10304f7e25ff" data-category-parent-name="Doações e Apoio"></span>
 
-        <span class="category-option" data-category-id="366eeb7c-7561-4a8f-a441-cc44fdd0d5a0" data-category-name="Igreja" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="57965606-093d-49f4-8af3-1894b816c2e6" data-category-parent-name="Doações e Apoio"></span>
+        <span class="category-option" data-category-id="7332c74e-ced5-4b94-a152-f1373e9575db" data-category-name="Igreja" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c8692d71-d8dc-4ff1-bb06-10304f7e25ff" data-category-parent-name="Doações e Apoio"></span>
 
-        <span class="category-option" data-category-id="c2caef60-adf5-4133-9e84-fef2fb8d11ae" data-category-name="Presentes especiais" data-category-icon="gift" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="57965606-093d-49f4-8af3-1894b816c2e6" data-category-parent-name="Doações e Apoio"></span>
+        <span class="category-option" data-category-id="c9267fb2-613c-47ed-b50f-b9d4034d6bee" data-category-name="Presentes especiais" data-category-icon="gift" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c8692d71-d8dc-4ff1-bb06-10304f7e25ff" data-category-parent-name="Doações e Apoio"></span>
 
-        <span class="category-option" data-category-id="73e1cb91-650a-48bd-9320-67465ec30756" data-category-name="Educação e Trabalho" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="120000" data-limit-spent="48000"></span>
+        <span class="category-option" data-category-id="f3d25b8b-ebd4-4eff-a094-4e60cf471df5" data-category-name="Educação e Trabalho" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="120000" data-limit-spent="48000"></span>
 
-        <span class="category-option" data-category-id="3a3aed9d-7a30-43fc-a8dc-673a1338de2b" data-category-name="Certificações" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="73e1cb91-650a-48bd-9320-67465ec30756" data-category-parent-name="Educação e Trabalho"></span>
+        <span class="category-option" data-category-id="c067e6bb-6b6d-4a36-8037-404e52f4d35a" data-category-name="Certificações" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f3d25b8b-ebd4-4eff-a094-4e60cf471df5" data-category-parent-name="Educação e Trabalho"></span>
 
-        <span class="category-option" data-category-id="778aa18e-a3d6-475e-85b0-cd2284d7b605" data-category-name="Cursos profissionais" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="73e1cb91-650a-48bd-9320-67465ec30756" data-category-parent-name="Educação e Trabalho"></span>
+        <span class="category-option" data-category-id="9a8ae919-8ad7-45de-bf47-bc0dded623a1" data-category-name="Cursos profissionais" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f3d25b8b-ebd4-4eff-a094-4e60cf471df5" data-category-parent-name="Educação e Trabalho"></span>
 
-        <span class="category-option" data-category-id="6d432fc7-9a46-4bb2-96bd-965f02a80228" data-category-name="Escola/Faculdade" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="73e1cb91-650a-48bd-9320-67465ec30756" data-category-parent-name="Educação e Trabalho"></span>
+        <span class="category-option" data-category-id="c455d022-c236-4f6d-a0c5-fc3e54bf3885" data-category-name="Escola/Faculdade" data-category-icon="graduation-cap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f3d25b8b-ebd4-4eff-a094-4e60cf471df5" data-category-parent-name="Educação e Trabalho"></span>
 
-        <span class="category-option" data-category-id="acd9f3d1-f3bc-4058-8528-baa051a52311" data-category-name="Ferramentas de trabalho" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="73e1cb91-650a-48bd-9320-67465ec30756" data-category-parent-name="Educação e Trabalho"></span>
+        <span class="category-option" data-category-id="22b6a6cd-e012-4cfd-b2e1-5e7bddc17ab4" data-category-name="Ferramentas de trabalho" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f3d25b8b-ebd4-4eff-a094-4e60cf471df5" data-category-parent-name="Educação e Trabalho"></span>
 
-        <span class="category-option" data-category-id="2e113eb0-86ef-4d4c-bbd5-128b66696923" data-category-name="Livros técnicos" data-category-icon="book-open" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="73e1cb91-650a-48bd-9320-67465ec30756" data-category-parent-name="Educação e Trabalho"></span>
+        <span class="category-option" data-category-id="168f4392-a26d-40f3-b20e-2a6d459eee57" data-category-name="Livros técnicos" data-category-icon="book-open" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f3d25b8b-ebd4-4eff-a094-4e60cf471df5" data-category-parent-name="Educação e Trabalho"></span>
 
-        <span class="category-option" data-category-id="d79598aa-9d3e-49c7-8767-4528b98982b8" data-category-name="Material de estudo" data-category-icon="book-open" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="73e1cb91-650a-48bd-9320-67465ec30756" data-category-parent-name="Educação e Trabalho"></span>
+        <span class="category-option" data-category-id="ee7729b4-94b8-4779-9749-58e3dcba0eb0" data-category-name="Material de estudo" data-category-icon="book-open" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f3d25b8b-ebd4-4eff-a094-4e60cf471df5" data-category-parent-name="Educação e Trabalho"></span>
 
-        <span class="category-option" data-category-id="9a4358d4-744f-4213-b292-bf41870bdc6f" data-category-name="Esporte e Bem-estar" data-category-icon="trophy" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="70000" data-limit-spent="14900"></span>
+        <span class="category-option" data-category-id="2539d1a7-dd22-48d2-9967-470118bea417" data-category-name="Esporte e Bem-estar" data-category-icon="trophy" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="70000" data-limit-spent="14900"></span>
 
-        <span class="category-option" data-category-id="881101c4-a595-4c7d-8cf0-a9b7a8116872" data-category-name="Academia" data-category-icon="dumbbell" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9a4358d4-744f-4213-b292-bf41870bdc6f" data-category-parent-name="Esporte e Bem-estar"></span>
+        <span class="category-option" data-category-id="5a29efaa-9f38-4786-aa35-5bbc9d45b657" data-category-name="Academia" data-category-icon="dumbbell" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="2539d1a7-dd22-48d2-9967-470118bea417" data-category-parent-name="Esporte e Bem-estar"></span>
 
-        <span class="category-option" data-category-id="589ad05a-9132-4130-a836-ab8dc6b6d3c3" data-category-name="Esportes" data-category-icon="trophy" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9a4358d4-744f-4213-b292-bf41870bdc6f" data-category-parent-name="Esporte e Bem-estar"></span>
+        <span class="category-option" data-category-id="2926f31b-255e-4015-acf9-45e971cf374f" data-category-name="Esportes" data-category-icon="trophy" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="2539d1a7-dd22-48d2-9967-470118bea417" data-category-parent-name="Esporte e Bem-estar"></span>
 
-        <span class="category-option" data-category-id="d4b888e0-ad44-4a22-907e-631a79ad3148" data-category-name="Massagem/Estética" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9a4358d4-744f-4213-b292-bf41870bdc6f" data-category-parent-name="Esporte e Bem-estar"></span>
+        <span class="category-option" data-category-id="a39037a7-6c1c-4993-a112-f91305000fb6" data-category-name="Massagem/Estética" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="2539d1a7-dd22-48d2-9967-470118bea417" data-category-parent-name="Esporte e Bem-estar"></span>
 
-        <span class="category-option" data-category-id="c33b8bd3-698e-44c2-9f40-1b59ae946ab8" data-category-name="Personal trainer" data-category-icon="dumbbell" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9a4358d4-744f-4213-b292-bf41870bdc6f" data-category-parent-name="Esporte e Bem-estar"></span>
+        <span class="category-option" data-category-id="5e108719-e0fc-429d-9c01-d9afb2822258" data-category-name="Personal trainer" data-category-icon="dumbbell" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="2539d1a7-dd22-48d2-9967-470118bea417" data-category-parent-name="Esporte e Bem-estar"></span>
 
-        <span class="category-option" data-category-id="9e9eca79-9657-45f1-a00b-a5b77e24f76c" data-category-name="Suplementos" data-category-icon="dumbbell" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9a4358d4-744f-4213-b292-bf41870bdc6f" data-category-parent-name="Esporte e Bem-estar"></span>
+        <span class="category-option" data-category-id="b554d3b6-f11d-432a-9953-7e51c61f76a9" data-category-name="Suplementos" data-category-icon="dumbbell" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="2539d1a7-dd22-48d2-9967-470118bea417" data-category-parent-name="Esporte e Bem-estar"></span>
 
-        <span class="category-option" data-category-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-name="Financeiro" data-category-icon="chart-column" data-category-color="slate" data-category-type="EXPENSE"></span>
+        <span class="category-option" data-category-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-name="Financeiro" data-category-icon="chart-column" data-category-color="slate" data-category-type="EXPENSE"></span>
 
-        <span class="category-option" data-category-id="6fe92024-cbce-4085-861b-f87eef6399f4" data-category-name="Anuidade de cartão" data-category-icon="credit-card" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-parent-name="Financeiro"></span>
+        <span class="category-option" data-category-id="25ffed0d-714e-44de-9296-8314070f849b" data-category-name="Anuidade de cartão" data-category-icon="credit-card" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-parent-name="Financeiro"></span>
 
-        <span class="category-option" data-category-id="841f460e-3729-44f9-87c9-2500514843d5" data-category-name="Empréstimos" data-category-icon="banknote" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-parent-name="Financeiro"></span>
+        <span class="category-option" data-category-id="fcc40904-369b-48fb-88f7-cab3049af6b9" data-category-name="Empréstimos" data-category-icon="banknote" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-parent-name="Financeiro"></span>
 
-        <span class="category-option" data-category-id="3b029334-d53d-4774-8036-a9186c77767d" data-category-name="Financiamentos" data-category-icon="banknote" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-parent-name="Financeiro"></span>
+        <span class="category-option" data-category-id="d1b911b4-db2b-4f5e-8aa1-b03b23861b84" data-category-name="Financiamentos" data-category-icon="banknote" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-parent-name="Financeiro"></span>
 
-        <span class="category-option" data-category-id="7c80f8a8-0661-40e2-a1c3-fc753c950821" data-category-name="IOF" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-parent-name="Financeiro"></span>
+        <span class="category-option" data-category-id="c4fd45b1-b78b-4699-9798-e33abdd38957" data-category-name="IOF" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-parent-name="Financeiro"></span>
 
-        <span class="category-option" data-category-id="ff06fbe5-50b5-46b5-a82d-2914264b0e07" data-category-name="Juros" data-category-icon="percent" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-parent-name="Financeiro"></span>
+        <span class="category-option" data-category-id="febaf2a7-4e0d-4af8-afc7-f9bc426786e8" data-category-name="Juros" data-category-icon="percent" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-parent-name="Financeiro"></span>
 
-        <span class="category-option" data-category-id="1ae4aec3-3eb6-43a9-a4c6-34af100cdb5f" data-category-name="Multas" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-parent-name="Financeiro"></span>
+        <span class="category-option" data-category-id="f6a29458-6bd6-41bb-b878-de1e90608a0b" data-category-name="Multas" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-parent-name="Financeiro"></span>
 
-        <span class="category-option" data-category-id="0f323fff-eb4c-46f6-9991-9dcb1945aa94" data-category-name="Tarifas bancárias" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="50f96c34-855c-4f26-b5a8-d0fdd10f81f0" data-category-parent-name="Financeiro"></span>
+        <span class="category-option" data-category-id="0f1d1ebc-078f-4da2-a303-558efc1bc57c" data-category-name="Tarifas bancárias" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7824aa97-b867-43c8-8c8d-6ee8bee97bbf" data-category-parent-name="Financeiro"></span>
 
-        <span class="category-option" data-category-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-name="Lazer" data-category-icon="popcorn" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="150000" data-limit-spent="117990"></span>
+        <span class="category-option" data-category-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-name="Lazer" data-category-icon="popcorn" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="150000" data-limit-spent="117990"></span>
 
-        <span class="category-option" data-category-id="7a6d6d77-f823-4cc4-8445-91ba39256bbf" data-category-name="Cinema/Eventos" data-category-icon="film" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-parent-name="Lazer"></span>
+        <span class="category-option" data-category-id="36104ed3-d68b-4083-a803-da821ec3cb2f" data-category-name="Cinema/Eventos" data-category-icon="film" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-parent-name="Lazer"></span>
 
-        <span class="category-option" data-category-id="0c53f14e-6065-4bd5-aae1-27ade93308f9" data-category-name="Clubes/Assinaturas" data-category-icon="popcorn" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-parent-name="Lazer"></span>
+        <span class="category-option" data-category-id="b6970cea-c54b-421d-bc55-8925ca9abfb7" data-category-name="Clubes/Assinaturas" data-category-icon="popcorn" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-parent-name="Lazer"></span>
 
-        <span class="category-option" data-category-id="bed635f2-1927-4470-84d5-ec5ce937d4b2" data-category-name="Hobbies" data-category-icon="palette" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-parent-name="Lazer"></span>
+        <span class="category-option" data-category-id="346b2974-627d-469c-914f-55d27c129066" data-category-name="Hobbies" data-category-icon="palette" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-parent-name="Lazer"></span>
 
-        <span class="category-option" data-category-id="2184604b-1286-4c32-ab9b-ba2172a7112e" data-category-name="Jogos" data-category-icon="gamepad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-parent-name="Lazer"></span>
+        <span class="category-option" data-category-id="0817903f-de55-4157-982b-e0b95eeb223f" data-category-name="Jogos" data-category-icon="gamepad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-parent-name="Lazer"></span>
 
-        <span class="category-option" data-category-id="4b9328b8-9421-4fb2-9bd2-13652fbdca6e" data-category-name="Passeios" data-category-icon="footprints" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-parent-name="Lazer"></span>
+        <span class="category-option" data-category-id="fd34eee0-19a3-4611-957d-7ce763c0ba63" data-category-name="Passeios" data-category-icon="footprints" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-parent-name="Lazer"></span>
 
-        <span class="category-option" data-category-id="9b7e0532-e711-44b0-9a64-310056325a98" data-category-name="Streaming" data-category-icon="film" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-parent-name="Lazer"></span>
+        <span class="category-option" data-category-id="151e62ef-4f73-4d24-a10f-f3b2e3a5165b" data-category-name="Streaming" data-category-icon="film" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-parent-name="Lazer"></span>
 
-        <span class="category-option" data-category-id="27a00e87-4aea-4782-bf49-bb9c7ab9da4c" data-category-name="Viagens" data-category-icon="plane" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d96544e3-12a5-4bc4-9254-629cd7473748" data-category-parent-name="Lazer"></span>
+        <span class="category-option" data-category-id="8280e7ac-f46d-4800-b871-fece8bce94e5" data-category-name="Viagens" data-category-icon="plane" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="d1fb1b89-5420-4797-9a9e-6cdaa41d04e6" data-category-parent-name="Lazer"></span>
 
-        <span class="category-option" data-category-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-name="Lazer Familiar" data-category-icon="popcorn" data-category-color="slate" data-category-type="EXPENSE"></span>
+        <span class="category-option" data-category-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-name="Lazer Familiar" data-category-icon="popcorn" data-category-color="slate" data-category-type="EXPENSE"></span>
 
-        <span class="category-option" data-category-id="35543a08-fcc4-4fc7-bf4c-568166e858a5" data-category-name="Acessórios pet" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="bc0b03be-46c9-4dfd-a291-27ce59f3716b" data-category-name="Acessórios pet" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="c839fe71-20e2-4d18-bb69-5e87a8f4a028" data-category-name="Banho e tosa pet" data-category-icon="scissors" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="19b36305-b28a-4af7-aef2-8bb46d0df3b8" data-category-name="Banho e tosa pet" data-category-icon="scissors" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="1c22198a-6a9b-43aa-96a7-5384e3e2166e" data-category-name="Brinquedos" data-category-icon="gamepad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="c838b207-fb2c-40ea-86bc-e4fd2c6da574" data-category-name="Brinquedos" data-category-icon="gamepad" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="a2dd8cd2-66da-47c5-9509-cb49bb260a3e" data-category-name="Brinquedos pet" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="4474ced7-3abf-485f-83c2-3355b8948b9b" data-category-name="Brinquedos pet" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="4f605e11-878a-49f8-a875-ccaa5704c04d" data-category-name="Hotel/Creche pet" data-category-icon="paw-print" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="9f6e4257-ba58-4c73-a17e-3cb9fe032852" data-category-name="Hotel/Creche pet" data-category-icon="paw-print" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="b08a92db-d3ae-4f2c-86d3-17f95a976f35" data-category-name="Passeios em família" data-category-icon="footprints" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="db069afc-3db7-45b0-b004-f0897160ddb6" data-category-name="Passeios em família" data-category-icon="footprints" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="9a2f5fcc-e424-4cb1-a27b-e12e0e00ad7f" data-category-name="Petiscos pet" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="ff7e562b-c7d9-45a1-b30a-f112a8daec5b" data-category-name="Petiscos pet" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="6c6006e5-2694-403e-9de5-e72344f2f933" data-category-name="Presentes para família" data-category-icon="gift" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="3f4f7ae3-7760-4ee3-9ece-adb2ca58788d" data-category-parent-name="Lazer Familiar"></span>
+        <span class="category-option" data-category-id="91bb814f-1573-4fc0-a240-33e87203032e" data-category-name="Presentes para família" data-category-icon="gift" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="230e2a4b-27e9-4ea3-9ff3-bcfaa8c294f1" data-category-parent-name="Lazer Familiar"></span>
 
-        <span class="category-option" data-category-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-name="Moradia" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="480000" data-limit-spent="471780"></span>
+        <span class="category-option" data-category-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-name="Moradia" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="480000" data-limit-spent="471780"></span>
 
-        <span class="category-option" data-category-id="0642bbf7-0931-40ed-b54b-ddd565ed6bda" data-category-name="Aluguel" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="03bd475c-4062-4777-a7f5-2754aa28d61a" data-category-name="Aluguel" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="2d879f54-4897-4b5a-80f6-37ea93c6dfcd" data-category-name="Condomínio" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="bc5bbab7-1bf1-424d-bbae-fb9a38061b53" data-category-name="Condomínio" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="45405c00-e8b1-4327-9da7-2423646dd3f2" data-category-name="Energia elétrica" data-category-icon="zap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="5ad805e9-d4b9-46c4-8c28-8d38044ab2aa" data-category-name="Energia elétrica" data-category-icon="zap" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="51262441-e517-45f6-9819-e49699f9cb03" data-category-name="Gás" data-category-icon="flame" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="ca005f5d-9be1-4746-ab7c-595e30b41471" data-category-name="Gás" data-category-icon="flame" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="5532f762-6f70-455f-acdb-d773c2bdbcfb" data-category-name="Internet residencial" data-category-icon="wifi" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="bdb661ee-d8a0-41ac-8a4f-51872d59fe3c" data-category-name="Internet residencial" data-category-icon="wifi" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="4373e182-9f8f-4472-b6a5-20f4ce84fc0a" data-category-name="IPTU" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="c841d3ae-7ab4-405b-9956-ec3e2d44164f" data-category-name="IPTU" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="d8e14bb3-e982-4563-bd09-de447c596ffd" data-category-name="Manutenção da casa" data-category-icon="wrench" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="c0efc028-4a93-4f19-80a9-3404e6875be3" data-category-name="Manutenção da casa" data-category-icon="wrench" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="0f5b45e4-21ba-4976-99db-b788013e3d34" data-category-name="Seguro residencial" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="5c694483-887f-4657-b5ae-13ddacce94e3" data-category-name="Seguro residencial" data-category-icon="house" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="bbbced57-ae59-4ffb-8c2f-d56a036ecc33" data-category-name="Água" data-category-icon="droplets" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="f969b69d-3a34-491d-a4ee-4da74c2d7f2a" data-category-parent-name="Moradia"></span>
+        <span class="category-option" data-category-id="3c6cccdc-da36-43cc-81d4-c0dc77d19413" data-category-name="Água" data-category-icon="droplets" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="c3388343-2696-42a9-b549-d4b075c2a1c2" data-category-parent-name="Moradia"></span>
 
-        <span class="category-option" data-category-id="fc8602a6-ead9-460b-9bdf-bfac633ee73b" data-category-name="Obrigações e Documentos" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE"></span>
+        <span class="category-option" data-category-id="8a76eee7-5561-477c-9a1a-3c1b9ca6b5cb" data-category-name="Obrigações e Documentos" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE"></span>
 
-        <span class="category-option" data-category-id="45c0e7b0-59bf-4e8a-a1fd-a2b0e0f0f9a1" data-category-name="Cartório" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="fc8602a6-ead9-460b-9bdf-bfac633ee73b" data-category-parent-name="Obrigações e Documentos"></span>
+        <span class="category-option" data-category-id="724fed12-afa1-4a30-93a4-0c378238fcc7" data-category-name="Cartório" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="8a76eee7-5561-477c-9a1a-3c1b9ca6b5cb" data-category-parent-name="Obrigações e Documentos"></span>
 
-        <span class="category-option" data-category-id="30ae52df-dc7b-499d-b5c7-2223ea096c40" data-category-name="Documentos" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="fc8602a6-ead9-460b-9bdf-bfac633ee73b" data-category-parent-name="Obrigações e Documentos"></span>
+        <span class="category-option" data-category-id="af67058a-d20f-4754-b1bb-8e795c66c7d2" data-category-name="Documentos" data-category-icon="briefcase" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="8a76eee7-5561-477c-9a1a-3c1b9ca6b5cb" data-category-parent-name="Obrigações e Documentos"></span>
 
-        <span class="category-option" data-category-id="f1c2a446-75c7-4454-98a9-50104ac6edcc" data-category-name="Imposto de renda" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="fc8602a6-ead9-460b-9bdf-bfac633ee73b" data-category-parent-name="Obrigações e Documentos"></span>
+        <span class="category-option" data-category-id="fb8850fa-d6ce-4fbc-bdf0-f68e7938c8a9" data-category-name="Imposto de renda" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="8a76eee7-5561-477c-9a1a-3c1b9ca6b5cb" data-category-parent-name="Obrigações e Documentos"></span>
 
-        <span class="category-option" data-category-id="ef3c00e0-3562-4513-ac79-9f53330eaac4" data-category-name="Seguro obrigatório" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="fc8602a6-ead9-460b-9bdf-bfac633ee73b" data-category-parent-name="Obrigações e Documentos"></span>
+        <span class="category-option" data-category-id="fffcd26f-2e8b-4bc5-a6d6-c66157aa9351" data-category-name="Seguro obrigatório" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="8a76eee7-5561-477c-9a1a-3c1b9ca6b5cb" data-category-parent-name="Obrigações e Documentos"></span>
 
-        <span class="category-option" data-category-id="4c6f012c-ba0e-4d46-a678-adf62daf900e" data-category-name="Taxas públicas" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="fc8602a6-ead9-460b-9bdf-bfac633ee73b" data-category-parent-name="Obrigações e Documentos"></span>
+        <span class="category-option" data-category-id="0d5ecef6-b39a-47b1-bd78-4930007351d3" data-category-name="Taxas públicas" data-category-icon="receipt" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="8a76eee7-5561-477c-9a1a-3c1b9ca6b5cb" data-category-parent-name="Obrigações e Documentos"></span>
 
-        <span class="category-option" data-category-id="300948bc-d643-46d6-9070-9e3cef1af906" data-category-name="Pet" data-category-icon="paw-print" data-category-color="slate" data-category-type="EXPENSE"></span>
+        <span class="category-option" data-category-id="efcf370e-61b9-445c-b002-f3f02dab5ee8" data-category-name="Pet" data-category-icon="paw-print" data-category-color="slate" data-category-type="EXPENSE"></span>
 
-        <span class="category-option" data-category-id="24514809-1694-492f-ab3c-9ede31ce24bc" data-category-name="Areia/Higiene" data-category-icon="brush" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="300948bc-d643-46d6-9070-9e3cef1af906" data-category-parent-name="Pet"></span>
+        <span class="category-option" data-category-id="98847394-24e0-441d-900c-182f45c6724a" data-category-name="Areia/Higiene" data-category-icon="brush" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="efcf370e-61b9-445c-b002-f3f02dab5ee8" data-category-parent-name="Pet"></span>
 
-        <span class="category-option" data-category-id="c22c2e91-ac44-4f3b-85b0-c2808d1e52bb" data-category-name="Medicamentos" data-category-icon="pill" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="300948bc-d643-46d6-9070-9e3cef1af906" data-category-parent-name="Pet"></span>
+        <span class="category-option" data-category-id="7d43931e-834d-4d90-b3fe-b7c48d5e9006" data-category-name="Medicamentos" data-category-icon="pill" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="efcf370e-61b9-445c-b002-f3f02dab5ee8" data-category-parent-name="Pet"></span>
 
-        <span class="category-option" data-category-id="7aec6d8f-b3be-407f-9f74-58be9f177227" data-category-name="Plano de saúde pet" data-category-icon="heart-pulse" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="300948bc-d643-46d6-9070-9e3cef1af906" data-category-parent-name="Pet"></span>
+        <span class="category-option" data-category-id="c726edbf-4bac-4c4e-86e7-06208ae356f2" data-category-name="Plano de saúde pet" data-category-icon="heart-pulse" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="efcf370e-61b9-445c-b002-f3f02dab5ee8" data-category-parent-name="Pet"></span>
 
-        <span class="category-option" data-category-id="75acac82-4c93-4b7c-acfe-fe25bd969be9" data-category-name="Ração" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="300948bc-d643-46d6-9070-9e3cef1af906" data-category-parent-name="Pet"></span>
+        <span class="category-option" data-category-id="3c99eb27-db8e-41aa-a7ce-80f9fd190c5f" data-category-name="Ração" data-category-icon="bone" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="efcf370e-61b9-445c-b002-f3f02dab5ee8" data-category-parent-name="Pet"></span>
 
-        <span class="category-option" data-category-id="e82c5e15-f163-43d5-8b55-89e461360594" data-category-name="Vacinas" data-category-icon="syringe" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="300948bc-d643-46d6-9070-9e3cef1af906" data-category-parent-name="Pet"></span>
+        <span class="category-option" data-category-id="d64672ec-156f-448e-afc4-641b27d7c2b1" data-category-name="Vacinas" data-category-icon="syringe" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="efcf370e-61b9-445c-b002-f3f02dab5ee8" data-category-parent-name="Pet"></span>
 
-        <span class="category-option" data-category-id="9876772b-6965-4b07-8619-75b6db3d3f9c" data-category-name="Veterinário" data-category-icon="stethoscope" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="300948bc-d643-46d6-9070-9e3cef1af906" data-category-parent-name="Pet"></span>
+        <span class="category-option" data-category-id="48394a4e-26f3-46d0-9090-a392a2aa6147" data-category-name="Veterinário" data-category-icon="stethoscope" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="efcf370e-61b9-445c-b002-f3f02dab5ee8" data-category-parent-name="Pet"></span>
 
-        <span class="category-option" data-category-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-name="Refeições" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE"></span>
+        <span class="category-option" data-category-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-name="Refeições" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE"></span>
 
-        <span class="category-option" data-category-id="71b57986-a1ad-4b21-9111-615f3745a31a" data-category-name="Bar" data-category-icon="beer" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-parent-name="Refeições"></span>
+        <span class="category-option" data-category-id="89b297bf-dfc2-4c82-9e3b-37994485ed1e" data-category-name="Bar" data-category-icon="beer" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-parent-name="Refeições"></span>
 
-        <span class="category-option" data-category-id="14db0e76-643d-48f3-b928-420e5937a0b5" data-category-name="Café" data-category-icon="coffee" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-parent-name="Refeições"></span>
+        <span class="category-option" data-category-id="c1a77694-fb45-4b42-91b5-37cf3f9d0eac" data-category-name="Café" data-category-icon="coffee" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-parent-name="Refeições"></span>
 
-        <span class="category-option" data-category-id="d416ea41-a169-4369-86e1-f864efbd166d" data-category-name="Delivery" data-category-icon="bike" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-parent-name="Refeições"></span>
+        <span class="category-option" data-category-id="8447f28e-9bdb-42be-86f3-0ea4139d7585" data-category-name="Delivery" data-category-icon="bike" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-parent-name="Refeições"></span>
 
-        <span class="category-option" data-category-id="b5064d64-b12f-4ad3-aa02-ea404d065e89" data-category-name="Doces/Sobremesas" data-category-icon="cake" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-parent-name="Refeições"></span>
+        <span class="category-option" data-category-id="dc319949-dfdc-4168-ba69-90ca953bc2cb" data-category-name="Doces/Sobremesas" data-category-icon="cake" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-parent-name="Refeições"></span>
 
-        <span class="category-option" data-category-id="7e5ec540-5181-492a-8888-96ff4086a73a" data-category-name="Lanches" data-category-icon="coffee" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-parent-name="Refeições"></span>
+        <span class="category-option" data-category-id="cd34af68-7e25-4309-9843-fee359b61e70" data-category-name="Lanches" data-category-icon="coffee" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-parent-name="Refeições"></span>
 
-        <span class="category-option" data-category-id="c0b46376-e2c9-4a9c-ac82-5b08fb7f0642" data-category-name="Marmitas" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-parent-name="Refeições"></span>
+        <span class="category-option" data-category-id="43565764-3971-4606-95e0-51142b278b30" data-category-name="Marmitas" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-parent-name="Refeições"></span>
 
-        <span class="category-option" data-category-id="71767f31-754e-4af0-834c-1e008a33d853" data-category-name="Restaurante" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="259666d9-7ea5-44e0-929a-2b6dd0c19892" data-category-parent-name="Refeições"></span>
+        <span class="category-option" data-category-id="af819c60-f734-400c-bafd-4f58a4d2039a" data-category-name="Restaurante" data-category-icon="utensils" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="5f759e1b-8d9c-4981-b41d-0198821104da" data-category-parent-name="Refeições"></span>
 
-        <span class="category-option" data-category-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-name="Saúde" data-category-icon="heart-pulse" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="90000" data-limit-spent="83500"></span>
+        <span class="category-option" data-category-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-name="Saúde" data-category-icon="heart-pulse" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="90000" data-limit-spent="83500"></span>
 
-        <span class="category-option" data-category-id="dcc81b2d-58d6-4490-b40b-b9b89b761fbb" data-category-name="Consulta médica" data-category-icon="stethoscope" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-parent-name="Saúde"></span>
+        <span class="category-option" data-category-id="86c45707-ae72-496f-848a-2c85e2d8a2c2" data-category-name="Consulta médica" data-category-icon="stethoscope" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-parent-name="Saúde"></span>
 
-        <span class="category-option" data-category-id="2a47c5a4-12b7-4c08-8ba2-b30578b3e0a7" data-category-name="Dentista" data-category-icon="stethoscope" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-parent-name="Saúde"></span>
+        <span class="category-option" data-category-id="9746eea2-a044-4628-a213-4d14d984438b" data-category-name="Dentista" data-category-icon="stethoscope" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-parent-name="Saúde"></span>
 
-        <span class="category-option" data-category-id="a92cdc40-9bbe-4c64-9d7b-602c4961f3a2" data-category-name="Exames" data-category-icon="syringe" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-parent-name="Saúde"></span>
+        <span class="category-option" data-category-id="5b7f9b84-92c4-4788-a7b2-00408465d8a2" data-category-name="Exames" data-category-icon="syringe" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-parent-name="Saúde"></span>
 
-        <span class="category-option" data-category-id="0a4b19d4-45e1-4966-96a9-31e4e41bae9f" data-category-name="Farmácia" data-category-icon="pill" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-parent-name="Saúde"></span>
+        <span class="category-option" data-category-id="68b4cacd-27a3-4966-bf04-c297d264106f" data-category-name="Farmácia" data-category-icon="pill" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-parent-name="Saúde"></span>
 
-        <span class="category-option" data-category-id="b609d756-abfc-4743-9aca-9614dbd62d2c" data-category-name="Plano de saúde" data-category-icon="heart-pulse" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-parent-name="Saúde"></span>
+        <span class="category-option" data-category-id="ad296902-9f0d-4203-8340-a4f32fa8dc14" data-category-name="Plano de saúde" data-category-icon="heart-pulse" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-parent-name="Saúde"></span>
 
-        <span class="category-option" data-category-id="3744aaf1-2461-448c-94da-811c905dfaed" data-category-name="Terapia" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-parent-name="Saúde"></span>
+        <span class="category-option" data-category-id="11370c9f-682a-4594-87a8-fb5b3b687f6c" data-category-name="Terapia" data-category-icon="hand-heart" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-parent-name="Saúde"></span>
 
-        <span class="category-option" data-category-id="d64982d8-434b-4c4a-b482-002b902acb61" data-category-name="Óculos/Lentes" data-category-icon="shopping-bag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="cc2add8b-ff48-428b-b083-b930ed07f472" data-category-parent-name="Saúde"></span>
+        <span class="category-option" data-category-id="d8fcafd9-aaa1-474b-affc-c7546f58d5ab" data-category-name="Óculos/Lentes" data-category-icon="shopping-bag" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="71e5bf15-9bfd-4928-b123-e8a9964c0644" data-category-parent-name="Saúde"></span>
 
-        <span class="category-option" data-category-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-name="Transporte" data-category-icon="bus" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="120000" data-limit-spent="43000"></span>
+        <span class="category-option" data-category-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-name="Transporte" data-category-icon="bus" data-category-color="slate" data-category-type="EXPENSE" data-limit-max="120000" data-limit-spent="43000"></span>
 
-        <span class="category-option" data-category-id="2969ec9f-ddbb-4521-8eb5-4bdcae2f8c15" data-category-name="Aplicativo/Taxi essencial" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="c8ef0daa-b049-4a79-b09d-22fcb1770f55" data-category-name="Aplicativo/Taxi essencial" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
-        <span class="category-option" data-category-id="d64dba1a-399f-4fd4-a97b-cafd27b3698e" data-category-name="Combustível" data-category-icon="fuel" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="8f323647-86f2-4b8f-a2cf-8208b3241873" data-category-name="Combustível" data-category-icon="fuel" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
-        <span class="category-option" data-category-id="d9b34071-66fb-49e9-82ea-df8ddd757905" data-category-name="Estacionamento" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="69298428-a98c-430f-af86-8ff5720f7b55" data-category-name="Estacionamento" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
-        <span class="category-option" data-category-id="5e7cbab9-9b30-4f3d-83aa-51792d0cb4a7" data-category-name="IPVA/Licenciamento" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="167f01a2-7664-487c-b9fd-5e1dacaa3a59" data-category-name="IPVA/Licenciamento" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
-        <span class="category-option" data-category-id="e169ab52-7074-4558-93e3-3842ca38bdc2" data-category-name="Manutenção do veículo" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="83d8720c-f7d9-4919-bf5a-9c8f5b57d187" data-category-name="Manutenção do veículo" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
-        <span class="category-option" data-category-id="283bf1f0-cb8a-49bd-b49d-eeb5b1689056" data-category-name="Pedágio" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="730c50f3-9a2a-475a-a56f-3cfa08c26ed1" data-category-name="Pedágio" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
-        <span class="category-option" data-category-id="792b2f89-73c0-47f0-983b-22a9360952b4" data-category-name="Seguro do veículo" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="0b0cefb8-1b07-4d04-9261-94066a94633f" data-category-name="Seguro do veículo" data-category-icon="car" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
-        <span class="category-option" data-category-id="d03d8228-1363-4c09-acbf-2ef3deed21ea" data-category-name="Transporte público" data-category-icon="bus" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="9fb3c43e-2c24-4cd2-ac01-4bb993ca10e1" data-category-parent-name="Transporte"></span>
+        <span class="category-option" data-category-id="99bf58c3-fef5-4082-a609-85b48ff982b6" data-category-name="Transporte público" data-category-icon="bus" data-category-color="slate" data-category-type="EXPENSE" data-category-parent-id="7fc035d0-973f-46c8-8745-2a85542a9645" data-category-parent-name="Transporte"></span>
 
     </div>
 </div>

@@ -1,7 +1,7 @@
 {
   "source": {
-    "commit": "a64d70c3b7f59fb97e628ea03e0141f0aa039050",
-    "version": "v1.0.0-beta.7"
+    "commit": "beb3998a47a28aa0b14c4292db60944311985590",
+    "version": "v1.0.0-beta.8"
   },
   "reference": {
     "month": "2026-11",
@@ -65,12 +65,10 @@
     },
     {
       "id": "metas",
-      "label": "Metas e Reservas",
+      "label": "Metas",
       "route": "/metas",
       "page": "/demo/metas.html",
-      "aliases": [
-        "/demo/metas-reservas.html"
-      ],
+      "aliases": [],
       "screenshots": {
         "desktop": "/screenshots/desktop/metas.webp",
         "mobile": "/screenshots/mobile/metas.webp"

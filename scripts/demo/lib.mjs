@@ -39,8 +39,8 @@ export function parseArgs(argv) {
 export function usage() {
   return `Uso: node scripts/demo/refresh-contabase-demo.mjs [opções]
 
-  --source <caminho>       Repositório fonte do ContaBase (padrão: ../contabase-dev)
-  --commit <sha>           Commit aprovado usado no snapshot (padrão: a64d70c3)
+  --source <caminho>       Repositório fonte do ContaBase (padrão: ../contabase)
+  --commit <sha>           Commit aprovado usado no snapshot (padrão: beb3998a)
   --reference-month YYYY-MM  Mês de referência; por padrão usa o mês atual
   --check                  Gera em diretório temporário e compara com o publicado
   --keep-temp              Mantém worktree e runtime para depuração

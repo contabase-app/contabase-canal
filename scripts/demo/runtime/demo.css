@@ -1,1 +1,10 @@
 html,body{min-height:100%}a[data-demo-disabled]{cursor:default}.cb-v2-setup-notice{display:none!important}#demo-lancamento-container[hidden]{display:none!important}body.demo-sheet-open{overflow:hidden}
+/* O dashboard real monta as regiões do desktop por JavaScript e as devolve ao DOM
+   canônico no mobile. A demo é estática: mantém a composição de desktop capturada
+   e empilha as mesmas regiões abaixo de 1200px. */
+@media (max-width:1199px){
+.cbp-grid--contract.is-regions{display:flex;flex-direction:column;gap:var(--ui-layout-gap-compact,14px)}
+.cbp-grid--contract.is-regions>.cbp-region{display:flex;flex-direction:column;gap:var(--ui-layout-gap-compact,14px)}
+.cbp-grid--contract.is-regions>.cbp-region>.cbp-region-pair{display:flex;flex-direction:column;gap:var(--ui-layout-gap-compact,14px)}
+.cbp-grid--contract.is-regions .cbp-card{width:auto;min-width:0}
+}

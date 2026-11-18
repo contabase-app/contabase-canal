@@ -57,6 +57,19 @@
     return screens.find(function (screen) { return screen.id === id; }) || screens[0];
   }
 
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function postTheme(frame) {
+    if (!frame) return;
+    try {
+      frame.contentWindow.postMessage({ type: "contabase-demo-theme", theme: currentTheme() }, "*");
+    } catch (error) {
+      // The frame may not be ready; the next load posts the theme again.
+    }
+  }
+
   function screenForPath(pathname) {
     var file = String(pathname || "").split("/").pop();
     if (!file) return screens[0];
@@ -84,6 +97,10 @@
     return state.device === "desktop" ? imageDesktop : imageMobile;
   }
 
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
   function routeLabel(route) {
     var clean = String(route || "/").replace(/^\/+|\/+$/g, "");
     return clean ? "contabase.local / demo / " + clean : "contabase.local / demo / painel";
@@ -99,8 +116,8 @@
     if (url) url.textContent = routeLabel(screen.route);
     if (tag) tag.textContent = screen.label;
     if (select.value !== screen.id) select.value = screen.id;
-    frameDesktop.title = "Demonstração do ContaBase — " + screen.label;
-    frameMobile.title = "Demonstração mobile do ContaBase — " + screen.label;
+    frameDesktop.title = "Demonstração do ContaBase: " + screen.label;
+    frameMobile.title = "Demonstração mobile do ContaBase: " + screen.label;
     deviceButtons.forEach(function (button) {
       button.setAttribute("aria-pressed", button.getAttribute("data-demo-device") === state.device ? "true" : "false");
     });
@@ -214,6 +231,7 @@
 
   function onFrameLoad(frame) {
     frame.dataset.demoLoaded = "true";
+    postTheme(frame);
     if (frame !== activeFrame()) return;
     clearWatch();
     var pathname = "";
@@ -279,12 +297,26 @@
   frameMobile.addEventListener("load", function () { onFrameLoad(frameMobile); });
 
   window.addEventListener("message", function (event) {
+    if (event.data && event.data.type === "contabase-demo-theme") {
+      if (event.source !== frameDesktop.contentWindow && event.source !== frameMobile.contentWindow) return;
+      if (window.ContaBaseTheme && typeof window.ContaBaseTheme.set === "function") {
+        window.ContaBaseTheme.set(event.data.theme);
+      }
+      return;
+    }
     if (!event.data || event.data.type !== "contabase-demo-form-open") return;
     var shell = document.querySelector("[data-demo-shell]");
     if (shell && typeof shell.scrollIntoView === "function") {
-      shell.scrollIntoView({ behavior: "smooth", block: "center" });
+      shell.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
     }
   });
+
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      postTheme(frameDesktop);
+      postTheme(frameMobile);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
 
   if (window.ResizeObserver && desktopViewport) {
     new ResizeObserver(scaleDesktop).observe(desktopViewport);

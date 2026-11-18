@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Central de instalação | ContaBase</title>
-  <meta name="description" content="Escolha como instalar o ContaBase: instalador guiado, Docker Compose manual, binário da Release com systemd ou Source legado. Guias completos, comandos copiáveis e verificação.">
+  <title>Instalação Beta | ContaBase</title>
+  <meta name="description" content="Instalação do canal Beta do ContaBase: instalador guiado, Docker Compose manual, binário da Release com systemd ou Source legado. Guias completos, comandos copiáveis e verificação.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://contabase.pages.dev/setup">
 
@@ -44,15 +44,23 @@
   <link rel="stylesheet" href="/assets/setup.css">
   <script src="/assets/site-config.js" defer></script>
   <script src="/assets/channel.js" defer></script>
+  <script src="/assets/github-stars.js" defer></script>
   <script src="/assets/site.js" defer></script>
   <script src="/assets/setup.js" defer></script>
 </head>
 
 <body>
+  <!--
+    Esta página é dedicada ao canal Beta: versão, comandos e notas vêm do
+    manifesto Beta e de /channels/beta-notes.json. Quando a Stable for
+    publicada, copie esta página para /setup/beta e adapte /setup para o canal
+    Stable (manifesto stable, comandos /install.sh e stable-notes.json).
+  -->
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="lp-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+    <symbol id="lp-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9L12 2.6z"/></symbol>
     <symbol id="lp-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
     <symbol id="lp-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
     <symbol id="lp-cube" viewBox="0 0 24 24"><path d="M12 3l8.5 4.8v8.4L12 21l-8.5-4.8V7.8L12 3z"/><path d="M3.5 7.8L12 12.6l8.5-4.8M12 12.6V21"/></symbol>
@@ -63,6 +71,7 @@
     <symbol id="lp-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v4.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/></symbol>
     <symbol id="lp-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="lp-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="lp-heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5.2 5.2 0 0 0-7.4 0L12 7.2l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 22l8.8-8.8a5.2 5.2 0 0 0 0-7.4z"/></symbol>
     <symbol id="lp-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="lp-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.5h.01"/></symbol>
     <symbol id="lp-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
@@ -81,19 +90,21 @@
         <nav class="desktop-nav" aria-label="Principal">
           <a href="/#recursos">Recursos</a>
           <a href="/#telas">Telas</a>
-          <a href="/setup" aria-current="page">Instalação</a>
           <a href="/#transparencia">Transparência</a>
           <a href="/#ajuda">Ajuda</a>
+          <a class="nav-support" href="/apoiar" data-track="Click Header - Apoiar">
+            <svg class="lp-icon" aria-hidden="true"><use href="#lp-heart"/></svg>
+            Apoiar
+          </a>
         </nav>
 
-        <a class="button button--secondary lp-header-github" href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub">
+        <a class="button button--secondary lp-header-github" href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub" data-github-link>
           <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
           GitHub
-        </a>
-
-        <a class="button button--primary lp-header-install" href="#metodos" data-track="Click Header - Métodos">
-          <svg class="lp-icon" aria-hidden="true"><use href="#lp-download"/></svg>
-          Métodos
+          <span class="lp-stars" data-github-stars hidden aria-hidden="true">
+            <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-star"/></svg>
+            <span data-github-stars-count></span>
+          </span>
         </a>
 
         <button class="icon-button" type="button" data-theme-toggle aria-label="Ativar tema escuro" aria-pressed="false">
@@ -111,12 +122,23 @@
           <nav class="mobile-nav" aria-label="Menu móvel">
             <a href="/#recursos">Recursos</a>
             <a href="/#telas">Telas</a>
-            <a href="/setup" aria-current="page">Instalação</a>
             <a href="/#transparencia">Transparência</a>
             <a href="/#ajuda">Ajuda</a>
-            <a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub">
+            <a class="nav-support" href="/apoiar" data-track="Click Mobile Menu - Apoiar">
+              <svg class="lp-icon" aria-hidden="true"><use href="#lp-heart"/></svg>
+              Apoiar
+            </a>
+            <a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-track="Click Header - GitHub" data-github-link>
               <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
               GitHub
+              <span class="lp-stars" data-github-stars hidden aria-hidden="true">
+                <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-star"/></svg>
+                <span data-github-stars-count></span>
+              </span>
+            </a>
+            <a href="#metodos" data-track="Click Mobile Menu - Métodos">
+              <svg class="lp-icon" aria-hidden="true"><use href="#lp-download"/></svg>
+              Instalar
             </a>
           </nav>
         </details>
@@ -127,36 +149,40 @@
   <main id="conteudo">
     <section class="setup-hero" id="top" aria-labelledby="setup-title">
       <div class="wrap setup-hero-grid">
-        <div>
-          <p class="kicker">Central de instalação</p>
+        <div data-reveal>
+          <p class="kicker">Central de instalação · Canal Beta</p>
           <h1 id="setup-title">Escolha como instalar o ContaBase.</h1>
-          <p class="section-lede">Um instalador guiado para a maioria dos usuários, um Compose completo para quem já opera Docker e um caminho systemd para VPS ou LXC. Compare os métodos antes de executar qualquer comando.</p>
+          <p class="section-lede">O instalador guiado resolve a maioria dos casos. Quem já opera containers pode usar Docker Compose; VPS e LXC podem seguir pelo binário da Release ou pelo código-fonte.</p>
 
           <div class="hero-actions setup-hero-actions">
             <a class="button button--primary" href="#metodos" data-track="Click Setup - Escolher Método">
-              <svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg>
-              Escolher método
+              <svg class="lp-icon" aria-hidden="true"><use href="#lp-cube"/></svg>
+              Escolha como instalar
             </a>
-            <a class="button button--secondary" href="#proxima-versao" data-track="Click Setup - Próxima Versão">
-              <svg class="lp-icon" aria-hidden="true"><use href="#lp-clock"/></svg>
-              Preparação da <span data-next-name>próxima versão</span>
+            <a class="button button--secondary" href="#novidades" data-track="Click Setup - Novidades da Versão">
+              <svg class="lp-icon" aria-hidden="true"><use href="#lp-tag"/></svg>
+              Novidades da versão
             </a>
           </div>
+
+        </div>
+
+        <aside class="setup-version-card" aria-labelledby="setup-version-title" data-reveal data-reveal-delay="1">
+          <p class="setup-version-head" id="setup-version-title">
+            <span class="setup-version-channel">Canal Beta</span>
+            <span class="version-value" data-beta-version>consultando...</span>
+            <span class="version-date">Publicada em <span data-beta-date>consultando data...</span></span>
+          </p>
+          <noscript>
+            <p class="field-note">Versão e data exigem JavaScript. Consulte as <a href="https://github.com/contabase-app/contabase/releases">Releases</a>.</p>
+          </noscript>
 
           <ul class="setup-facts">
             <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-shield"/></svg><span>Nenhum segredo é gerado ou armazenado no navegador. A geração de secrets acontece no seu terminal.</span></li>
             <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-tag"/></svg><span>Versão e comandos com tag fixa vêm do manifesto Beta público. Sem <code>latest</code> e sem branch.</span></li>
             <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-server"/></svg><span>O guia manual não configura DNS, HTTPS, firewall ou backup externo por você.</span></li>
           </ul>
-        </div>
 
-        <aside class="setup-version-card" aria-labelledby="setup-version-title">
-          <p class="kicker" id="setup-version-title">Canal Beta</p>
-          <p class="version-value" data-beta-version>consultando...</p>
-          <p class="version-date">publicada em <span data-beta-date>consultando data...</span></p>
-          <p class="version-state" data-beta-status data-beta-status-text aria-live="polite">Consultando o manifesto do canal.</p>
-          <p class="field-note">A versão acima é a mesma usada pelo instalador guiado. O Compose manual e os comandos com versão fixa só são liberados depois que o manifesto é validado.</p>
-          <p class="field-note">Canais: <span data-beta-name>Beta</span> publicado · <span data-stable-name>Stable</span> <span data-stable-version>em preparação</span> · <span data-stable-date>sem data de publicação</span>.</p>
           <noscript>
             <p class="field-note">O seletor de métodos e o configurador exigem JavaScript. Todos os guias completos permanecem visíveis abaixo; comandos com versão fixa não são liberados sem a validação do manifesto.</p>
           </noscript>
@@ -166,9 +192,9 @@
 
     <section class="section setup-methods" id="metodos" aria-labelledby="metodos-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Métodos</p>
+            <p class="kicker">Quatro caminhos</p>
             <h2 id="metodos-title">Um guia completo para cada caminho</h2>
           </div>
           <p class="section-lede">Selecione um método para ver para quem ele é indicado, o que configura, o que exige atenção, os pré-requisitos, as etapas e a verificação.</p>
@@ -178,8 +204,8 @@
           <button class="setup-tab" type="button" role="tab" id="tab-guiado" aria-controls="metodo-guiado" aria-selected="true" tabindex="0" data-setup-tab="guiado">
             <span class="setup-tab-index">A</span>
             <span class="setup-tab-title">Instalador guiado</span>
-            <span class="setup-tab-note">Triagem do ambiente e configuração assistida.</span>
-            <span class="setup-tab-badge">Exige admissão</span>
+            <span class="setup-tab-note">Verifica o ambiente e configura com você.</span>
+            <span class="setup-tab-badge">Recomendado</span>
           </button>
           <button class="setup-tab" type="button" role="tab" id="tab-docker" aria-controls="metodo-docker" aria-selected="false" tabindex="-1" data-setup-tab="docker">
             <span class="setup-tab-index">B</span>
@@ -206,157 +232,51 @@
             <div>
               <p class="kicker">Método A</p>
               <h2>Instalador guiado</h2>
-              <p class="setup-lede">O Bootstrap verifica canal, catálogo, método e arquitetura antes de qualquer instalação. Docker exige admissão homologada e identidade oficial verificável. Release Bootstrap aguarda a validação independente e os testes de instalação exigidos; Source Bootstrap está bloqueado por falta de atualização suportada.</p>
+              <p class="setup-lede">Um comando instala e sobe o ContaBase. O instalador verifica o ambiente e pergunta o essencial.</p>
             </div>
-            <span class="setup-badge setup-badge--recommended">Exige admissão</span>
           </div>
 
-          <div class="setup-summary-grid">
-            <article class="setup-summary">
-              <h3>Para quem é</h3>
-              <p>Quem quer começar sem montar o Compose ou o systemd à mão e prefere responder perguntas guiadas no terminal.</p>
-            </article>
-            <article class="setup-summary">
-              <h3>Por que usar</h3>
-              <ul>
-                <li>Verifica dependências do sistema.</li>
-                <li>Prepara a configuração inicial.</li>
-                <li>Gera segredos quando autorizado.</li>
-                <li>Instala ou inicializa o serviço correspondente.</li>
-              </ul>
-            </article>
-            <article class="setup-summary">
-              <h3>O que exige atenção</h3>
-              <ul>
-                <li>Você ainda configura DNS, HTTPS, proxy e firewall.</li>
-                <li>Backup externo continua sob sua responsabilidade.</li>
-                <li>Nem todo método executa exatamente as mesmas etapas.</li>
-              </ul>
-            </article>
+          <h3 class="setup-subtitle">Execute no servidor</h3>
+          <div class="code-block" data-copy-name="Instalador guiado: canal Beta">
+            <div class="code-head">
+              <span class="code-label">Instalação guiada: canal Beta</span>
+              <button class="copy-button" type="button" data-copy-target="cmd-guided-setup" data-track="Click Setup - Instalador Guiado">
+                <span data-copy-label>Copiar</span>
+                <span class="sr-only" data-copy-status aria-live="polite"></span>
+              </button>
+            </div>
+            <pre><code id="cmd-guided-setup">curl -fsSLo /tmp/contabase-install.sh https://contabase.pages.dev/beta/install.sh &amp;&amp; bash /tmp/contabase-install.sh</code></pre>
           </div>
+          <p class="setup-note">Requer Linux com Python 3.9+, <code>curl</code> e acesso <code>root</code> ou <code>sudo</code>. Sem root, execute <code>sudo bash /tmp/contabase-install.sh</code>. Se o sistema não for compatível, o instalador encerra sem alterar nada.</p>
 
-          <div class="setup-callout setup-callout--info">
-            <strong>Versão publicada versus próxima versão.</strong>
-            <p>Uma tag publicada, sozinha, não libera o Bootstrap. O comando abaixo só instala Docker quando houver admissão válida para a versão e arquitetura; sem catálogo, encerra sem instalar. Os helpers da tag para Release e Source legado são fluxos separados, documentados nas outras abas. <a href="#proxima-versao" data-installer-preparation-link>Ver contratos em preparação</a>.</p>
-          </div>
-
-          <h3 class="setup-subtitle">O que o instalador pode fazer</h3>
-          <p class="setup-note">Conforme o método e a versão, o instalador pode:</p>
-          <ul class="setup-check-list">
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Verificar dependências do sistema e informar o que está ausente.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Informar dependências ausentes; o Bootstrap não as instala automaticamente.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Instalar Docker admitido pelo catálogo; recusar especificamente Release e Source Bootstrap enquanto bloqueados.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Preparar configurações iniciais de porta, URL, hosts e proxy.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Gerar os segredos necessários quando autorizado, com orientação para armazenamento local.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Preparar diretórios e permissões compatíveis com o método.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Instalar ou inicializar o container ou serviço systemd correspondente.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>Orientar como acessar o ContaBase e informar o estado de inicialização ou healthcheck.</span></li>
-          </ul>
-          <p class="setup-note">O instalador não configura DNS, certificado HTTPS, proxy externo nem backups remotos por você. Essas etapas continuam manuais em todos os métodos.</p>
-
-          <h3 class="setup-subtitle">Pré-requisitos</h3>
-          <ul class="setup-plain-list">
-            <li>Linux amd64/arm64, Python 3.9+, curl e dependências do método. Docker exige root, Git, OpenSSL, SQLite3 e Compose v2 de sistema.</li>
-            <li>Acesso <code>root</code> ou <code>sudo</code> para instalar serviços, containers e permissões.</li>
-            <li>Internet no servidor para baixar a imagem, o binário ou o código-fonte.</li>
-            <li>Uma porta livre (8080 por padrão) e armazenamento persistente para os dados.</li>
-            <li>Um terminal interativo para responder às perguntas do instalador.</li>
-          </ul>
-
-          <h3 class="setup-subtitle">Etapas</h3>
+          <h3 class="setup-subtitle">O que acontece</h3>
           <ol class="setup-steps">
             <li class="setup-step">
               <span class="setup-step-index">01</span>
               <div class="setup-step-body">
-                <h3>Baixe e inspecione o bootstrap</h3>
-                <p>Baixe o script do canal Beta para um arquivo temporário. Você pode abrir o conteúdo antes de executar.</p>
-                <div class="code-block" data-copy-name="Inspecionar bootstrap Beta">
-                  <div class="code-head">
-                    <span class="code-label">Baixar e ler</span>
-                    <button class="copy-button" type="button" data-copy-target="cmd-guided-inspect" data-track="Click Setup - Inspecionar Bootstrap">
-                      <span data-copy-label>Copiar</span>
-                      <span class="sr-only" data-copy-status aria-live="polite"></span>
-                    </button>
-                  </div>
-                  <pre><code id="cmd-guided-inspect">curl -fsSLo /tmp/contabase-install.sh https://contabase.pages.dev/beta/install.sh
-less /tmp/contabase-install.sh</code></pre>
-                </div>
+                <h3>Responda às perguntas</h3>
+                <p>Porta, URL e modo de acesso. Se não souber, aceite o padrão sugerido.</p>
               </div>
             </li>
             <li class="setup-step">
               <span class="setup-step-index">02</span>
               <div class="setup-step-body">
-                <h3>Execute o instalador</h3>
-                <p>O comando abaixo usa o canal Beta público e resolve a tag publicada no momento da execução.</p>
-                <div class="code-block" data-copy-name="Instalador guiado — canal Beta">
-                  <div class="code-head">
-                    <span class="code-label">Instalação guiada — canal Beta</span>
-                    <button class="copy-button" type="button" data-copy-target="cmd-guided-setup" data-track="Click Setup - Instalador Guiado">
-                      <span data-copy-label>Copiar</span>
-                      <span class="sr-only" data-copy-status aria-live="polite"></span>
-                    </button>
-                  </div>
-                  <pre><code id="cmd-guided-setup">curl -fsSLo /tmp/contabase-install.sh https://contabase.pages.dev/beta/install.sh &amp;&amp; bash /tmp/contabase-install.sh</code></pre>
-                </div>
-                <p class="setup-note">Se você não estiver como <code>root</code>, use <code>sudo bash /tmp/contabase-install.sh</code>.</p>
+                <h3>Crie o administrador</h3>
+                <p>Abra a URL informada com <code>/setup</code> e use o <code>CONTABASE_SETUP_TOKEN</code> gerado pelo instalador.</p>
               </div>
             </li>
             <li class="setup-step">
               <span class="setup-step-index">03</span>
               <div class="setup-step-body">
-                <h3>Escolha o método no menu</h3>
-                <p>Na versão publicada, o menu pode incluir opções de atualização. Na próxima versão, o menu é simplificado para cinco opções e a atualização passa a ser feita com <code>contabase-update</code>.</p>
-                <p><a href="#proxima-versao">Comparar o menu da versão publicada com o da próxima versão</a>.</p>
-              </div>
-            </li>
-            <li class="setup-step">
-              <span class="setup-step-index">04</span>
-              <div class="setup-step-body">
-                <h3>Responda às perguntas de acesso</h3>
-                <p>Informe porta, URL, hosts e proxy conforme o modo escolhido. O instalador pode pedir confirmação antes de alterar o sistema.</p>
-              </div>
-            </li>
-            <li class="setup-step">
-              <span class="setup-step-index">05</span>
-              <div class="setup-step-body">
-                <h3>Acompanhe a instalação</h3>
-                <p>Não trate o container ou serviço como pronto enquanto o estado for <code>starting</code>. Aguarde o healthcheck ficar saudável ou siga os logs indicados pelo instalador.</p>
-              </div>
-            </li>
-            <li class="setup-step">
-              <span class="setup-step-index">06</span>
-              <div class="setup-step-body">
-                <h3>Acesse o setup da aplicação</h3>
-                <p>Abra a URL informada pelo instalador e acrescente <code>/setup</code>. Essa é a rota de criação do primeiro administrador do ContaBase, diferente desta central de instalação do site.</p>
-                <p>Use o <code>CONTABASE_SETUP_TOKEN</code> gerado pelo instalador. Consulte o valor somente no arquivo local, com permissões restritas, e não o envie em logs ou mensagens.</p>
-              </div>
-            </li>
-            <li class="setup-step">
-              <span class="setup-step-index">07</span>
-              <div class="setup-step-body">
-                <h3>Remova o token depois do primeiro administrador</h3>
-                <p>Depois de criar o administrador, remova ou comente o token no arquivo de configuração e reinicie o serviço ou recrie o container, conforme o método.</p>
-              </div>
-            </li>
-            <li class="setup-step">
-              <span class="setup-step-index">08</span>
-              <div class="setup-step-body">
-                <h3>Verifique o healthcheck</h3>
-                <p>Use o endpoint <code>/health</code> da sua instalação. Em Docker, confira também o estado do container; em systemd, confira o serviço e os logs recentes.</p>
-              </div>
-            </li>
-            <li class="setup-step">
-              <span class="setup-step-index">09</span>
-              <div class="setup-step-body">
-                <h3>Prepare backup e atualização</h3>
-                <p>Guarde banco, WAL, uploads, backups e os segredos de ambiente. Atualize sempre por tag fixa ou pelo canal, nunca por <code>latest</code>. Veja o método escolhido para os comandos específicos.</p>
+                <h3>Remova o token</h3>
+                <p>Depois de criar o administrador, remova o token do arquivo local, reinicie o serviço e confirme o <code>/health</code>.</p>
               </div>
             </li>
           </ol>
 
           <details class="setup-details">
             <summary>Ver o comando com versão fixa</summary>
-            <div class="code-block" data-copy-name="Instalador guiado — versão fixa" data-version-dependent>
+            <div class="code-block" data-copy-name="Instalador guiado: versão fixa" data-version-dependent>
               <div class="code-head">
                 <span class="code-label">Versão fixa do canal Beta</span>
                 <button class="copy-button" type="button" data-copy-target="cmd-guided-pinned" data-track="Click Setup - Instalador Guiado Fixo" disabled>
@@ -369,21 +289,7 @@ less /tmp/contabase-install.sh</code></pre>
             <p class="setup-note">O comando com versão fixa usa a tag exibida no topo desta página. Ele não acompanha o canal quando uma nova Beta for publicada.</p>
           </details>
 
-          <h3 class="setup-subtitle">Verificação</h3>
-          <ul class="setup-check-list">
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>O instalador terminou sem erro e informou a URL de acesso.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>O endpoint <code>/health</code> responde com status saudável.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>O primeiro administrador foi criado em <code>/setup</code>.</span></li>
-            <li><svg class="lp-icon" aria-hidden="true"><use href="#lp-check"/></svg><span>O token de setup foi removido do ambiente depois do uso.</span></li>
-          </ul>
-
-          <h3 class="setup-subtitle">Próximos passos</h3>
-          <ul class="setup-plain-list">
-            <li>Configure HTTPS, DNS e firewall conforme o seu ambiente.</li>
-            <li>Agende um backup consistente e teste o restore.</li>
-            <li>Use <code>contabase-update</code> nas instalações guiadas que instalam o comando.</li>
-            <li>Consulte o método Docker manual ou Release para os detalhes de operação.</li>
-          </ul>
+          <p class="setup-note">DNS, HTTPS, proxy, firewall e backup externo continuam por sua conta.</p>
         </section>
 
         <section class="setup-panel" id="metodo-docker" role="tabpanel" aria-labelledby="tab-docker" tabindex="0" hidden>
@@ -393,7 +299,6 @@ less /tmp/contabase-install.sh</code></pre>
               <h2>Docker Compose manual</h2>
               <p class="setup-lede">Para quem já usa Docker Compose, Portainer, Dockge ou CasaOS e quer controlar o arquivo, o ambiente e as permissões. Este é o fluxo mais detalhado da central.</p>
             </div>
-            <span class="setup-badge">Controle total</span>
           </div>
 
           <div class="setup-summary-grid">
@@ -424,7 +329,7 @@ less /tmp/contabase-install.sh</code></pre>
             <p>Se o manifesto Beta não puder ser validado, a central não gera YAML com uma versão inventada. O botão de copiar do Compose fica desabilitado até a versão ser confirmada. O guia usa a imagem oficial <code>ghcr.io/contabase-app/contabase</code>.</p>
           </div>
 
-          <h3 class="setup-subtitle">Etapa 1 — Requisitos</h3>
+          <h3 class="setup-subtitle">Etapa 1: Requisitos</h3>
           <ul class="setup-plain-list">
             <li>Linux compatível com Docker Engine e Docker Compose v2.</li>
             <li>Arquitetura suportada pela imagem da versão selecionada. Confirme no índice OCI da tag antes de instalar; o canal Beta pode publicar <code>linux/amd64</code> e <code>linux/arm64</code>.</li>
@@ -444,7 +349,7 @@ less /tmp/contabase-install.sh</code></pre>
           </div>
           <p class="setup-note">Troque a tag pela versão exibida no topo. O comando mostra as plataformas publicadas no índice OCI; não baixa a imagem.</p>
 
-          <h3 class="setup-subtitle">Etapa 2 — Escolha o modo de acesso</h3>
+          <h3 class="setup-subtitle">Etapa 2: Escolha o modo de acesso</h3>
           <p class="setup-note">O configurador gera o Compose, o `.env.docker` e as URLs de verificação de forma coerente. Ele não envia os valores para nenhum servidor.</p>
 
           <div class="setup-configurator setup-js-only" data-setup-configurator>
@@ -501,7 +406,7 @@ less /tmp/contabase-install.sh</code></pre>
 
               <div class="setup-field" data-field="proxy-cidr" hidden>
                 <label for="setup-proxy-cidr">IP/CIDR do proxy confiável</label>
-                <input id="setup-proxy-cidr" type="text" inputmode="decimal" placeholder="192.168.1.10/32" autocomplete="off" data-setup-proxy-cidr>
+                <input id="setup-proxy-cidr" type="text" inputmode="text" placeholder="192.168.1.10/32" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-setup-proxy-cidr>
                 <p class="setup-field-help">Somente o IP/CIDR que conecta diretamente no ContaBase. Nunca use <code>0.0.0.0/0</code>.</p>
               </div>
             </div>
@@ -517,7 +422,7 @@ less /tmp/contabase-install.sh</code></pre>
             <p>Um container de proxy não alcança automaticamente o loopback do host. Para essa topologia, use uma rede Docker compartilhada entre o proxy e o ContaBase, ou publique a porta em um IP privado com firewall restrito. Configure <code>TRUSTED_PROXIES</code> com o IP/CIDR real do proxy e valide a topologia antes de expor o serviço. O gerador não produz um YAML potencialmente inseguro para esse caso.</p>
           </div>
 
-          <h3 class="setup-subtitle">Etapa 3 — Crie o diretório</h3>
+          <h3 class="setup-subtitle">Etapa 3: Crie o diretório</h3>
           <p>Crie um diretório novo para a instalação. Não use um diretório que já contenha dados de outra aplicação e não sobrescreva uma instalação existente.</p>
           <div class="code-block" data-copy-name="Criar diretório da instalação">
             <div class="code-head">
@@ -531,7 +436,7 @@ less /tmp/contabase-install.sh</code></pre>
 cd ~/contabase</code></pre>
           </div>
 
-          <h3 class="setup-subtitle">Etapa 4 — Gere o <code>docker-compose.yml</code></h3>
+          <h3 class="setup-subtitle">Etapa 4: Gere o <code>docker-compose.yml</code></h3>
           <p>O Compose usa a imagem oficial com tag fixa, a porta interna 8080 e um único volume persistente. O SQLite, o WAL, os uploads e os backups ficam sob <code>/app/data</code>.</p>
           <div class="code-block" data-copy-name="Criar docker-compose.yml">
             <div class="code-head">
@@ -565,7 +470,7 @@ sudo chown "$(id -un):$(id -gn)" docker-compose.yml</code></pre>
           <p class="setup-note">Não use <code>${PORT}</code> no Compose esperando interpolação automática do <code>env_file</code>. O Compose não interpola variáveis do <code>env_file</code> no mapeamento de portas; por isso a porta publicada é escrita diretamente no YAML.</p>
           <p class="setup-note">Em Portainer, Dockge ou CasaOS, cole o Compose e o <code>.env.docker</code> nos campos correspondentes da ferramenta. Ferramentas que não montam arquivos locais exigem volumes nomeados; ajuste o volume conforme a ferramenta, preservando o caminho <code>/app/data</code>.</p>
 
-          <h3 class="setup-subtitle">Etapa 5 — Gere o <code>.env.docker</code></h3>
+          <h3 class="setup-subtitle">Etapa 5: Gere o <code>.env.docker</code></h3>
           <p>O arquivo abaixo já contém os valores não secretos derivados do modo escolhido. Os três segredos aparecem apenas como placeholders inválidos e serão substituídos localmente na próxima etapa.</p>
           <div class="code-block" data-copy-name="Criar .env.docker">
             <div class="code-head">
@@ -599,7 +504,7 @@ chmod 0600 .env.docker</code></pre>
           </div>
           <p class="setup-note">Os placeholders <code>__PREENCHA_LOCALMENTE__</code> não são segredos válidos. Não os use em produção e não os substitua no navegador.</p>
 
-          <h3 class="setup-subtitle">Etapa 6 — Gere os secrets localmente</h3>
+          <h3 class="setup-subtitle">Etapa 6: Gere os secrets localmente</h3>
           <p>Este passo é obrigatório. O comando abaixo usa apenas a biblioteca padrão do Python, preserva segredos válidos já existentes, grava o arquivo de forma atômica e restringe as permissões para <code>0600</code>. Nenhum valor é impresso no terminal.</p>
           <div class="code-block" data-copy-name="Gerar secrets localmente">
             <div class="code-head">
@@ -704,13 +609,13 @@ PY</code></pre>
           </div>
           <p class="setup-note">O comando não usa <code>eval</code>, não executa código remoto e não faz <code>source</code> de arquivo não confiável. Se houver chaves duplicadas, ele recusa a operação para evitar ambiguidade.</p>
 
-          <h3 class="setup-subtitle">Etapa 7 — Permissões</h3>
+          <h3 class="setup-subtitle">Etapa 7: Permissões</h3>
           <p>A imagem pública executa como usuário não-root com UID/GID <code>1000</code>. Crie os diretórios conhecidos e restrinja o acesso. Não use <code>777</code>.</p>
           <div class="setup-callout setup-callout--info">
             <strong>Instalação nova</strong>
             <p>Use os comandos abaixo somente em um diretório recém-criado. Eles criam <code>data</code>, uploads, perfis e backups com o ownership do container.</p>
           </div>
-          <div class="code-block" data-copy-name="Permissões — instalação nova">
+          <div class="code-block" data-copy-name="Permissões: instalação nova">
             <div class="code-head">
               <span class="code-label">Instalação nova</span>
               <button class="copy-button" type="button" data-copy-target="cmd-docker-permissions-new" data-track="Click Setup - Permissões Nova">
@@ -727,7 +632,7 @@ sudo chmod 0600 .env.docker</code></pre>
             <strong>Instalação já existente</strong>
             <p>Não execute <code>chown -R</code> indiscriminado sobre dados existentes. Revise o diretório e ajuste somente o que ainda não pertence ao UID/GID do container.</p>
           </div>
-          <div class="code-block" data-copy-name="Permissões — instalação existente">
+          <div class="code-block" data-copy-name="Permissões: instalação existente">
             <div class="code-head">
               <span class="code-label">Instalação existente</span>
               <button class="copy-button" type="button" data-copy-target="cmd-docker-permissions-existing" data-track="Click Setup - Permissões Existente">
@@ -743,7 +648,7 @@ sudo chmod 0600 .env.docker</code></pre>
           </div>
           <p class="setup-note">Confirme o usuário da imagem antes de ajustar permissões: <code>docker image inspect ghcr.io/contabase-app/contabase:&lt;versão&gt; --format '{{.Config.User}}'</code>. O Dockerfile público declara UID/GID 1000.</p>
 
-          <h3 class="setup-subtitle">Etapa 8 — Valide a configuração</h3>
+          <h3 class="setup-subtitle">Etapa 8: Valide a configuração</h3>
           <p>Valide o Compose e a presença das chaves sem imprimir valores secretos.</p>
           <div class="code-block" data-copy-name="Validar configuração">
             <div class="code-head">
@@ -820,7 +725,7 @@ PY</code></pre>
           </div>
           <p class="setup-note">Erros comuns: porta ocupada, <code>.env.docker</code> sem permissão de leitura para o Docker, <code>ALLOWED_HOSTS</code> sem o domínio usado, <code>TRUSTED_PROXIES</code> vazio com proxy, ou container <code>unhealthy</code>. Veja os logs antes de alterar qualquer segredo.</p>
 
-          <h3 class="setup-subtitle">Etapa 9 — Inicie o container</h3>
+          <h3 class="setup-subtitle">Etapa 9: Inicie o container</h3>
           <p>Baixe a imagem, inicie o serviço e confira o estado. <code>starting</code> não é sucesso; aguarde <code>healthy</code>.</p>
           <div class="code-block" data-copy-name="Iniciar container">
             <div class="code-head">
@@ -854,7 +759,7 @@ docker inspect --format '{{.State.Status}} {{if .State.Health}}{{.State.Health.S
 docker compose logs --tail=80 contabase</code></pre>
           </div>
 
-          <h3 class="setup-subtitle">Etapa 10 — Primeiro acesso</h3>
+          <h3 class="setup-subtitle">Etapa 10: Primeiro acesso</h3>
           <p>Abra a URL de setup da aplicação, não esta central. A rota <code>/setup</code> do ContaBase é onde o primeiro administrador é criado.</p>
           <div class="setup-url-box">
             <span class="setup-url" id="first-access-url" data-first-access-url aria-live="polite">http://localhost:8080/setup</span>
@@ -876,7 +781,7 @@ sudo sed -n 's/^CONTABASE_SETUP_TOKEN=//p' .env.docker</code></pre>
           </div>
           <p class="setup-note">O comando imprime somente o valor do token. Não cole esse valor em logs, issues, capturas de tela ou mensagens. Se o token estiver vazio, o setup inicial já foi concluído ou o arquivo precisa ser corrigido.</p>
 
-          <h3 class="setup-subtitle">Etapa 11 — Finalização</h3>
+          <h3 class="setup-subtitle">Etapa 11: Finalização</h3>
           <p>Depois de criar o primeiro administrador, remova ou comente o token e recrie o container com o ambiente atualizado. O <code>.env.docker</code> é criado com dono root e permissão <code>0600</code>; edite o arquivo e recrie o container com <code>sudo</code>. Não use <code>--build</code> em uma instalação por imagem GHCR.</p>
           <div class="code-block" data-copy-name="Remover token de setup">
             <div class="code-head">
@@ -956,7 +861,7 @@ fi</code></pre>
             <pre><code id="cmd-docker-health">curl -fsS http://127.0.0.1:8080/health</code></pre>
           </div>
 
-          <h3 class="setup-subtitle">Etapa 12 — Backup e atualização</h3>
+          <h3 class="setup-subtitle">Etapa 12: Backup e atualização</h3>
           <p>O banco SQLite, o WAL, os uploads e os backups ficam em <code>./data</code>. O <code>.env.docker</code> guarda a configuração e os segredos. Preserve os dois.</p>
           <div class="setup-callout setup-callout--info">
             <strong>Backup consistente</strong>
@@ -997,7 +902,7 @@ docker compose pull
 docker compose up -d
 docker compose ps</code></pre>
           </div>
-          <p class="setup-note">Backup não é rollback. Um backup preserva dados; rollback é uma decisão operacional de retornar código e, se necessário, restaurar dados. O Compose manual não tem rollback automático. A política D1-A da próxima versão limita o retorno automático a versões qualificadas e não qualifica a próxima versão como destino de rollback automático.</p>
+          <p class="setup-note">Backup não é rollback. Um backup preserva dados; rollback é uma decisão operacional de retornar código e, se necessário, restaurar dados. O Compose manual não tem rollback automático: retornos automáticos exigem versões qualificadas e backup validado.</p>
         </section>
 
         <section class="setup-panel" id="metodo-release" role="tabpanel" aria-labelledby="tab-release" tabindex="0" hidden>
@@ -1007,7 +912,6 @@ docker compose ps</code></pre>
               <h2>Binário Release / systemd</h2>
               <p class="setup-lede">Para VPS e LXC Linux sem Docker. Usa o binário publicado na GitHub Release, valida checksums e instala um serviço systemd, sem compilar Go ou Node no servidor.</p>
             </div>
-            <span class="setup-badge">VPS / LXC</span>
           </div>
 
           <div class="setup-summary-grid">
@@ -1122,8 +1026,7 @@ sudo journalctl -u contabase -n 100 --no-pager</code></pre>
                   </div>
                   <pre><code id="cmd-release-token">sudo sed -n 's/^CONTABASE_SETUP_TOKEN=//p' /etc/contabase/contabase.env</code></pre>
                 </div>
-                <p class="setup-note" data-before-installer-contracts>Na versão publicada, o instalador da Release pode exibir o token uma vez no stdout. Não copie a saída para logs. O instalador preparado para Beta 8 remove essa exposição.</p>
-                <p class="setup-note" data-after-installer-contracts hidden>O instalador não imprime o token. Consulte-o somente no arquivo local protegido e não envie o valor em logs ou mensagens.</p>
+                <p class="setup-note">O instalador pode exibir o token uma vez no terminal. Não copie essa saída para logs ou mensagens; depois do primeiro administrador, remova o token do arquivo de ambiente.</p>
               </div>
             </li>
             <li class="setup-step">
@@ -1201,15 +1104,14 @@ sudo contabase-update --channel beta</code></pre>
           <div class="setup-panel-head">
             <div>
               <p class="kicker">Método D</p>
-              <h2>Código-fonte / systemd — Source legado</h2>
+              <h2>Código-fonte / systemd: Source legado</h2>
               <p class="setup-lede">Para desenvolvedores, customizações e repositórios privados. Compila o ContaBase localmente com Go e Node e instala um serviço systemd. Não é o caminho recomendado para novas instalações de produção.</p>
             </div>
-            <span class="setup-badge">Avançado</span>
           </div>
 
           <div class="setup-callout setup-callout--warn">
-            <strong>Source Bootstrap permanece indisponível na próxima versão.</strong>
-            <p>O Source Bootstrap é um método separado, adiado e indisponível nesta fase. O instalador recusa a execução antes de alterar arquivos ou serviços, e esse método não possui atualização suportada. O caminho abaixo é o <strong>Source legado</strong>, que mantém um checkout Git persistente e usa Go e Node.</p>
+            <strong>Source Bootstrap não está disponível nesta versão.</strong>
+            <p>O Source Bootstrap é um método separado e indisponível nesta versão. Ele recusa a execução antes de alterar arquivos ou serviços e não possui atualização suportada. O caminho abaixo é o <strong>Source legado</strong>, que mantém um checkout Git persistente e usa Go e Node.</p>
           </div>
 
           <div class="setup-summary-grid">
@@ -1338,7 +1240,7 @@ sudo contabase-update --channel beta</code></pre>
           </ul>
         </section>
 
-        <div class="setup-future" id="futuro">
+        <div class="setup-future" id="futuro" data-reveal>
           <div>
             <span class="setup-badge setup-badge--future">Futuro</span>
             <h3>Instalação de um clique</h3>
@@ -1354,166 +1256,55 @@ sudo contabase-update --channel beta</code></pre>
       </div>
     </section>
 
-    <section class="section" id="proxima-versao" data-installer-preparation aria-labelledby="proxima-versao-title">
+    <section class="section" id="novidades" aria-labelledby="novidades-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Preparação</p>
-            <h2 id="proxima-versao-title">Preparação da <span data-next-name>próxima versão</span></h2>
+            <p class="kicker">Canal Beta</p>
+            <h2 id="novidades-title">Novidades da versão</h2>
           </div>
-          <p class="section-lede">Esta seção descreve contratos preparados localmente para a próxima versão. Nada aqui deve ser tratado como comportamento da versão publicada.</p>
+          <p class="section-lede">Resumo das notas da release publicada no canal Beta. O conteúdo é atualizado automaticamente a partir do GitHub.</p>
         </div>
 
-        <div class="setup-callout setup-callout--warn">
-          <strong>A <span data-next-name>próxima versão</span> ainda não está publicada.</strong>
-          <p>O canal Beta público continua apontando para a versão publicada. Não use os textos abaixo como instrução da versão atual e não antecipe a próxima versão em produção. A publicação exige release, tag, manifesto e validação próprios.</p>
-        </div>
-
-        <div class="setup-beta-table-wrap">
-          <table class="setup-beta-table">
-            <caption class="sr-only">Comparação entre a versão publicada, a próxima versão e recursos futuros</caption>
-            <thead>
-              <tr>
-                <th scope="col">Capacidade</th>
-                <th scope="col">Versão publicada</th>
-                <th scope="col"><span data-next-name>Próxima versão</span></th>
-                <th scope="col">Futuro</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Menu do instalador</th>
-                <td>Inclui opções de atualização no menu.</td>
-                <td>Cinco opções; atualização via <code>contabase-update</code>.</td>
-                <td>Sem atalhos redundantes.</td>
-              </tr>
-              <tr>
-                <th scope="row">Source Bootstrap</th>
-                <td>Não é um método publicado.</td>
-                <td>Indisponível: recusa antes de alterar arquivos ou serviços.</td>
-                <td>Reavaliar com contrato próprio.</td>
-              </tr>
-              <tr>
-                <th scope="row">Atualização guiada</th>
-                <td><code>contabase-update</code> nos métodos guiados.</td>
-                <td><code>contabase-update</code> com canal ou tag fixa.</td>
-                <td>Política de canais ampliada.</td>
-              </tr>
-              <tr>
-                <th scope="row">Permissões Docker</th>
-                <td>UID/GID 1000; <code>.env.docker</code> 0600.</td>
-                <td>Diretórios 0700, arquivos 0600 e ownership restrito.</td>
-                <td>Revisão contínua.</td>
-              </tr>
-              <tr>
-                <th scope="row">Proteção contra xtrace</th>
-                <td>Instaladores evitam imprimir segredos.</td>
-                <td>Proteção explícita contra xtrace em trechos sensíveis.</td>
-                <td>Auditoria contínua.</td>
-              </tr>
-              <tr>
-                <th scope="row">Healthcheck Docker</th>
-                <td>Endpoint <code>/health</code> e healthcheck da imagem.</td>
-                <td>Mensagens distintas para instalado, inicializando, saudável e falha.</td>
-                <td>Observabilidade ampliada.</td>
-              </tr>
-              <tr>
-                <th scope="row">Rollback automático</th>
-                <td>Limitado a versões explicitamente qualificadas.</td>
-                <td>Política D1-A limitada a versões qualificadas; a próxima versão não é destino automático.</td>
-                <td>Definir política de downgrade explícita.</td>
-              </tr>
-              <tr>
-                <th scope="row">Imagem Docker</th>
-                <td>Tag fixa publicada.</td>
-                <td>Instalador guiado verifica índice e digest da plataforma no GHCR.</td>
-                <td>Catálogo de provas por versão.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="setup-subtitle">Menu simplificado previsto para a <span data-next-name>próxima versão</span></h3>
-        <div class="code-block" data-copy-name="Menu previsto da próxima versão">
-          <div class="code-head">
-            <span class="code-label">Cinco opções</span>
-            <button class="copy-button" type="button" data-copy-target="cmd-next-menu" data-track="Click Setup - Menu Próxima Versão">
-              <span data-copy-label>Copiar</span>
-              <span class="sr-only" data-copy-status aria-live="polite"></span>
-            </button>
+        <div class="setup-release" data-release-notes aria-busy="true" data-reveal>
+          <div class="setup-release-side">
+            <span class="lp-status-badge lp-status-badge--version">
+              <svg class="lp-icon" aria-hidden="true"><use href="#lp-tag"/></svg>
+              Versão: <span class="lp-version-chip" data-release-version>consultando...</span>
+            </span>
+            <span class="setup-release-date">publicada em <span data-release-date>consultando data...</span></span>
+            <a class="button button--secondary setup-release-link" data-release-link href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer">Ler no GitHub</a>
+            <p class="setup-note setup-release-status" data-release-status aria-live="polite">Consultando as notas da versão publicada.</p>
           </div>
-          <pre><code id="cmd-next-menu">1) Instalar via Docker Compose
-2) Instalar via binário da Release
-3) Instalar via código-fonte/systemd (Source legado)
-4) Avançado/manual
-5) Sair</code></pre>
-        </div>
-        <p class="setup-note">A versão publicada pode exibir um menu maior, com opções de atualização. A simplificação para cinco opções é um contrato da próxima versão e só deve ser comunicada como disponível depois da publicação.</p>
-
-        <h3 class="setup-subtitle">Atualização guiada</h3>
-        <p>Nas instalações guiadas que instalam o comando, a atualização é feita por tag fixa ou por canal. O Compose manual não instala <code>contabase-update</code>.</p>
-        <div class="code-block" data-copy-name="Atualização guiada">
-          <div class="code-head">
-            <span class="code-label">contabase-update</span>
-            <button class="copy-button" type="button" data-copy-target="cmd-next-update" data-track="Click Setup - Atualização Próxima Versão">
-              <span data-copy-label>Copiar</span>
-              <span class="sr-only" data-copy-status aria-live="polite"></span>
-            </button>
+          <div class="setup-release-main">
+            <p class="setup-release-title" data-release-title>Carregando as novidades…</p>
+            <ul class="setup-release-list" data-release-list></ul>
           </div>
-          <pre><code id="cmd-next-update">sudo contabase-update vX.Y.Z
-sudo contabase-update --channel beta
-sudo contabase-update --dry-run</code></pre>
-        </div>
-        <p class="setup-note">Substitua <code>vX.Y.Z</code> pela tag publicada ou use <code>--channel beta</code> para acompanhar o canal.</p>
-
-        <h3 class="setup-subtitle">Healthcheck Docker</h3>
-        <p>O instalador guiado da próxima versão distingue instalação executada, aplicação inicializando, aplicação saudável e falha de inicialização. <code>starting</code> não é sucesso.</p>
-        <div class="code-block" data-copy-name="Healthcheck da próxima versão">
-          <div class="code-head">
-            <span class="code-label">Estado do container</span>
-            <button class="copy-button" type="button" data-copy-target="cmd-next-health" data-track="Click Setup - Healthcheck Próxima Versão">
-              <span data-copy-label>Copiar</span>
-              <span class="sr-only" data-copy-status aria-live="polite"></span>
-            </button>
-          </div>
-          <pre><code id="cmd-next-health">docker compose ps --all
-docker inspect --format '{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' contabase
-docker compose logs --tail=80 contabase</code></pre>
         </div>
 
-        <h3 class="setup-subtitle">Permissões, xtrace e rollback</h3>
-        <ul class="setup-plain-list">
-          <li>Permissões Docker mais restritivas: <code>.env.docker</code> em 0600, diretórios de dados em 0700, arquivos em 0600 e ownership do UID/GID do container.</li>
-          <li>Proteção contra xtrace: os instaladores desativam a impressão de comandos em trechos que manipulam segredos. Não execute instaladores com <code>bash -x</code> ao redor de secrets.</li>
-          <li>Política D1-A: o rollback automático é limitado a versões qualificadas. A próxima versão não é qualificada como destino de rollback automático. Preserve banco, WAL, uploads, configuração, chaves e backups.</li>
-          <li>Docker por digest: o instalador guiado da próxima versão verifica o índice OCI e o digest da plataforma no GHCR. O Compose manual usa tag fixa; não invente um digest sem a prova correspondente.</li>
-        </ul>
-
-        <h3 class="setup-subtitle">Source Bootstrap</h3>
-        <div class="setup-callout setup-callout--danger">
-          <strong>Indisponível na <span data-next-name>próxima versão</span>.</strong>
-          <p>O Source Bootstrap é um método separado, adiado e indisponível nesta fase. Seu instalador recusa a execução antes de alterar arquivos ou serviços. Ele não possui atualização suportada. Não use o updater Source legado em instalações experimentais anteriores.</p>
-        </div>
+        <noscript>
+          <p class="setup-note">As novidades são carregadas via JavaScript. Consulte as <a href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer">notas no GitHub</a>.</p>
+        </noscript>
       </div>
     </section>
 
     <section class="section" id="ajuda" aria-labelledby="setup-help-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal="fade">
           <div>
-            <p class="kicker">Ajuda</p>
+            <p class="kicker">Links oficiais</p>
             <h2 id="setup-help-title">Documentação, releases e suporte</h2>
           </div>
           <p class="section-lede">Os guias oficiais detalham configuração, atualização, backup e operação. Use a documentação da mesma tag que você instalou.</p>
         </div>
 
-        <div class="setup-help-grid">
+        <div class="setup-help-grid" data-reveal="fade">
           <a class="setup-help" href="https://github.com/contabase-app/contabase/blob/beta/docs/instalacao.md" target="_blank" rel="noopener noreferrer">
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-book"/></svg>
             <b>Guia de instalação</b>
             <span>Instalação rápida, Docker, LXC/VPS e configuração.</span>
           </a>
-          <a class="setup-help" href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer">
+          <a class="setup-help" href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer" data-beta-release-link>
             <svg class="lp-icon" aria-hidden="true"><use href="#lp-tag"/></svg>
             <b>Releases e checksums</b>
             <span>Tags, artifacts, checksums e notas de versão.</span>
@@ -1534,7 +1325,7 @@ docker compose logs --tail=80 contabase</code></pre>
 
     <section class="section" aria-labelledby="setup-cta-title">
       <div class="wrap">
-        <div class="lp-cta">
+        <div class="lp-cta" data-reveal="scale">
           <h2 id="setup-cta-title">Pronto para escolher o caminho?</h2>
           <p>Comece pelo instalador guiado ou abra o guia completo do método que combina com a sua infraestrutura.</p>
           <div class="hero-actions">
@@ -1569,6 +1360,7 @@ docker compose logs --tail=80 contabase</code></pre>
             <li><a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer">Repositório</a></li>
             <li><a href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
             <li><a href="https://github.com/contabase-app/contabase/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="/apoiar">Apoiar o projeto</a></li>
           </ul>
         </div>
 

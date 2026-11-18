@@ -49,13 +49,54 @@ A central lê a versão, a data de publicação e os nomes exibidos de `/channel
 3. A instalação é delegada ao helper da tag correspondente no repositório público.
 4. O script real faz a triagem entre Docker, binário da Release ou Source legado.
 
-## Versão pública atual e próxima versão
+## Versão pública atual
 
-A versão pública atual é a release do canal Beta. A preparação da próxima versão (menu simplificado, Source Bootstrap indisponível, atualização guiada, permissões mais restritivas, proteção contra xtrace, política D1-A e Docker por digest no instalador guiado) está descrita na central, mas não deve ser anunciada como disponível antes da publicação.
+A versão pública atual é a release do canal Beta. A central descreve os métodos publicados e não anuncia métodos bloqueados.
+
+## Prévia local
+
+O site é estático. Para navegar localmente, sirva `public/` com o servidor embutido do Python:
+
+```bash
+python3 -m http.server 8787 --bind 127.0.0.1 --directory public
+```
+
+Abra <http://127.0.0.1:8787/>. A central de instalação fica em `/setup/` e a demonstração interativa em `/demo/painel.html`.
+
+- Use `127.0.0.1` em vez de `0.0.0.0`: a prévia não deve ficar exposta na rede local.
+- O servidor do Python ignora `public/_headers`. CSP, cache e `X-Robots-Tag` só valem em um servidor que leia esse arquivo, como o Cloudflare Pages.
+- Não há `package.json` nem configuração de Live Server; basta Python 3.
+- A prévia isolada de `/apoiar` usa outra porta e está descrita em [`docs/apoiar.md`](docs/apoiar.md).
 
 ## Domínio
 
-`contabase.pages.dev` é o destino público. `get-contabase.pages.dev` permanece operacional para compatibilidade. O plano de migração, o inventário de referências e a ordem de ativação estão em [`docs/dominio-migracao.md`](docs/dominio-migracao.md).
+`contabase.pages.dev` é o destino público. `get-contabase.pages.dev` permanece operacional para compatibilidade.
+
+## Estrelas do GitHub
+
+A landing e a central de instalação mostram a contagem de estrelas do repositório público sem chamar o GitHub a partir do navegador. O valor fica em [`public/github.json`](public/github.json), atualizado pelo workflow `.github/workflows/github-stars.yml` uma vez por dia.
+
+Para atualizar manualmente:
+
+```bash
+python3 scripts/github/update_stars.py --check   # valida o snapshot atual
+python3 scripts/github/update_stars.py           # consulta a API e grava se mudou
+```
+
+O workflow usa o `GITHUB_TOKEN` do próprio Actions e só faz commit quando a contagem de estrelas muda.
+
+## Notas da versão em `/setup`
+
+Hoje a central `/setup` é dedicada ao canal **Beta**. A seção **Novidades da versão** lê [`public/channels/beta-notes.json`](public/channels/beta-notes.json), atualizado pelo workflow `.github/workflows/release-notes.yml` depois da publicação da release. O navegador não chama o GitHub.
+
+Quando a Stable for publicada, o plano é copiar esta página para `/setup/beta` e deixar `/setup` com a Stable e o snapshot `stable-notes.json`.
+
+```bash
+python3 scripts/github/update_release_notes.py --channel beta --check
+python3 scripts/github/update_release_notes.py --channel beta
+```
+
+O workflow roda diariamente, quando os manifestos mudam e manualmente pelo `workflow_dispatch`.
 
 ## Repositórios
 

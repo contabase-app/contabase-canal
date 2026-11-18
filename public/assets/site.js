@@ -14,19 +14,66 @@
     button.setAttribute("aria-pressed", dark ? "true" : "false");
   }
 
+  function hasStoredTheme() {
+    try {
+      var value = window.localStorage.getItem("contabase-theme");
+      return value === "light" || value === "dark";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    if (theme !== "light" && theme !== "dark") return;
+    root.setAttribute("data-theme", theme);
+    if (persist) {
+      try {
+        window.localStorage.setItem("contabase-theme", theme);
+      } catch (error) {
+        // The theme still applies for this page view when storage is unavailable.
+      }
+    }
+    syncThemeButton();
+  }
+
+  window.ContaBaseTheme = {
+    get: currentTheme,
+    set: function (theme) {
+      applyTheme(theme, true);
+    }
+  };
+
   var themeButton = document.querySelector("[data-theme-toggle]");
   if (themeButton) {
     syncThemeButton();
     themeButton.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try {
-        window.localStorage.setItem("contabase-theme", next);
-      } catch (error) {
-        // The theme still applies for this page view when storage is unavailable.
-      }
-      syncThemeButton();
+      applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
     });
+  }
+
+  if (window.matchMedia) {
+    var colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+    var followSystem = function (event) {
+      if (hasStoredTheme()) return;
+      applyTheme(event.matches ? "dark" : "light", false);
+    };
+    if (colorScheme.addEventListener) colorScheme.addEventListener("change", followSystem);
+    else if (colorScheme.addListener) colorScheme.addListener(followSystem);
+  }
+
+  var siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    var headerTicking = false;
+    var syncHeader = function () {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+      headerTicking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (headerTicking) return;
+      headerTicking = true;
+      window.requestAnimationFrame(syncHeader);
+    }, { passive: true });
+    syncHeader();
   }
 
   function setCopyFeedback(button, label, message) {
@@ -101,7 +148,6 @@
   var tagNodes = document.querySelectorAll("[data-beta-tag]");
   var dateNodes = document.querySelectorAll("[data-beta-date]");
   var betaNameNodes = document.querySelectorAll("[data-beta-name]");
-  var nextNameNodes = document.querySelectorAll("[data-next-name]");
   var betaTabMetaNodes = document.querySelectorAll("[data-beta-tab-meta]");
   var statusNodes = document.querySelectorAll("[data-beta-status]");
   var statusTextNodes = document.querySelectorAll("[data-beta-status-text]");
@@ -167,9 +213,6 @@
     betaNameNodes.forEach(function (node) {
       node.textContent = "Beta";
     });
-    nextNameNodes.forEach(function (node) {
-      node.textContent = "próxima versão";
-    });
     betaTabMetaNodes.forEach(function (node) {
       node.textContent = "indisponível";
     });
@@ -198,9 +241,6 @@
           });
           betaNameNodes.forEach(function (node) {
             node.textContent = result.displayName;
-          });
-          nextNameNodes.forEach(function (node) {
-            node.textContent = result.nextDisplayName;
           });
           betaTabMetaNodes.forEach(function (node) {
             node.textContent = version + " · " + dateLabel;

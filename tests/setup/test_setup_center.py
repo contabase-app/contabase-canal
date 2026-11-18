@@ -71,13 +71,33 @@ class StaticContentTests(unittest.TestCase):
         self.assertNotIn("O comando guiado verifica o canal e a admissão", self.index)
         self.assertNotIn("Docker Bootstrap exige catálogo homologado", self.index)
 
+    def test_public_pages_have_no_em_dash(self):
+        paths = (
+            INDEX,
+            SETUP,
+            PUBLIC / "bootstrap.html",
+            PUBLIC / "404.html",
+            PUBLIC / "channels" / "beta-notes.json",
+            PUBLIC / "assets" / "setup.js",
+            PUBLIC / "assets" / "demo-preview.js",
+            PUBLIC / "assets" / "github-stars.js",
+        )
+        for path in paths:
+            self.assertNotIn("\u2014", read(path), str(path))
+
+    def test_cidr_uses_text_keyboard(self):
+        self.assertRegex(
+            self.setup,
+            r'id="setup-proxy-cidr"[^>]*inputmode="text"',
+        )
+
     def test_setup_has_all_methods_and_full_docker_flow(self):
         for element_id in (
             "metodo-guiado",
             "metodo-docker",
             "metodo-release",
             "metodo-source",
-            "proxima-versao",
+            "novidades",
             "futuro",
             "first-access-url",
             "cmd-docker-create-compose",
@@ -93,21 +113,21 @@ class StaticContentTests(unittest.TestCase):
             "cmd-docker-finalize",
             "cmd-docker-backup",
             "cmd-docker-update",
-            "cmd-next-menu",
-            "cmd-next-update",
-            "cmd-next-health",
         ):
             self.assertIn('id="' + element_id + '"', self.setup)
         for text in (
+            "Novidades da versão",
+            "data-release-notes",
+            "channels/beta-notes.json",
+            "data-beta-release-link",
+            "Publicada em",
+            "Escolha como instalar",
             "Instalador guiado",
             "Docker Compose manual",
             "Binário Release / systemd",
             "Source legado",
             "Source Bootstrap",
-            "Docker por digest",
-            "D1-A",
             "contabase-update",
-            'A <span data-next-name>próxima versão</span> ainda não está publicada',
             "Não use <code>latest</code>",
             "0.0.0.0/0",
             "UID/GID <code>1000</code>",
@@ -191,9 +211,9 @@ class StaticContentTests(unittest.TestCase):
         self.assertIn("displayName", channel)
         self.assertIn("dateLabel", channel)
         self.assertIn("data-stable-date", site)
-        self.assertIn("data-next-name", setup)
+        self.assertIn("data-release-version", setup)
+        self.assertIn("releaseNotesManifest", read(PUBLIC / "assets" / "site-config.js"))
         self.assertIn("data-beta-date", self.setup)
-        self.assertIn("data-stable-date", self.setup)
 
     def test_setup_js_has_version_gate_and_safe_configurator(self):
         script = read(PUBLIC / "assets" / "setup.js")

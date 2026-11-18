@@ -62,6 +62,44 @@ function startServer() {
   });
 }
 
+async function stubStarsSnapshot(context) {
+  await context.route("**/github.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        schema_version: 1,
+        repository: "contabase-app/contabase",
+        stars: 1234,
+        updated_at: "2026-11-04T00:00:00Z"
+      })
+    })
+  );
+}
+
+async function stubReleaseNotes(context) {
+  await context.route("**/channels/beta-notes.json", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        schema_version: 1,
+        channel: "beta",
+        version: betaVersion,
+        title: "ContaBase " + betaVersion,
+        headline: betaVersion + ": Cancelamentos e estornos",
+        published_at: "2026-11-01T23:09:58Z",
+        html_url: "https://github.com/contabase-app/contabase/releases/tag/" + betaVersion,
+        items: [
+          { label: "", text: "Primeira novidade da versão." },
+          { label: "Atualização", text: "Faça backup antes de atualizar." }
+        ],
+        updated_at: "2027-01-02T12:00:00Z"
+      })
+    })
+  );
+}
+
 async function waitForVersion(page, expected) {
   await page.waitForFunction(
     (value) => {
@@ -71,6 +109,24 @@ async function waitForVersion(page, expected) {
     expected,
     { timeout: 10000 }
   );
+}
+
+function parseRgb(value) {
+  return (value.match(/\d+/g) || []).slice(0, 3).map(Number);
+}
+
+function relativeLuminance(rgb) {
+  const channels = rgb.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(first, second) {
+  const a = relativeLuminance(first);
+  const b = relativeLuminance(second);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
 function composeConfig(compose, env) {
@@ -106,6 +162,8 @@ try {
     viewport: { width: 1440, height: 1000 },
     permissions: ["clipboard-read", "clipboard-write"]
   });
+  await stubStarsSnapshot(context);
+  await stubReleaseNotes(context);
   const page = await context.newPage();
   page.on("console", (message) => {
     if (message.type() === "error") errors.push("console: " + message.text());
@@ -114,6 +172,13 @@ try {
 
   await page.goto(origin + "/", { waitUntil: "networkidle" });
   await waitForVersion(page, betaVersion);
+  await page.waitForFunction(() => {
+    const node = document.querySelector(".lp-header-github [data-github-stars-count]");
+    return node && node.textContent.trim() === "1.234";
+  });
+  assert.equal(await page.locator(".lp-header-github [data-github-stars]").getAttribute("hidden"), null);
+  assert.match(await page.locator(".lp-header-github").getAttribute("aria-label"), /1\.234 estrelas/);
+  assert.equal(await page.locator("[data-github-stars]").count(), 2);
   assert.equal(await page.locator("[data-beta-date]").count(), 0);
   assert.equal(await page.locator("[data-stable-version]").count(), 0);
   assert.equal(await page.locator("[data-stable-name]").count(), 0);
@@ -144,6 +209,18 @@ try {
   await page.waitForFunction(() => document.querySelector("[data-copy-target='cmd-home-install'] [data-copy-label]").textContent === "Copiado");
   assert.equal((await page.evaluate(() => navigator.clipboard.readText())).trim(), homeCommand);
 
+  const lightCodeBlock = await page.evaluate(() => {
+    const block = document.querySelector(".code-block");
+    const pre = block.querySelector("pre");
+    const head = block.querySelector(".code-head");
+    return {
+      background: getComputedStyle(block).backgroundColor,
+      text: getComputedStyle(pre).color,
+      head: getComputedStyle(head).backgroundColor,
+    };
+  });
+  assert.deepEqual(lightCodeBlock, { background: "rgb(248, 249, 251)", text: "rgb(27, 36, 48)", head: "rgb(238, 241, 245)" });
+
   await page.locator("[data-theme-toggle]").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.reload({ waitUntil: "networkidle" });
@@ -151,18 +228,35 @@ try {
 
   await page.goto(origin + "/setup", { waitUntil: "networkidle" });
   await waitForVersion(page, betaVersion);
+  await page.waitForFunction(() => {
+    const node = document.querySelector(".lp-header-github [data-github-stars-count]");
+    return node && node.textContent.trim() === "1.234";
+  });
+  assert.equal(await page.locator("[data-github-stars]").count(), 2);
   assert.notEqual((await page.locator("[data-beta-date]").first().textContent()).trim(), "consultando data...");
-  assert.equal((await page.locator("[data-stable-version]").first().textContent()).trim(), "em preparação");
-  assert.equal((await page.locator("[data-next-name]").first().textContent()).trim(), betaManifest.next_display_name);
-  assert.equal(await page.title(), "Central de instalação | ContaBase");
+  assert.equal(await page.title(), "Instalação Beta | ContaBase");
+  assert.equal((await page.locator("a[href='#novidades']").first().textContent()).trim(), "Novidades da versão");
+  assert.equal((await page.locator(".setup-hero-actions a[href='#metodos']").textContent()).trim(), "Escolha como instalar");
   assert.equal(await page.locator("#metodo-guiado").isVisible(), true);
-  assert.equal(await page.locator("#proxima-versao").isVisible(), true);
-  assert.match(await page.locator("#metodo-guiado").textContent(), /sem catálogo|Sem catálogo/);
+  assert.equal(await page.locator("#novidades").isVisible(), true);
+  await page.waitForFunction((value) => document.querySelector("[data-release-version]").textContent.trim() === value, betaVersion);
+  assert.match(await page.locator("[data-release-title]").textContent(), /Cancelamentos e estornos/);
+  assert.equal(await page.locator("[data-release-list] li").count(), 2);
+  assert.ok((await page.locator("[data-release-link]").getAttribute("href")).endsWith("/releases/tag/" + betaVersion));
+  assert.match(await page.locator("[data-release-status]").textContent(), /Notas da versão publicada/);
+  assert.match(await page.locator("#metodo-guiado").textContent(), /sistema não for compatível/);
   assert.equal(await page.locator("#metodo-docker").isVisible(), false);
 
   await page.locator("#tab-docker").click();
   assert.equal(await page.locator("#metodo-docker").isVisible(), true);
   assert.equal(await page.locator("#metodo-guiado").isVisible(), false);
+  const controlCursors = await page.evaluate(() => ({
+    select: getComputedStyle(document.querySelector("#setup-topology")).cursor,
+    label: getComputedStyle(document.querySelector("label[for='setup-port']")).cursor,
+    radio: getComputedStyle(document.querySelector("input[type='radio']")).cursor
+  }));
+  assert.deepEqual(controlCursors, { select: "pointer", label: "pointer", radio: "pointer" });
+  assert.equal(await page.locator("[data-setup-proxy-cidr]").getAttribute("inputmode"), "text");
 
   let compose = (await page.locator("#cmd-docker-compose").textContent()).trim();
   let env = (await page.locator("#cmd-docker-env").textContent()).trim();
@@ -263,10 +357,57 @@ try {
 
   await page.goto(origin + "/setup#docker", { waitUntil: "networkidle" });
   assert.equal(await page.locator("#metodo-docker").isVisible(), true);
-  await page.locator("a[href='#proxima-versao']").first().click();
+  await page.locator("a[href='#novidades']").first().click();
   assert.equal(await page.locator("#metodo-docker").isVisible(), true);
 
+  const darkContext = await browser.newContext({
+    colorScheme: "dark",
+    viewport: { width: 1440, height: 900 }
+  });
+  await stubStarsSnapshot(darkContext);
+  const darkPage = await darkContext.newPage();
+  await darkPage.goto(origin + "/setup", { waitUntil: "networkidle" });
+  await waitForVersion(darkPage, betaVersion);
+  await darkPage.locator("#tab-docker").click();
+  await darkPage.locator("[data-setup-mode][value='lan']").check();
+  const placeholderColors = await darkPage.evaluate(() => {
+    const input = document.querySelector("#setup-lan-ip");
+    return {
+      color: getComputedStyle(input, "::placeholder").color,
+      background: getComputedStyle(input).backgroundColor
+    };
+  });
+  assert.ok(
+    contrastRatio(parseRgb(placeholderColors.color), parseRgb(placeholderColors.background)) >= 4.5,
+    JSON.stringify(placeholderColors)
+  );
+  await darkContext.close();
+
+  const noJsContext = await browser.newContext({
+    colorScheme: "light",
+    javaScriptEnabled: false
+  });
+  const noJsPage = await noJsContext.newPage();
+  await noJsPage.goto(origin + "/setup", { waitUntil: "domcontentloaded" });
+  assert.equal(await noJsPage.locator("[data-release-notes]").isVisible(), false);
+  assert.equal(await noJsPage.locator(".setup-version-head .version-value").isVisible(), false);
+  assert.equal(await noJsPage.locator("p.field-note").filter({ hasText: "Versão e data exigem JavaScript." }).isVisible(), true);
+  assert.equal(await noJsPage.locator(".setup-tabs").isVisible(), false);
+  assert.equal(await noJsPage.locator("#metodo-docker").isVisible(), true);
+  assert.equal(await noJsPage.locator("#metodo-source").isVisible(), true);
+  await noJsPage.goto(origin + "/", { waitUntil: "domcontentloaded" });
+  assert.equal(await noJsPage.locator(".lp-status-badge--version").isVisible(), false);
+  assert.equal(await noJsPage.locator("p.field-note").filter({ hasText: "A versão do canal é carregada pelo manifesto." }).isVisible(), true);
+  assert.equal(await noJsPage.locator(".lp-demo-shell").isVisible(), false);
+  assert.equal(await noJsPage.locator("[data-demo-frame='desktop']").getAttribute("src"), "about:blank");
+  assert.match(
+    await noJsPage.locator("[data-demo-fallback='desktop'] img").getAttribute("src"),
+    /^data:image/
+  );
+  await noJsContext.close();
+
   const manifestContext = await browser.newContext({ colorScheme: "light" });
+  await stubStarsSnapshot(manifestContext);
   const manifestPage = await manifestContext.newPage();
   await manifestPage.route("**/channels/beta.json", (route) => route.fulfill({ status: 500, body: "unavailable" }));
   await manifestPage.goto(origin + "/setup", { waitUntil: "networkidle" });
@@ -277,6 +418,7 @@ try {
   await manifestContext.close();
 
   const dynamicContext = await browser.newContext({ colorScheme: "light" });
+  await stubStarsSnapshot(dynamicContext);
   const dynamicPage = await dynamicContext.newPage();
   await dynamicPage.route("**/channels/beta.json", (route) => route.fulfill({
     status: 200,
@@ -294,18 +436,17 @@ try {
   }));
   await dynamicPage.goto(origin + "/setup", { waitUntil: "networkidle" });
   await waitForVersion(dynamicPage, "v1.0.0-beta.9");
-  assert.equal((await dynamicPage.locator("[data-next-name]").first().textContent()).trim(), "Beta 10");
   assert.equal((await dynamicPage.locator("[data-beta-date]").first().textContent()).trim(), "02/01/2027");
   await dynamicPage.locator("#tab-docker").click();
   assert.ok((await dynamicPage.locator("#cmd-docker-compose").textContent()).includes(":v1.0.0-beta.9"));
   assert.ok((await dynamicPage.locator("#cmd-release-download").textContent()).includes("v1.0.0-beta.9"));
   assert.ok((await dynamicPage.locator("#cmd-guided-pinned").textContent()).includes("v1.0.0-beta.9"));
-  assert.equal(await dynamicPage.locator("#proxima-versao").isVisible(), false);
-  assert.equal(await dynamicPage.locator("[data-before-installer-contracts]").getAttribute("hidden"), "");
-  assert.equal(await dynamicPage.locator("[data-after-installer-contracts]").getAttribute("hidden"), null);
+  assert.ok((await dynamicPage.locator("[data-beta-release-link]").getAttribute("href")).endsWith("/releases/tag/v1.0.0-beta.9"));
   await dynamicContext.close();
 
   const stableContext = await browser.newContext({ colorScheme: "light" });
+  await stubStarsSnapshot(stableContext);
+  await stubReleaseNotes(stableContext);
   const stablePage = await stableContext.newPage();
   await stablePage.route("**/channels/stable.json", (route) => route.fulfill({
     status: 200,
@@ -321,13 +462,28 @@ try {
       notes_url: "https://example.com/stable"
     })
   }));
-  await stablePage.goto(origin + "/", { waitUntil: "networkidle" });
-  await stablePage.waitForFunction(() => document.querySelector("[data-stable-hero-status]").textContent.includes("Stable publicada"));
   await stablePage.goto(origin + "/setup", { waitUntil: "networkidle" });
-  await stablePage.waitForFunction(() => document.querySelector("[data-stable-version]").textContent.trim() === "v1.0.0");
-  assert.equal((await stablePage.locator("[data-stable-date]").first().textContent()).trim(), "03/02/2027");
-  assert.equal((await stablePage.locator("[data-stable-name]").first().textContent()).trim(), "Stable");
+  await waitForVersion(stablePage, betaVersion);
+  await stablePage.waitForFunction((value) => document.querySelector("[data-release-version]").textContent.trim() === value, betaVersion);
+  assert.equal(await stablePage.locator("[data-stable-version]").count(), 0);
+  assert.ok((await stablePage.locator("[data-beta-release-link]").getAttribute("href")).endsWith("/releases/tag/" + betaVersion));
   await stableContext.close();
+
+  const starsErrorContext = await browser.newContext({ colorScheme: "light" });
+  await starsErrorContext.route("**/github.json", (route) => route.fulfill({ status: 500, body: "unavailable" }));
+  const starsErrorPage = await starsErrorContext.newPage();
+  await starsErrorPage.goto(origin + "/", { waitUntil: "networkidle" });
+  assert.equal(await starsErrorPage.locator("[data-github-stars]").first().isHidden(), true);
+  assert.equal(await starsErrorPage.locator(".lp-header-github [data-github-stars]").first().isHidden(), true);
+  await starsErrorContext.close();
+
+  const notesErrorContext = await browser.newContext({ colorScheme: "light" });
+  await notesErrorContext.route("**/channels/beta-notes.json", (route) => route.fulfill({ status: 500, body: "unavailable" }));
+  const notesErrorPage = await notesErrorContext.newPage();
+  await notesErrorPage.goto(origin + "/setup", { waitUntil: "networkidle" });
+  await notesErrorPage.waitForFunction(() => document.querySelector("[data-release-title]").textContent === "Novidades indisponíveis");
+  assert.match(await notesErrorPage.locator("[data-release-status]").textContent(), /Consulte as notas no GitHub/);
+  await notesErrorContext.close();
 
   await page.goto(origin + "/bootstrap.html", { waitUntil: "networkidle" });
   await page.waitForFunction(() => {
@@ -335,6 +491,18 @@ try {
     return node && node.textContent.includes("CHANNEL_BASE");
   });
   assert.match(await page.locator("#bootstrap-code").textContent(), /contabase\.pages\.dev/);
+  assert.equal(await page.locator(".lp-header-install").count(), 1);
+  assert.equal(await page.locator(".lp-footer-grid").count(), 1);
+  await page.waitForFunction(() => {
+    const node = document.querySelector(".lp-header-github [data-github-stars-count]");
+    return node && node.textContent.trim() === "1.234";
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + "/404.html", { waitUntil: "networkidle" });
+  const inicioLink = await page.locator(".footer-links a").filter({ hasText: "Início" }).boundingBox();
+  assert.ok(inicioLink && inicioLink.width >= 44, JSON.stringify(inicioLink));
+  await page.setViewportSize({ width: 1440, height: 1000 });
 
   assert.deepEqual(errors, []);
 

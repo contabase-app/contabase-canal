@@ -1,0 +1,55 @@
+name: Release notes snapshot
+
+on:
+  schedule:
+    # Diário às 05:23 UTC (02:23 em America/Sao_Paulo).
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "public/channels/beta.json"
+      - "public/channels/stable.json"
+      - "scripts/github/update_release_notes.py"
+      - ".github/workflows/release-notes.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-notes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test snapshot script
+        run: python3 -m unittest discover -s tests/github -v
+
+      - name: Validate current snapshot
+        run: python3 scripts/github/update_release_notes.py --channel beta --check
+
+      - name: Refresh snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/github/update_release_notes.py --channel beta
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- public/channels/beta-notes.json; then
+            echo "Snapshot já está atualizado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/channels/beta-notes.json
+          git commit -m "chore(site): refresh beta release notes snapshot"
+          git push

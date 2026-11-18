@@ -1,5 +1,11 @@
 /* Installation center layered on the existing site and landing tokens. */
 
+html:not(.js) .setup-version-head .version-value,
+html:not(.js) .setup-version-head .version-date,
+html:not(.js) [data-release-notes] {
+  display: none;
+}
+
 .setup-hero {
   padding: clamp(44px, 6vw, 86px) 0 clamp(34px, 5vw, 64px);
 }
@@ -36,8 +42,34 @@
   margin-bottom: 12px;
 }
 
+.setup-version-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  margin: 0 0 4px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.setup-version-head > * + *::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--subtle);
+}
+
+.setup-version-channel {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
 .setup-version-card .version-value {
   font-size: 1rem;
+  font-weight: 600;
+}
+
+.setup-version-card .version-date {
+  font-weight: 500;
 }
 
 .setup-version-card .version-state {
@@ -104,6 +136,7 @@
 }
 
 .setup-tab:hover {
+  transform: translateY(-1px);
   border-color: var(--accent);
   background: var(--surface-hover);
 }
@@ -139,7 +172,7 @@
   border: 1px solid var(--border-strong);
   border-radius: 5px;
   color: var(--subtle);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -199,12 +232,6 @@
   white-space: nowrap;
 }
 
-.setup-badge--recommended {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-}
-
 .setup-badge--future {
   border-style: dashed;
 }
@@ -262,7 +289,7 @@
 }
 
 .setup-callout p {
-  max-width: 80ch;
+  max-width: none;
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
@@ -396,6 +423,12 @@
 .setup-check-list code {
   color: var(--text);
   font-weight: 500;
+}
+
+/* Texto dos blocos de código acompanha os tokens do tema ativo. */
+.code-block pre,
+.code-block code {
+  color: var(--lp-code-text);
 }
 
 .setup-configurator {
@@ -718,6 +751,132 @@
   line-height: 1.55;
 }
 
+.setup-release {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.3fr) minmax(0, 1fr);
+  gap: 0 40px;
+  align-items: start;
+  margin-top: 24px;
+  padding: 22px;
+  overflow-wrap: break-word;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.setup-release-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  align-self: stretch;
+  padding-right: 32px;
+  border-right: 1px solid var(--border);
+}
+
+.setup-release-date {
+  color: var(--subtle);
+  font-size: 0.8125rem;
+}
+
+.setup-release-link {
+  width: 100%;
+  justify-content: center;
+}
+
+.setup-release-status {
+  margin-top: 4px;
+}
+
+.setup-release-main {
+  min-width: 0;
+}
+
+.setup-release-title {
+  max-width: 78ch;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.setup-release-list {
+  display: grid;
+  gap: 12px;
+  max-width: 78ch;
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.setup-release-list strong {
+  color: var(--text);
+}
+
+.setup-release [data-release-status].is-error {
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .setup-release {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 20px;
+  }
+
+  .setup-release-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 0 0 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .setup-release-link {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .setup-release-status {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  .setup-release-main {
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .setup-release-list {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 620px) {
+  .setup-version-head {
+    display: grid;
+    gap: 2px;
+  }
+
+  .setup-version-head > * + *::before {
+    content: none;
+  }
+
+  .setup-release {
+    padding: 18px;
+  }
+
+  .setup-release-link {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
 .setup-help-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -736,10 +895,13 @@
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
+  transition: transform 200ms var(--ease-out), border-color var(--transition), box-shadow 200ms var(--ease-out);
 }
 
 .setup-help:hover {
+  transform: translateY(-2px);
   border-color: var(--accent);
+  box-shadow: 0 18px 38px -34px rgb(0 0 0 / 55%);
 }
 
 .setup-help b {

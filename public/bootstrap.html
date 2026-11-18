@@ -40,29 +40,50 @@
   <link rel="preload" href="/assets/fonts/geist-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/theme-init.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/landing.css">
   <script src="/assets/site-config.js" defer></script>
+  <script src="/assets/github-stars.js" defer></script>
   <script src="/assets/site.js" defer></script>
 </head>
 
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-  <header class="site-header">
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="lp-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+    <symbol id="lp-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9L12 2.6z"/></symbol>
+    <symbol id="lp-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="lp-scale" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M4 8h16"/><path d="M8 8l-3 5.2a3 3 0 0 0 6 0L8 8zM16 8l-3 5.2a3 3 0 0 0 6 0L16 8z"/></symbol>
+  </svg>
+
+  <header class="site-header lp-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="ContaBase, início">
-        <img class="brand-logo brand-logo--light" src="/assets/branding/logo-light.png" width="260" height="80" alt="ContaBase">
-        <img class="brand-logo brand-logo--dark" src="/assets/branding/logo-dark.png" width="260" height="80" alt="ContaBase">
+        <img class="brand-logo brand-logo--light" src="/assets/branding/logo-light.png" width="260" height="80" alt="ContaBase" fetchpriority="high" decoding="async">
+        <img class="brand-logo brand-logo--dark" src="/assets/branding/logo-dark.png" width="260" height="80" alt="ContaBase" decoding="async">
       </a>
 
       <div class="header-actions">
         <nav class="desktop-nav" aria-label="Principal">
           <a href="/#recursos">Recursos</a>
           <a href="/#telas">Telas</a>
-          <a href="/#instalacao">Instalação</a>
           <a href="/#transparencia">Transparência</a>
           <a href="/#ajuda">Ajuda</a>
-          <a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>GitHub</a>
         </nav>
+
+        <a class="button button--secondary lp-header-github" href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-github-link>
+          <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
+          GitHub
+          <span class="lp-stars" data-github-stars hidden aria-hidden="true">
+            <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-star"/></svg>
+            <span data-github-stars-count></span>
+          </span>
+        </a>
+
+        <a class="button button--primary lp-header-install" href="/setup">
+          <svg class="lp-icon" aria-hidden="true"><use href="#lp-download"/></svg>
+          Instalar
+        </a>
 
         <button class="icon-button" type="button" data-theme-toggle aria-label="Ativar tema escuro" aria-pressed="false">
           <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -79,10 +100,16 @@
           <nav class="mobile-nav" aria-label="Menu móvel">
             <a href="/#recursos">Recursos</a>
             <a href="/#telas">Telas</a>
-            <a href="/#instalacao">Instalação</a>
             <a href="/#transparencia">Transparência</a>
             <a href="/#ajuda">Ajuda</a>
-            <a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.96.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>GitHub</a>
+            <a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer" data-github-link>
+              <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-github"/></svg>
+              GitHub
+              <span class="lp-stars" data-github-stars hidden aria-hidden="true">
+                <svg class="lp-icon lp-icon--fill" aria-hidden="true"><use href="#lp-star"/></svg>
+                <span data-github-stars-count></span>
+              </span>
+            </a>
           </nav>
         </details>
       </div>
@@ -115,6 +142,54 @@
       </noscript>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="lp-footer-grid">
+        <div class="lp-footer-brand">
+          <a class="brand" href="/" aria-label="ContaBase, início">
+            <img class="footer-mark" src="/assets/branding/logo-mark.png" width="52" height="52" alt="" decoding="async">
+            <span>ContaBase</span>
+          </a>
+          <p>Gestor de finanças para pessoas, famílias e pequenas empresas.<br>Self-hosted e de código aberto.</p>
+        </div>
+
+        <div>
+          <p class="lp-footer-heading">Projeto</p>
+          <ul class="lp-footer-list">
+            <li><a href="https://github.com/contabase-app/contabase" target="_blank" rel="noopener noreferrer">Repositório</a></li>
+            <li><a href="https://github.com/contabase-app/contabase/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/contabase-app/contabase/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="lp-footer-heading">Recursos</p>
+          <ul class="lp-footer-list">
+            <li><a href="/">Início</a></li>
+            <li><a href="/#telas">Telas do sistema</a></li>
+            <li><a href="/#transparencia">Transparência</a></li>
+            <li><a href="/#ajuda">Ajuda</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lp-footer-bottom">
+        <span class="lp-license">
+          <svg class="lp-icon" aria-hidden="true"><use href="#lp-scale"/></svg>
+          Software livre sob GNU AGPL-3.0
+        </span>
+        <nav class="lp-footer-legal" aria-label="Legal">
+          <a href="https://github.com/contabase-app/contabase/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença</a>
+          <a href="https://github.com/contabase-app/contabase/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Segurança</a>
+          <a href="https://github.com/contabase-app/contabase/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacidade</a>
+        </nav>
+        <span>© <span id="year">2026</span> ContaBase · feito para a comunidade</span>
+      </div>
+
+      <p class="lp-footer-meta">AGPL-3.0. O app não envia telemetria. Os dados ficam na sua instalação.</p>
+    </div>
+  </footer>
 </body>
 
 </html>

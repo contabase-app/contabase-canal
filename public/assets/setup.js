@@ -47,13 +47,6 @@
     });
   }
 
-  function setStatus(text, state) {
-    all("[data-beta-status]").forEach(function (node) {
-      node.setAttribute("data-state", state);
-    });
-    setText("[data-beta-status-text]", text);
-  }
-
   function isPrivateIPv4(value) {
     var match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(String(value || "").trim());
     if (!match) return false;
@@ -241,7 +234,7 @@
   function composeText(config) {
     var version = beta ? beta.version : "vX.Y.Z";
     var lines = [
-      "# ContaBase " + (beta ? beta.version : "(versão pendente)") + " — Compose manual gerado em /setup.",
+      "# ContaBase " + (beta ? beta.version : "(versão pendente)") + ": Compose manual gerado em /setup.",
       "# Use uma tag fixa. Não troque por latest.",
       "services:",
       "  contabase:",
@@ -377,26 +370,18 @@
       setText("[data-beta-version]", beta.version);
       setText("[data-beta-date]", beta.dateLabel);
       setText("[data-beta-tag]", beta.version);
-      setText("[data-beta-name]", beta.displayName);
-      setText("[data-next-name]", beta.nextDisplayName);
-      var contractsPublished = channel.installerContractsPublished(beta.version);
-      setHidden("[data-installer-preparation]", contractsPublished);
-      setHidden("[data-before-installer-contracts]", contractsPublished);
-      setHidden("[data-after-installer-contracts]", !contractsPublished);
-      all("[data-installer-preparation-link]").forEach(function (link) {
-        link.href = contractsPublished ? "#metodos" : "#proxima-versao";
-        link.textContent = contractsPublished ? "Ver os métodos e seus gates" : "Ver contratos em preparação";
-      });
       all("[data-beta-command]").forEach(function (node) {
         node.textContent = "curl -fsSLo /tmp/contabase-install.sh " + site.activeOrigin +
           "/beta/install.sh && CONTABASE_VERSION=" + beta.version +
           " bash /tmp/contabase-install.sh";
       });
+      all("[data-beta-release-link]").forEach(function (link) {
+        link.href = "https://github.com/contabase-app/contabase/releases/tag/" + beta.version;
+      });
       var arch = byId("cmd-docker-arch");
       if (arch) {
         arch.textContent = "docker manifest inspect ghcr.io/contabase-app/contabase:" + beta.version;
       }
-      setStatus("Versão publicada consultada. Bootstrap exige catálogo homologado; Release e Source Bootstrap permanecem bloqueados.", "ready");
       all("[data-version-dependent]").forEach(function (block) {
         setBlockCopyEnabled(block, true);
       });
@@ -406,8 +391,6 @@
     setText("[data-beta-version]", betaFailed ? "indisponível" : "consultando...");
     setText("[data-beta-date]", betaFailed ? "data indisponível" : "consultando data...");
     setText("[data-beta-tag]", "vX.Y.Z");
-    setText("[data-beta-name]", "Beta");
-    setText("[data-next-name]", "próxima versão");
     all("[data-beta-command]").forEach(function (node) {
       node.textContent = betaFailed
         ? "# Versão indisponível: o manifesto Beta não pôde ser validado."
@@ -418,11 +401,6 @@
       arch.textContent = betaFailed
         ? "# Versão indisponível: aguarde a validação do manifesto Beta."
         : "docker manifest inspect ghcr.io/contabase-app/contabase:vX.Y.Z";
-    }
-    if (betaFailed) {
-      setStatus("Não foi possível validar o manifesto Beta. Comandos com versão fixa estão desabilitados.", "error");
-    } else {
-      setStatus("Consultando o manifesto do canal.", "loading");
     }
     all("[data-version-dependent]").forEach(function (block) {
       setBlockCopyEnabled(block, false);
@@ -497,6 +475,76 @@
     });
   }
 
+  function formatReleaseDate(value) {
+    if (!value) return "data indisponível";
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return "data indisponível";
+    return new Intl.DateTimeFormat("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(date);
+  }
+
+  function initReleaseNotes() {
+    var panel = document.querySelector("[data-release-notes]");
+    if (!panel) return;
+    var versionNode = document.querySelector("[data-release-version]");
+    var dateNode = document.querySelector("[data-release-date]");
+    var titleNode = document.querySelector("[data-release-title]");
+    var listNode = document.querySelector("[data-release-list]");
+    var statusNode = document.querySelector("[data-release-status]");
+    var linkNode = document.querySelector("[data-release-link]");
+
+    function fail() {
+      panel.setAttribute("aria-busy", "false");
+      if (statusNode) {
+        statusNode.classList.add("is-error");
+        statusNode.textContent = "Não foi possível carregar as novidades agora. Consulte as notas no GitHub.";
+      }
+      if (titleNode) titleNode.textContent = "Novidades indisponíveis";
+    }
+
+    fetch(site.releaseNotesManifest || "/channels/beta-notes.json", {
+      cache: "no-cache",
+      credentials: "same-origin"
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || data.schema_version !== 1 || typeof data.version !== "string") {
+          throw new Error("Snapshot de novidades inválido.");
+        }
+        panel.setAttribute("aria-busy", "false");
+        if (versionNode) versionNode.textContent = data.version;
+        if (dateNode) dateNode.textContent = formatReleaseDate(data.published_at);
+        if (titleNode) titleNode.textContent = data.headline || data.title || "Novidades da versão";
+        if (linkNode && typeof data.html_url === "string") linkNode.href = data.html_url;
+        if (listNode) {
+          while (listNode.firstChild) listNode.removeChild(listNode.firstChild);
+          (Array.isArray(data.items) ? data.items : []).forEach(function (item) {
+            if (!item || typeof item.text !== "string") return;
+            var entry = document.createElement("li");
+            if (typeof item.label === "string" && item.label) {
+              var label = document.createElement("strong");
+              label.textContent = item.label + ": ";
+              entry.appendChild(label);
+            }
+            entry.appendChild(document.createTextNode(item.text));
+            listNode.appendChild(entry);
+          });
+        }
+        if (statusNode) {
+          statusNode.classList.remove("is-error");
+          statusNode.textContent = "Notas da versão publicada. Texto atualizado a partir do GitHub.";
+        }
+      })
+      .catch(fail);
+  }
+
   function initChannel() {
     if (!channel) {
       betaFailed = true;
@@ -520,6 +568,7 @@
 
   initTabs();
   initConfigurator();
+  initReleaseNotes();
   syncFields();
   updateVersionUI();
   render();

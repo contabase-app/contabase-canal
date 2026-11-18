@@ -7,14 +7,13 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const RUNTIME = path.join(HERE, "runtime");
 
 const SCREENS = [
-  { id: "painel", label: "Painel", route: "/", page: "painel.html", shot: true, prepare: "chart" },
+  { id: "painel", label: "Painel", route: "/", page: "painel.html", shot: true },
   { id: "lancamentos", label: "Lançamentos", route: "/lancamentos", page: "lancamentos.html", shot: true },
   { id: "contas", label: "Contas", route: "/contas", page: "contas.html", shot: true },
   { id: "configuracoes-contas", route: "/configuracoes/contas", page: "configuracoes-contas.html", parent: "contas" },
   { id: "cartoes", label: "Cartões", route: "/configuracoes/cartoes", page: "cartoes.html", shot: true },
   { id: "faturas", label: "Faturas", route: "/faturas", page: "faturas.html", shot: true },
-  { id: "metas", label: "Metas e Reservas", route: "/metas", page: "metas.html", shot: true, aliases: ["metas-reservas.html"] },
-  { id: "metas-reservas", route: "/metas?aba=reservas", page: "metas-reservas.html", parent: "metas" },
+  { id: "metas", label: "Metas", route: "/metas", page: "metas.html", shot: true },
   { id: "relatorios", label: "Relatórios", route: "/relatorios", page: "relatorios.html", shot: true, aliases: ["relatorios-extrato.html"] },
   { id: "relatorios-extrato", route: "/relatorios?tab=extrato", page: "relatorios-extrato.html", parent: "relatorios" },
   { id: "usuarios", label: "Multiusuário", route: "/admin/usuarios", page: "usuarios.html", shot: true },
@@ -43,7 +42,6 @@ function sanitizeInPage(cfg) {
     try { url = new URL(raw, location.href); } catch { return null; }
     if (url.origin !== location.origin) return null;
     let file = routeMap[url.pathname] || null;
-    if (url.pathname === "/metas") file = url.searchParams.get("aba") === "reservas" ? "metas-reservas.html" : "metas.html";
     if (url.pathname === "/relatorios") file = url.searchParams.get("tab") === "extrato" ? "relatorios-extrato.html" : "relatorios.html";
     return file;
   }
@@ -80,37 +78,10 @@ function sanitizeInPage(cfg) {
     toggle.setAttribute("aria-expanded", "true");
   });
 
-  doc.querySelectorAll(".wallet-category-row").forEach((row) => {
-    const name = row.querySelector(".wallet-category-head strong")?.textContent.trim() || "";
-    if (!name) return;
-    let hash = 2166136261;
-    for (let i = 0; i < name.length; i++) {
-      hash ^= name.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    row.setAttribute("data-tone", String(((hash >>> 0) % 5) + 1));
-  });
-
   const footer = doc.querySelector(".cb-v2-footer");
   if (footer) {
     const clock = [...footer.querySelectorAll("p")].find((p) => p.textContent.includes("Sistema:"));
     if (clock) clock.textContent = `Sistema: ${cfg.footerTime} · America/Sao_Paulo`;
-  }
-
-  function replaceTab(id, href, active) {
-    const el = doc.getElementById(id);
-    if (!el) return;
-    const a = doc.createElement("a");
-    for (const attr of el.attributes) {
-      const n = attr.name.toLowerCase();
-      if (n === "type" || n === "role" || n === "aria-controls" || n === "aria-selected" || n.startsWith("hx-")) continue;
-      a.setAttribute(attr.name, attr.value);
-    }
-    a.setAttribute("href", href);
-    a.setAttribute("data-demo-nav", "");
-    if (active) a.setAttribute("aria-current", "page");
-    a.innerHTML = el.innerHTML;
-    el.replaceWith(a);
   }
 
   doc.querySelectorAll('a[href^="?"]').forEach((a) => {
@@ -154,13 +125,6 @@ function sanitizeInPage(cfg) {
     }
   });
 
-  if (cfg.screen === "metas" || cfg.screen === "metas-reservas") {
-    const tablist = doc.getElementById("metas-tabs")?.querySelector('[role="tablist"]');
-    if (tablist) { tablist.removeAttribute("role"); tablist.setAttribute("role", "group"); }
-    replaceTab("metas-tab-limites", "metas.html", cfg.screen === "metas");
-    replaceTab("metas-tab-reservas", "metas-reservas.html", cfg.screen === "metas-reservas");
-  }
-
   doc.querySelectorAll("form").forEach((form) => {
     form.setAttribute("action", "#");
     form.setAttribute("method", "get");
@@ -192,7 +156,7 @@ function injectHead(html) {
   } else {
     out = out.replace(/<head[^>]*>/i, (m) => m + robots + csp);
   }
-  const assets = '<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="assets/css/sheet-form.css"><script src="demo.js" defer></script>';
+  const assets = '<script src="demo-theme.js"></script><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="assets/css/sheet-form.css"><script src="demo.js" defer></script>';
   return out.replace(/<\/head>/i, assets + "</head>");
 }
 
@@ -311,15 +275,6 @@ export async function generateDemo({ base, appSrc, outDir, statePath, reference,
       log("renderizando " + screen.id);
       await page.goto(base + screen.route, { waitUntil: "networkidle" });
       await page.waitForTimeout(900);
-      if (screen.prepare === "chart") {
-        const evolution = page.locator("text=Ver evolução").first();
-        if (await evolution.count()) {
-          await evolution.click();
-          await page.waitForTimeout(600);
-          const sixMonths = page.locator("text=6 meses").first();
-          if (await sixMonths.count()) { await sixMonths.click(); await page.waitForTimeout(1300); }
-        }
-      }
       const raw = await page.evaluate(sanitizeInPage, {
         screen: screen.id,
         parent: screen.parent || "",
@@ -348,6 +303,7 @@ export async function generateDemo({ base, appSrc, outDir, statePath, reference,
     }
     fs.copyFileSync(path.join(RUNTIME, "demo.css"), path.join(demoDir, "demo.css"));
     fs.copyFileSync(path.join(RUNTIME, "demo.js"), path.join(demoDir, "demo.js"));
+    fs.copyFileSync(path.join(RUNTIME, "demo-theme.js"), path.join(demoDir, "demo-theme.js"));
 
     const cssDir = path.join(demoDir, "assets", "css");
     for (const entry of fs.readdirSync(cssDir, { withFileTypes: true })) {

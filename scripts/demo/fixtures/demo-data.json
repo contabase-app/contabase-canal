@@ -77,52 +77,6 @@
       "amount": "1000,00"
     }
   ],
-  "boxes": [
-    {
-      "name": "Reserva de Emergência",
-      "target": "60000,00",
-      "monthly": "1500,00",
-      "targetYearOffset": 1,
-      "targetMonth": "12",
-      "icon": "shield-check",
-      "contributions": [
-        "8000,00",
-        "7500,00",
-        "6000,00",
-        "5000,00",
-        "7000,00",
-        "5000,00"
-      ]
-    },
-    {
-      "name": "Viagem Europa",
-      "target": "25000,00",
-      "monthly": "800,00",
-      "targetYearOffset": 1,
-      "targetMonth": "07",
-      "icon": "plane",
-      "contributions": [
-        "3200,00",
-        "2800,00",
-        "3400,00",
-        "3400,00"
-      ]
-    },
-    {
-      "name": "Troca do Carro",
-      "target": "45000,00",
-      "monthly": "1200,00",
-      "targetYearOffset": 1,
-      "targetMonth": "10",
-      "icon": "car",
-      "contributions": [
-        "4500,00",
-        "4000,00",
-        "5000,00",
-        "5000,00"
-      ]
-    }
-  ],
   "users": [
     {
       "name": "Bruno Almeida",

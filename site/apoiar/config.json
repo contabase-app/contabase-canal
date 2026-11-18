@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "github_sponsors": "https://github.com/sponsors/contabase-app",
+  "pix": {
+    "key": "a61c7a2e-8496-4e6c-91b2-ff80571ea252",
+    "holder": "Alpes Data | Vitor Faustino",
+    "description": "Doação ContaBase APP",
+    "br_code": "00020101021126820014br.gov.bcb.pix0136a61c7a2e-8496-4e6c-91b2-ff80571ea2520220Doacao ContaBase APP5204000053039865802BR5924Alpes Data | V. Faustino6008CAMPINAS62070503***63049546",
+    "qr_image": "pix-qr.png"
+  },
+  "supporters": []
+}

@@ -14,4 +14,5 @@ function closeLancamento(){if(!lf)return;lf.hidden=true;document.body.classList.
 document.querySelectorAll('[data-demo-new-transaction]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openLancamento(b);});});
 if(lf){lf.querySelectorAll('[data-onclick="closeBottomSheet"],[data-demo-lancamento-backdrop]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();closeLancamento();});});}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lf&&!lf.hidden)closeLancamento();});
+document.querySelectorAll('[data-theme-toggle]').forEach(function(button){button.addEventListener('click',function(e){e.preventDefault();var root=document.documentElement;var next=root.getAttribute('data-theme')==='dark'?'light':'dark';root.classList.toggle('dark',next==='dark');root.setAttribute('data-theme',next);root.style.colorScheme=next;try{localStorage.setItem('contabase-theme',next);}catch(err){}try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'contabase-demo-theme',theme:next},'*');}catch(err){}});});
 })();

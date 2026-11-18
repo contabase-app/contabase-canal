@@ -29,8 +29,8 @@ import { generateDemo, SCREENS } from "./generate.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "../..");
 const PUBLIC_DIR = path.join(REPO_ROOT, "public");
-const DEFAULT_SOURCE = path.resolve(REPO_ROOT, "..", "contabase-dev");
-const DEFAULT_COMMIT = "a64d70c3b7f59fb97e628ea03e0141f0aa039050";
+const DEFAULT_SOURCE = path.resolve(REPO_ROOT, "..", "contabase");
+const DEFAULT_COMMIT = "beb3998a47a28aa0b14c4292db60944311985590";
 const DEMO_EMAIL = "demo@exemplo.test";
 const DEMO_PASSWORD = "DemoLocal!2026";
 const AUTH_KEY = crypto.randomBytes(32).toString("base64");
@@ -121,7 +121,7 @@ async function validateStatic(outDir, reference) {
         }));
         const missing = info.navs.filter((href) => href && !href.startsWith("#") && !href.startsWith("http") && !fs.existsSync(path.join(outDir, "demo", href)));
         const badForms = info.forms.filter((action) => action !== "#");
-        const badScripts = info.scripts.filter((src) => src !== "demo.js");
+        const badScripts = info.scripts.filter((src) => src !== "demo.js" && src !== "demo-theme.js");
         const badTokens = /127\.0\.0\.1|localhost|csrf|request_id/i.test(info.html);
         const privateRequests = requests.filter((url) => {
           const p = new URL(url).pathname;
@@ -153,9 +153,6 @@ async function validateStatic(outDir, reference) {
         await page.waitForTimeout(200);
       }
       // Tabs navigation.
-      await page.goto(`${server.base}/demo/metas.html`, { waitUntil: "networkidle" });
-      await page.locator("#metas-tab-reservas").click();
-      await page.waitForURL(/metas-reservas\.html/);
       await page.goto(`${server.base}/demo/relatorios.html`, { waitUntil: "networkidle" });
       await page.locator("a.reports-main-tab").filter({ hasText: "Extrato" }).first().click();
       await page.waitForURL(/relatorios-extrato\.html/);
@@ -172,6 +169,20 @@ async function validateStatic(outDir, reference) {
         if (!open) failures.push({ label, file: "painel.html", menu: "não abriu" });
       }
       await context.close();
+    }
+
+    // Standalone demo resolves the system theme before paint.
+    const lightContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: "pt-BR", colorScheme: "light", reducedMotion: "reduce" });
+    const lightPage = await lightContext.newPage();
+    try {
+      await lightPage.goto(`${server.base}/demo/painel.html`, { waitUntil: "networkidle" });
+      const theme = await lightPage.evaluate(() => ({
+        theme: document.documentElement.getAttribute("data-theme"),
+        dark: document.documentElement.classList.contains("dark"),
+      }));
+      if (theme.theme !== "light" || theme.dark) failures.push({ file: "painel.html", theme });
+    } finally {
+      await lightContext.close();
     }
 
     const manifest = JSON.parse(fs.readFileSync(path.join(outDir, "demo", "manifest.json"), "utf8"));
@@ -254,6 +265,15 @@ async function validateLanding(reference) {
       let frame = await waitIframe(page, device, "painel.html", kind);
       const noInvest = await frame.evaluate(() => document.querySelectorAll('[data-v2-nav-section="investments"], a[href="investimentos.html"]').length);
       if (noInvest) failures.push({ label, navInvest: noInvest });
+      // O tema da página propaga para o iframe da demonstração.
+      await page.evaluate(() => window.ContaBaseTheme && window.ContaBaseTheme.set("light"));
+      await frame.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "light" && !document.documentElement.classList.contains("dark"), null, { timeout: 3000 }).catch(() => {});
+      const demoTheme = await frame.evaluate(() => ({
+        theme: document.documentElement.getAttribute("data-theme"),
+        dark: document.documentElement.classList.contains("dark"),
+      }));
+      if (demoTheme.theme !== "light" || demoTheme.dark) failures.push({ label, demoTheme });
+      await page.evaluate(() => window.ContaBaseTheme && window.ContaBaseTheme.set("dark"));
       await page.selectOption("[data-demo-screen-select]", "contas");
       frame = await waitIframe(page, device, "contas.html", kind);
       const contas = await frame.evaluate(() => ({
@@ -444,20 +464,6 @@ async function main() {
     await waitForHealth(base);
     log("populando dados sintéticos");
     const summary = await seedDemo({ base, dbPath: path.join(runtime, "data", "contabase.db"), statePath, reference, email: DEMO_EMAIL, password: DEMO_PASSWORD });
-
-    // A restart triggers the idempotent monthly reserve contribution before capture.
-    await stopApp(app);
-    app = startApp({ binary: path.join(runtime, "contabase"), cwd: worktree, env: appEnv({ port: appPort, runtime, keepSetupToken: false, setupToken }), logPath: appLog });
-    await waitForHealth(base);
-    let automaticReady = false;
-    for (let attempt = 0; attempt < 40; attempt++) {
-      const rows = sqliteJson(path.join(runtime, "data", "contabase.db"), `select b.id,
-        (select count(*) from box_virtual_ledger l where l.box_id=b.id and l.description='Aporte Automático') as c
-        from boxes b`);
-      if (rows.length && rows.every((row) => row.c === 1)) { automaticReady = true; break; }
-      await sleep(250);
-    }
-    if (!automaticReady) throw new Error("a recarga automática das reservas não ficou estável em 10s");
     await sleep(300);
 
     log("gerando páginas estáticas e capturas");
