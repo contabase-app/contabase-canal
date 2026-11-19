@@ -1,10 +1,12 @@
 {
-  "schema_version": 1,
   "channel": "beta",
+  "commit": "adb908dd6872165c3c3f239cf64ef3204f2e60b6",
   "display_name": "Beta",
-  "next_display_name": "Beta 8",
-  "version": "v1.0.0-beta.7",
+  "next_display_name": null,
+  "notes_url": "https://github.com/contabase-app/contabase/releases/tag/v1.0.0-beta.9",
+  "published_at": "2026-11-19T00:10:18Z",
   "release_type": "beta",
-  "published_at": "2026-11-01T23:09:58Z",
-  "notes_url": "https://github.com/contabase-app/contabase/releases/tag/v1.0.0-beta.7"
+  "schema_version": 1,
+  "updater_manifest_sha256": "ded70132b66f9a6ab33d3ec3e0cb97b8e6754a178254216e512e00cd46e21537",
+  "version": "v1.0.0-beta.9"
 }

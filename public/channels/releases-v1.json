@@ -1,0 +1,39 @@
+{
+  "releases": [
+    {
+      "channel": "beta",
+      "commit": "adb908dd6872165c3c3f239cf64ef3204f2e60b6",
+      "methods": {
+        "docker": {
+          "amd64": {
+            "evidence_id": "beta9-docker-20261119-amd64",
+            "index_sha256": "04590630e3020e47efad78c3bb46d592a7fb110d172cfde8f1fec017867550bb",
+            "payload_sha256": "44bd591179403c2c2ccdca066ad25ae74cef963b41aee8d3954d721232a6bb66"
+          },
+          "arm64": {
+            "evidence_id": "beta9-docker-20261119-arm64",
+            "index_sha256": "04590630e3020e47efad78c3bb46d592a7fb110d172cfde8f1fec017867550bb",
+            "payload_sha256": "d7d6022e6391b9fcdfca4dc995ea446d364d4dd4b7a892c0cda8d42bd8518f96"
+          }
+        },
+        "release": {
+          "amd64": {
+            "checksums_sha256": "ee0d30159329aab3c6111091743bffbb985c6652379a04e0b24254fac155cbdc",
+            "evidence_id": "beta9-release-20261119-amd64",
+            "payload_sha256": "450206a4302f0840072f5259bc62441f5867b1e12177adacca361675f848eac5"
+          },
+          "arm64": {
+            "checksums_sha256": "ee0d30159329aab3c6111091743bffbb985c6652379a04e0b24254fac155cbdc",
+            "evidence_id": "beta9-release-20261119-arm64",
+            "payload_sha256": "c373974eaf61ef875e06b384600f08fe048698e993748ceceebc9a5fe2a2038e"
+          }
+        }
+      },
+      "published_at": "2026-11-19T00:10:18Z",
+      "state": "homologated",
+      "updater_manifest_sha256": "ded70132b66f9a6ab33d3ec3e0cb97b8e6754a178254216e512e00cd46e21537",
+      "version": "v1.0.0-beta.9"
+    }
+  ],
+  "schema_version": 1
+}

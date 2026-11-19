@@ -1,40 +1,48 @@
 {
   "schema_version": 1,
   "channel": "beta",
-  "version": "v1.0.0-beta.7",
-  "title": "ContaBase v1.0.0-beta.7",
-  "headline": "v1.0.0-beta.7, prerelease publicada em 1 de novembro de 2026, Cancelamentos, estornos e operabilidade de Investimentos",
-  "published_at": "2026-11-01T23:09:58Z",
-  "html_url": "https://github.com/contabase-app/contabase/releases/tag/v1.0.0-beta.7",
+  "version": "v1.0.0-beta.9",
+  "title": "ContaBase v1.0.0-beta.9",
+  "headline": "A Beta 9 corrige a distribuição standalone da linha Beta 8 e endurece o instalador e o Bootstrap autenticado, sem alterar schema, regras financeiras, autenticação, RBAC, workspace ou interface.",
+  "published_at": "2026-11-19T00:10:18Z",
+  "html_url": "https://github.com/contabase-app/contabase/releases/tag/v1.0.0-beta.9",
   "items": [
     {
-      "label": "",
-      "text": "A Beta 7 conclui o ciclo de Investimentos: cancelamento integral de lotes com transferências vinculadas, estorno individual de compras adicionais, cancelamento de registro inicial record-only e aplicações sem transferência automática. Os recibos são imutáveis e idempotentes; compras estornadas saem do principal ativo sem apagar o histórico."
+      "label": "Bundle Release",
+      "text": "os pacotes amd64 e arm64 incluem contabase/lib/contabase-update-wrapper.sh, conferido por SHA-256 contra o código-fonte antes de o pacote ser aceito."
     },
     {
-      "label": "",
-      "text": "A migration 82 corrige o P1 em que contas e lotes ficavam bloqueados após um estorno individual. A revalidação histórica de recibos não depende mais de saldos, versões, status ou arquivamento atuais, e a validação no INSERT continua exigindo o estado financeiro completo. O schema avança de 77 para 82 sem rebuild das tabelas financeiras."
+      "label": "Instalador Release",
+      "text": "o wrapper é validado dentro do bundle antes de qualquer escrita, o SHA-256 é conferido antes e depois da instalação, o dispatcher é instalado atomicamente e o anterior é preservado em falha."
     },
     {
-      "label": "",
-      "text": "A entrada monetária de cadastro, reaplicação e posição passa a considerar os dois últimos dígitos digitados como centavos: 1644041 exibe R$ 16.440,41. Valores brasileiros completos colados mantêm seu significado. Instalações novas nascem com CONTABASE_FEATURE_INVESTMENTS=false; atualizações preservam a configuração existente."
+      "label": "Bootstrap autenticado",
+      "text": "executa uma única vez, reexecuta com ambiente sanitizado e recusa variável externa que tente contornar a sanitização, sem fallback para download não autenticado."
     },
     {
-      "label": "",
-      "text": "As listagens de Lançamentos, Contas a pagar/receber e Lançamentos dentro das faturas passam a usar cards individuais com agrupamento por data preservado. Transferências mostram a logo da instituição de origem e de destino, com fallback pelo marcador da conta. A dica de swipe volta como rodapé discreto apenas no mobile, orientando confirmação, movimentação de parcelas e exclusão. Faturas e parcelamentos tiveram a movimentação de ocorrências, o escopo por workspace e os gestos de arraste finalizados."
+      "label": "Por que substitui a Beta 8",
+      "text": "os tarballs da Beta 8 não continham o wrapper exigido pelo instalador standalone. A instalação nova por Release falhava de forma fechada antes de qualquer mutação; downloads e checksums permaneceram íntegros e não houve comprometimento geral dos dados."
     },
     {
       "label": "Atualização",
-      "text": "v1.0.0-beta.6 → v1.0.0-beta.7. Faça backup antes de atualizar. As migrations 79 a 82 são transacionais e não reconstroem as tabelas financeiras. A política de recuperação automática continua restrita à Beta 6; a Beta 7 não tem downgrade automático nem restore automático de banco."
+      "text": "Beta 8 (schema 83) para Beta 9 não executa migration. Beta 7 (schema 82) para Beta 9 aplica a migration 83 uma vez, com backup pré-migration verificável."
     },
     {
-      "label": "P2 conhecido",
-      "text": "a movimentação de recorrências legadas pode ignorar ocorrências em faturas PAID. Não corrigido nesta versão. Adoção histórica e resgates financeiros das novas aplicações permanecem indisponíveis. A recuperação automática de atualização para a linha Beta 7 exige revisão específica em versão futura."
+      "label": "Schema",
+      "text": "83, sem migration nova. Contas, transações, faturas, pagamentos, recorrências, limites, transferências e Investimentos são preservados."
+    },
+    {
+      "label": "Toolchain",
+      "text": "Go 1.26.11, a mesma já usada pela Beta 8; não há mudança de go.mod ou Dockerfile nesta versão."
     },
     {
       "label": "Distribuição",
-      "text": "tag v1.0.0-beta.7, GitHub Release prerelease, artifacts Linux amd64 e arm64 com checksums e imagem GHCR v1.0.0-beta.7. A promoção do canal Beta e da imagem :beta acontece somente após o smoke real de instalação e atualização desta tag."
+      "text": "tag v1.0.0-beta.9, artifacts Linux amd64/arm64 com checksums e imagem GHCR v1.0.0-beta.9. O canal Beta e a imagem :beta apontam para esta versão após a publicação do canal."
+    },
+    {
+      "label": "Limitações",
+      "text": "a migration 83 não possui down migration; o rollback exige restore do snapshot pré-migration. Backups antigos sem .manifest.json exigem modo legado. A página /apoiar/ não faz parte desta Release e o link depende dela ou de CONTABASE_SUPPORT_URL."
     }
   ],
-  "updated_at": "2026-11-04T13:25:36Z"
+  "updated_at": "2026-11-19T00:31:10Z"
 }

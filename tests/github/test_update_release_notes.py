@@ -135,25 +135,36 @@ class ChannelTests(unittest.TestCase):
 
 
 class RefreshTests(unittest.TestCase):
+    def channels(self, directory: Path) -> Path:
+        channels = directory / "channels"
+        channels.mkdir()
+        (channels / "beta.json").write_text(
+            json.dumps({"version": RELEASE["tag_name"]}), encoding="utf-8")
+        return channels
+
     def test_writes_snapshot_and_skips_unchanged_notes(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / "beta-notes.json"
+            base = Path(directory)
+            output = base / "beta-notes.json"
+            channels = self.channels(base)
             fake = mock.Mock(return_value=dict(RELEASE))
             with contextlib.redirect_stdout(io.StringIO()):
-                self.assertTrue(update_release_notes.refresh(output, CHANNELS, "beta", fetch=fake))
+                self.assertTrue(update_release_notes.refresh(output, channels, "beta", fetch=fake))
                 first = output.read_text(encoding="utf-8")
-                self.assertFalse(update_release_notes.refresh(output, CHANNELS, "beta", fetch=fake))
+                self.assertFalse(update_release_notes.refresh(output, channels, "beta", fetch=fake))
                 second = output.read_text(encoding="utf-8")
             self.assertEqual(first, second)
-            self.assertFalse(list(Path(directory).glob("*.tmp")))
+            self.assertFalse(list(base.glob("*.tmp")))
 
     def test_rewrites_when_notes_change(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / "beta-notes.json"
+            base = Path(directory)
+            output = base / "beta-notes.json"
+            channels = self.channels(base)
             with contextlib.redirect_stdout(io.StringIO()):
-                update_release_notes.refresh(output, CHANNELS, "beta", fetch=lambda tag, token: dict(RELEASE))
+                update_release_notes.refresh(output, channels, "beta", fetch=lambda tag, token: dict(RELEASE))
                 changed = dict(RELEASE, body=BODY.replace("recibos imutáveis", "recibos atualizados"))
-                self.assertTrue(update_release_notes.refresh(output, CHANNELS, "beta", fetch=lambda tag, token: changed))
+                self.assertTrue(update_release_notes.refresh(output, channels, "beta", fetch=lambda tag, token: changed))
             self.assertIn("recibos atualizados", output.read_text(encoding="utf-8"))
 
 

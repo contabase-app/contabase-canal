@@ -87,7 +87,7 @@ O workflow usa o `GITHUB_TOKEN` do próprio Actions e só faz commit quando a co
 
 ## Notas da versão em `/setup`
 
-Hoje a central `/setup` é dedicada ao canal **Beta**. A seção **Novidades da versão** lê [`public/channels/beta-notes.json`](public/channels/beta-notes.json), atualizado pelo workflow `.github/workflows/release-notes.yml` depois da publicação da release. O navegador não chama o GitHub.
+Hoje a central `/setup` é dedicada ao canal **Beta**. A seção **Novidades da versão** lê [`public/channels/beta-notes.json`](public/channels/beta-notes.json), um snapshot editorial curado e validado pelo workflow `.github/workflows/release-notes.yml`; o workflow não reescreve o arquivo automaticamente. O navegador não chama o GitHub.
 
 Quando a Stable for publicada, o plano é copiar esta página para `/setup/beta` e deixar `/setup` com a Stable e o snapshot `stable-notes.json`.
 
