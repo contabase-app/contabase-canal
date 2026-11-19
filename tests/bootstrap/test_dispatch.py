@@ -1,5 +1,6 @@
 """Synthetic dispatch contract; these tests do not grant public admission."""
 from contextlib import redirect_stdout, redirect_stderr
+import hashlib
 import io
 import json
 import os
@@ -86,7 +87,7 @@ CHILD
                 e.invocation(chosen, 'docker', t.Prepared(self.checkout, self.identity),
                               self.network, self.paths, 'arm64')
 
-    def test_release_uses_shared_executor_only_after_code_policy_gate(self):
+    def test_release_executes_verified_helper_through_shared_executor(self):
         artifact = self.checkout / 'contabase-linux-arm64.tar.gz'
         artifact.write_bytes(b'synthetic artifact')
         checksums = self.checkout / 'checksums.txt'
@@ -101,13 +102,14 @@ CHILD
         directories = e.Paths(self.root / 'bundle', self.root / 'data', self.root / 'config')
         command = e.invocation(self.chosen, 'release', t.Prepared(self.checkout, identity),
                                self.network, directories, 'arm64')
-        with self.assertRaisesRegex(c.Rejected, 'independente'):
-            e.dispatch(command, 'release')
-        # Unit fixture only; production exposes no flag or environment bypass.
-        with patch.dict(e.METHOD_BLOCKS, {'source': 'blocked'}, clear=True), redirect_stdout(io.StringIO()) as output:
+        # Release passed its independent gate; it now dispatches directly.
+        # Source remains blocked by METHOD_BLOCKS with no bypass flag.
+        with redirect_stdout(io.StringIO()) as output:
             e.dispatch(command, 'release')
         self.assertIn('systemctl restart contabase', output.getvalue())
         self.assertIn(str(directories.config / 'contabase.env'), output.getvalue())
+        with patch.dict(os.environ, {'CONTABASE_FORCE': '1'}), self.assertRaisesRegex(c.Rejected, 'Source Bootstrap bloqueado'):
+            e.dispatch(command, 'source')
 
     def test_process_options_disallow_shell_and_interactive_input(self):
         command = self.command()
@@ -198,12 +200,32 @@ class AdmissionBoundaryTests(unittest.TestCase):
                 self.execute(self.flags('docker'))
         dispatch.assert_not_called()
 
-    def test_release_and_source_block_before_payload_download(self):
-        for method in ('release', 'source'):
-            with self.subTest(method=method), patch.object(t, 'prepare') as prepare:
-                with self.assertRaisesRegex(c.Rejected, 'Bootstrap bloqueado'):
-                    self.execute(self.flags(method))
-                prepare.assert_not_called()
+    def test_source_blocks_before_payload_download(self):
+        with patch.object(t, 'prepare') as prepare:
+            with self.assertRaisesRegex(c.Rejected, 'Bootstrap bloqueado'):
+                self.execute(self.flags('source'))
+            prepare.assert_not_called()
+
+    def test_release_admitted_reaches_dispatch_after_three_read_only_checks(self):
+        def prepare(_net, _manifest, _chosen, _method, _arch, root):
+            artifact = b'synthetic artifact'
+            payload_sha = hashlib.sha256(artifact).hexdigest()
+            checksums = (payload_sha + '  contabase-linux-arm64.tar.gz\n').encode()
+            (root / 'contabase-linux-arm64.tar.gz').write_bytes(artifact)
+            (root / 'checksums.txt').write_bytes(checksums)
+            (root / 'lib').mkdir()
+            (root / 'lib/contabase-bootstrap-adapter.sh').write_text('# synthetic\n')
+            (root / 'lib/contabase-update-wrapper.sh').write_text('# synthetic\n')
+            (root / 'install-contabase-release.sh').write_text('#!/bin/bash\nexit 0\n')
+            return t.Prepared(root, {'version': fixtures.VERSION, 'channel': 'beta',
+                                     'asset': 'contabase-linux-arm64.tar.gz', 'platform': 'linux/arm64',
+                                     'payload_sha256': e.digest_file(root / 'contabase-linux-arm64.tar.gz'),
+                                     'checksums_sha256': e.digest_file(root / 'checksums.txt')})
+        with patch.object(t, 'prepare', side_effect=prepare), patch.object(e, 'dispatch') as dispatch:
+            result, output = self.execute(self.flags('release'))
+        self.assertEqual(result, 0)
+        dispatch.assert_called_once()
+        self.assertEqual(dispatch.call_args[0][1], 'release')
 
     def test_published_only_catalog_never_reaches_dispatch(self):
         self.net.catalog['releases'][0]['state'] = 'published'

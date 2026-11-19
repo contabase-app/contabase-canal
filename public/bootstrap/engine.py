@@ -146,7 +146,7 @@ def select_version(args, manifest, catalog, console):
 
 
 def method_menu(console):
-    print('Como deseja instalar?\n1) Docker — exige admissão por versão e arquitetura.\n2) Binário Linux — Bootstrap bloqueado pelo gate independente Release.\n3) Código-fonte — Bootstrap indisponível; Source legado é um fluxo separado.\n4) Voltar.')
+    print('Como deseja instalar?\n1) Docker — exige admissão por versão e arquitetura.\n2) Binário Linux — bundle Release autenticado com systemd.\n3) Código-fonte — Bootstrap indisponível; Source legado é um fluxo separado.\n4) Voltar.')
     answer = console.ask('Opção:')
     c.require(answer in ('1', '2', '3', '4'), 'opção de método inválida')
     return {'1': 'docker', '2': 'release', '3': 'source', '4': None}[answer]
@@ -496,10 +496,10 @@ def invocation(chosen, method, prepared, network, directories, arch):
     return Invocation(('bash', str(helper)), root, environment)
 
 
-# Release activation requires its independent B8-4C gate and installation evidence.
-# A catalog entry alone cannot enable it. Source has no supported updater.
+# Release activation passed its independent gate on 2026-11-19: standalone and
+# guided installation evidence exists for beta.9 (umask 022) and for the patched
+# installer under umask 077. Source has no supported updater and stays blocked.
 METHOD_BLOCKS = {
-    'release': 'Release Bootstrap bloqueado: validação independente e evidências de instalação pendentes',
     'source': 'Source Bootstrap bloqueado: sem contrato de atualização suportado; use Source legado separadamente',
 }
 
@@ -602,9 +602,9 @@ def main(argv=None, net=None, console=None, probe=None, environ=None):
                                              'release': 'bundle, configuração protegida, dados e unit systemd',
                                              'source': 'checkout persistente, build, bundle, configuração protegida, dados e unit systemd'}[method]),
             ('Homologação do método', {'docker': 'execução exige catálogo homologado e identidade oficial verificada; E2E final pendente',
-                                       'release': METHOD_BLOCKS['release'],
+                                       'release': 'catálogo homologado e identidade oficial verificada; instalação guiada homologada',
                                        'source': METHOD_BLOCKS['source']}[method]),
-            ('Estado atual', 'Docker condicionado à admissão; Release e Source Bootstrap possuem bloqueios específicos')):
+            ('Estado atual', 'Docker condicionado à admissão; Source Bootstrap permanece bloqueado por contrato')):
         print('  ' + label + ': ' + str(value))
     if args.plan:
         print('Plano concluído. Não é prova de instalação ou homologação; nenhum payload foi baixado.')

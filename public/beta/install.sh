@@ -31,7 +31,7 @@ download() {
 }
 download contract.py 17b6afb95dccd5b50db8e3ba1da73696358124d34240908c09f2c5f077de48f1
 download transport.py 6a5270f42451054935f99062d420d153897e17d107f1499da5619ff6a36d297e
-download engine.py 28e89df9ed61636f7e232951d5afce4ce57afab17d323d47bf51f13cfd2040c3
+download engine.py cde40974d3d2d7d642ef94c9591701fb98d58f3017e41ae46debb489decf28d6
 python3 -E -s -B "$temporary/engine.py" --entry-channel beta "$@" <&0 &
 child=$!
 result=0
