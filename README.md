@@ -72,19 +72,6 @@ Abra <http://127.0.0.1:8787/>. A central de instalação fica em `/setup/` e a d
 
 `contabase.pages.dev` é o destino público. `get-contabase.pages.dev` permanece operacional para compatibilidade.
 
-## Estrelas do GitHub
-
-A landing e a central de instalação mostram a contagem de estrelas do repositório público sem chamar o GitHub a partir do navegador. O valor fica em [`public/github.json`](public/github.json), atualizado pelo workflow `.github/workflows/github-stars.yml` uma vez por dia.
-
-Para atualizar manualmente:
-
-```bash
-python3 scripts/github/update_stars.py --check   # valida o snapshot atual
-python3 scripts/github/update_stars.py           # consulta a API e grava se mudou
-```
-
-O workflow usa o `GITHUB_TOKEN` do próprio Actions e só faz commit quando a contagem de estrelas muda.
-
 ## Notas da versão em `/setup`
 
 Hoje a central `/setup` é dedicada ao canal **Beta**. A seção **Novidades da versão** lê [`public/channels/beta-notes.json`](public/channels/beta-notes.json), um snapshot editorial curado e validado pelo workflow `.github/workflows/release-notes.yml`; o workflow não reescreve o arquivo automaticamente. O navegador não chama o GitHub.

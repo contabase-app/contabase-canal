@@ -80,7 +80,6 @@ class StaticContentTests(unittest.TestCase):
             PUBLIC / "channels" / "beta-notes.json",
             PUBLIC / "assets" / "setup.js",
             PUBLIC / "assets" / "demo-preview.js",
-            PUBLIC / "assets" / "github-stars.js",
         )
         for path in paths:
             self.assertNotIn("\u2014", read(path), str(path))

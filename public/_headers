@@ -59,9 +59,6 @@
 /channels/beta-notes.json
   Cache-Control: public, max-age=600
 
-/github.json
-  Cache-Control: public, max-age=600
-
 /beta/install.sh
   X-Robots-Tag: noindex
 

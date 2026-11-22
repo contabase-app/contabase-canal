@@ -62,21 +62,6 @@ function startServer() {
   });
 }
 
-async function stubStarsSnapshot(context) {
-  await context.route("**/github.json", (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        schema_version: 1,
-        repository: "contabase-app/contabase",
-        stars: 1234,
-        updated_at: "2026-11-04T00:00:00Z"
-      })
-    })
-  );
-}
-
 async function stubReleaseNotes(context) {
   await context.route("**/channels/beta-notes.json", (route) =>
     route.fulfill({
@@ -162,7 +147,6 @@ try {
     viewport: { width: 1440, height: 1000 },
     permissions: ["clipboard-read", "clipboard-write"]
   });
-  await stubStarsSnapshot(context);
   await stubReleaseNotes(context);
   const page = await context.newPage();
   page.on("console", (message) => {
@@ -172,13 +156,8 @@ try {
 
   await page.goto(origin + "/", { waitUntil: "networkidle" });
   await waitForVersion(page, betaVersion);
-  await page.waitForFunction(() => {
-    const node = document.querySelector(".lp-header-github [data-github-stars-count]");
-    return node && node.textContent.trim() === "1.234";
-  });
-  assert.equal(await page.locator(".lp-header-github [data-github-stars]").getAttribute("hidden"), null);
-  assert.match(await page.locator(".lp-header-github").getAttribute("aria-label"), /1\.234 estrelas/);
-  assert.equal(await page.locator("[data-github-stars]").count(), 2);
+  assert.equal(await page.locator(".lp-header-github").isVisible(), true);
+  assert.equal(await page.locator("[data-github-stars]").count(), 0);
   assert.equal(await page.locator("[data-beta-date]").count(), 0);
   assert.equal(await page.locator("[data-stable-version]").count(), 0);
   assert.equal(await page.locator("[data-stable-name]").count(), 0);
@@ -228,11 +207,7 @@ try {
 
   await page.goto(origin + "/setup", { waitUntil: "networkidle" });
   await waitForVersion(page, betaVersion);
-  await page.waitForFunction(() => {
-    const node = document.querySelector(".lp-header-github [data-github-stars-count]");
-    return node && node.textContent.trim() === "1.234";
-  });
-  assert.equal(await page.locator("[data-github-stars]").count(), 2);
+  assert.equal(await page.locator("[data-github-stars]").count(), 0);
   assert.notEqual((await page.locator("[data-beta-date]").first().textContent()).trim(), "consultando data...");
   assert.equal(await page.title(), "Instalação Beta | ContaBase");
   assert.equal((await page.locator("a[href='#novidades']").first().textContent()).trim(), "Novidades da versão");
@@ -364,7 +339,6 @@ try {
     colorScheme: "dark",
     viewport: { width: 1440, height: 900 }
   });
-  await stubStarsSnapshot(darkContext);
   const darkPage = await darkContext.newPage();
   await darkPage.goto(origin + "/setup", { waitUntil: "networkidle" });
   await waitForVersion(darkPage, betaVersion);
@@ -407,7 +381,6 @@ try {
   await noJsContext.close();
 
   const manifestContext = await browser.newContext({ colorScheme: "light" });
-  await stubStarsSnapshot(manifestContext);
   const manifestPage = await manifestContext.newPage();
   await manifestPage.route("**/channels/beta.json", (route) => route.fulfill({ status: 500, body: "unavailable" }));
   await manifestPage.goto(origin + "/setup", { waitUntil: "networkidle" });
@@ -418,7 +391,6 @@ try {
   await manifestContext.close();
 
   const dynamicContext = await browser.newContext({ colorScheme: "light" });
-  await stubStarsSnapshot(dynamicContext);
   const dynamicPage = await dynamicContext.newPage();
   await dynamicPage.route("**/channels/beta.json", (route) => route.fulfill({
     status: 200,
@@ -445,7 +417,6 @@ try {
   await dynamicContext.close();
 
   const stableContext = await browser.newContext({ colorScheme: "light" });
-  await stubStarsSnapshot(stableContext);
   await stubReleaseNotes(stableContext);
   const stablePage = await stableContext.newPage();
   await stablePage.route("**/channels/stable.json", (route) => route.fulfill({
@@ -469,14 +440,6 @@ try {
   assert.ok((await stablePage.locator("[data-beta-release-link]").getAttribute("href")).endsWith("/releases/tag/" + betaVersion));
   await stableContext.close();
 
-  const starsErrorContext = await browser.newContext({ colorScheme: "light" });
-  await starsErrorContext.route("**/github.json", (route) => route.fulfill({ status: 500, body: "unavailable" }));
-  const starsErrorPage = await starsErrorContext.newPage();
-  await starsErrorPage.goto(origin + "/", { waitUntil: "networkidle" });
-  assert.equal(await starsErrorPage.locator("[data-github-stars]").first().isHidden(), true);
-  assert.equal(await starsErrorPage.locator(".lp-header-github [data-github-stars]").first().isHidden(), true);
-  await starsErrorContext.close();
-
   const notesErrorContext = await browser.newContext({ colorScheme: "light" });
   await notesErrorContext.route("**/channels/beta-notes.json", (route) => route.fulfill({ status: 500, body: "unavailable" }));
   const notesErrorPage = await notesErrorContext.newPage();
@@ -493,10 +456,6 @@ try {
   assert.match(await page.locator("#bootstrap-code").textContent(), /contabase\.pages\.dev/);
   assert.equal(await page.locator(".lp-header-install").count(), 1);
   assert.equal(await page.locator(".lp-footer-grid").count(), 1);
-  await page.waitForFunction(() => {
-    const node = document.querySelector(".lp-header-github [data-github-stars-count]");
-    return node && node.textContent.trim() === "1.234";
-  });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + "/404.html", { waitUntil: "networkidle" });

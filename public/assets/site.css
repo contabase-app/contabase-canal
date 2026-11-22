@@ -318,7 +318,6 @@ code {
 
 .desktop-nav a.nav-support:hover,
 .mobile-nav a.nav-support:hover {
-  background: transparent;
   color: var(--accent-strong);
 }
 

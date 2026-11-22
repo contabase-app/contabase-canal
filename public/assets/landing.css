@@ -81,28 +81,29 @@ html:not(.js) .lp-channel-panel + .lp-channel-panel {
   height: 16px;
 }
 
-.lp-header .lp-stars {
+.lp-header-github {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  gap: 3px;
-  margin-left: 3px;
-  padding-left: 8px;
-  border-left: 1px solid var(--border);
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 9px;
   color: var(--muted);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  line-height: 1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition), background var(--transition);
 }
 
-.lp-header .lp-stars .lp-icon {
-  width: 12px;
-  height: 12px;
-  color: var(--warning);
+.lp-header-github:hover {
+  background: var(--surface-hover);
+  color: var(--text);
 }
 
-.lp-header .lp-stars[hidden] {
-  display: none;
+.lp-header-github .lp-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
 }
 
 .lp-header .desktop-nav a {
@@ -1783,21 +1784,6 @@ section[id] {
 .lp-demo-shell:hover .lp-demo-browser,
 .lp-demo-shell:hover .lp-demo-phone {
   transform: translateY(-2px);
-}
-
-.lp-stars:not([hidden]) {
-  animation: lp-star-pop 380ms var(--ease-out) both;
-}
-
-@keyframes lp-star-pop {
-  from {
-    opacity: 0;
-    transform: translateY(2px) scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

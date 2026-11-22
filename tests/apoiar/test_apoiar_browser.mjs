@@ -38,7 +38,7 @@ function buildArtifact() {
   fs.cpSync(path.join(root, "public", "assets"), path.join(temp, "public", "assets"), {
     recursive: true
   });
-  for (const file of ["favicon.ico", "github.json"]) {
+  for (const file of ["favicon.ico"]) {
     const source = path.join(root, "public", file);
     if (fs.existsSync(source)) fs.copyFileSync(source, path.join(temp, "public", file));
   }

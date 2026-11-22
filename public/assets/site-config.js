@@ -16,7 +16,6 @@
     installerContractsFrom: "v1.0.0-beta.8",
     betaManifest: "/channels/beta.json",
     stableManifest: "/channels/stable.json",
-    starsManifest: "/github.json",
     releaseNotesManifest: "/channels/beta-notes.json",
     releasesUrl: "https://github.com/contabase-app/contabase/releases",
     repositoryUrl: "https://github.com/contabase-app/contabase"
