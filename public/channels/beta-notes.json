@@ -1,31 +1,207 @@
 {
   "schema_version": 1,
   "channel": "beta",
-  "version": "v1.0.0-beta.10",
-  "title": "v1.0.0-beta.10",
-  "headline": "## ContaBase v1.0.0-beta.10",
-  "published_at": "2026-11-19T15:01:47Z",
-  "html_url": "https://github.com/contabase-app/contabase/releases/tag/v1.0.0-beta.10",
+  "version": "v1.0.0-beta.11",
+  "title": "v1.0.0-beta.11",
+  "headline": "A Beta 11 integra o patrimônio das contas de investimento ao Dashboard e ao módulo de Investimentos. O Dashboard passa a usar uma única avaliação efetiva por conta, com fonte identificada e fallback explícito quando a conferência não permite usar o valor atualizado dos investimentos. A carteira ganha indicadores consolidados, distribuição por conta e por tipo, filtros, agrupamentos e ações rápidas, além do acabamento visual e responsivo.",
+  "published_at": "2026-12-07T01:56:21Z",
+  "html_url": "https://github.com/contabase-app/contabase/releases/tag/v1.0.0-beta.11",
   "items": [
     {
       "label": "",
-      "text": "A Beta 10 corrige a falha de permissões da distribuição binária que afetava a atualização sob umask restritivo. O instalador e o updater Release passam a normalizar a árvore do bundle em staging e a comprovar o acesso do usuário systemd não-root antes de parar o serviço ou substituir o runtime. Não há alteração de regra financeira, schema, autenticação da aplicação, RBAC, workspace ou interface."
+      "text": "A integração é patrimonial e não financeira: posições, valorizações e fechamentos não criam receita, despesa, transferência ou movimentação de saldo. accounts.current_balance permanece a fonte financeira operacional. Dashboard e Investimentos usam o mesmo resolvedor, então o valor efetivo de cada conta é o mesmo nas duas telas."
     },
     {
       "label": "",
-      "text": "Candidata em preparação"
+      "text": "Destaques"
+    },
+    {
+      "label": "Preferência e conferência por conta",
+      "text": "PATRIMONY é o padrão; FINANCIAL é uma escolha explícita. A confirmação dos investimentos é append-only, com evidência canônica, token, data efetiva e autoria."
+    },
+    {
+      "label": "Valor ajustado",
+      "text": "aportes elegíveis, estornos e resgates conciliados entram na avaliação sem reescrever a posição selada. Cada fechamento registra as decisões das operações e o token de concorrência."
+    },
+    {
+      "label": "Posições legadas reconhecidas",
+      "text": "posições importadas da Beta 10 sem fechamento permanecem utilizáveis quando a avaliação é comprovável. Operações anteriores já representadas são automáticas, aportes posteriores ajustam o valor e apenas mesma data ou retroativos exigem confirmação."
+    },
+    {
+      "label": "Fallback identificado",
+      "text": "quando a conferência não permite usar o valor atualizado dos investimentos, o Dashboard mantém o saldo registrado na conta e explica o motivo. A posição individual e a distribuição por tipo continuam visíveis, sem somar as duas bases."
+    },
+    {
+      "label": "Avaliação na conta",
+      "text": "a seção “Avaliação da conta” em Configurações → Contas e a central “Revisar contas de investimento” compartilham a mesma configuração, mostram preferência, fonte efetiva, patrimônio, conferência e pendências."
+    },
+    {
+      "label": "Aviso acionável",
+      "text": "contas com aplicações e preferência pelo valor atualizado que ainda usam saldo registrado na conta aparecem em um aviso discreto com “Revisar contas”; escolhas explícitas por saldo registrado na conta são respeitadas."
+    },
+    {
+      "label": "Indicadores reorganizados",
+      "text": "Patrimônio investido, Valorização, Valor no Dashboard e Capital aplicado, nesta ordem."
+    },
+    {
+      "label": "Carteira consolidada",
+      "text": "capital aplicado, valorização nominal e percentual quando comparáveis, distribuição por conta e tipo, busca sem acentos, filtros por conta, tipo e status, agrupamentos, ordenação e ações rápidas."
+    },
+    {
+      "label": "Dashboard sem limitador",
+      "text": "a lista de contas elegíveis deixa de ser truncada; não há “Ver todas”, paginação ou expansão nessa lista."
+    },
+    {
+      "label": "Tipos preservados",
+      "text": "tipos predefinidos, personalizados e legados mantêm o texto original na migration e no seletor do formulário de edição. A reclassificação manual é permitida e não altera saldos, aportes, resgates ou posições."
+    },
+    {
+      "label": "Confirmação apenas quando ambígua",
+      "text": "o formulário de posição só pergunta “O valor informado já inclui este aporte?” para operações na mesma data ou registradas retroativamente. Aplicação inicial e aportes anteriores já registrados são automáticos; nenhuma opção é pré-selecionada."
     },
     {
       "label": "",
-      "text": "Esta versão ainda não foi publicada nem homologada. A tag, a GitHub Release, os artifacts, a imagem GHCR e o canal só podem avançar após os gates e autorizações próprios."
+      "text": "Alterações de interface"
+    },
+    {
+      "label": "Configurações de Contas compactas",
+      "text": "a listagem usa linhas com indicador patrimonial discreto, criação e edição em drawer lateral, ações secundárias em menu contextual e arquivadas recolhíveis. A configuração avançada permanece na edição da conta."
+    },
+    {
+      "label": "Revisão de contas progressiva",
+      "text": "contas regularizadas mostram apenas o valor utilizado no Dashboard, o estado patrimonial e Configurar; contas em revisão mostram a pendência e um caminho direto para o registro responsável. Conferência e desfazer conferência aparecem somente quando aplicáveis."
+    },
+    {
+      "label": "Resumo sem indicador redundante",
+      "text": "quando o patrimônio investido e o valor no Dashboard coincidem e as contas estão regularizadas, o resumo exibe “Valor atualizado no Dashboard” junto ao patrimônio e oculta o indicador duplicado. A distribuição identifica a base de cada visão."
+    },
+    {
+      "label": "Linguagem de investimentos padronizada",
+      "text": "a interface passa a usar Atualizar valor, Data de referência, Valor atual, Valor do investimento, Tipo de resgate, Data do resgate, Aplicações que serão resgatadas, Capital resgatado, Tributação, Nota de negociação, Detalhes deste aporte e Saldo a conferir."
+    },
+    {
+      "label": "Resgate simplificado",
+      "text": "o formulário separa tipo, data, valor recebido, aplicações, capital resgatado opcional e observações. Com uma única aplicação selecionada, o valor recebido total é usado automaticamente; com várias, a distribuição é explícita e validada. Resgate total encerra apenas as aplicações selecionadas."
+    },
+    {
+      "label": "Listagem por grupos",
+      "text": "cada tipo ou conta forma um bloco recolhível com quantidade, patrimônio, valorização monetária e percentual e participação na carteira. Os subtotais indicam se representam a carteira inteira ou apenas o que está exibido."
+    },
+    {
+      "label": "Composição do patrimônio",
+      "text": "as duas barras independentes foram substituídas por uma composição única de capital aplicado e valorização, com tratamento próprio para perdas e indisponibilidade. A participação da valorização no patrimônio é distinta da valorização percentual sobre o capital."
+    },
+    {
+      "label": "Valorização por tipo",
+      "text": "gráfico compacto de barras horizontais com referência zero, escala comum e percentual agregado sobre o capital comparável, sem média simples."
+    },
+    {
+      "label": "Resumo com datas de referência",
+      "text": "o resumo mostra a data ou o intervalo das posições, redistribui as larguras quando há três indicadores e não sugere atualização em tempo real."
+    },
+    {
+      "label": "Revisão de contas refinada",
+      "text": "contas conferidas mostram um único valor e o estado Investimentos conferidos; quando nenhuma precisa de revisão, a mensagem é “Todas as contas de investimento estão conferidas.” A configuração avançada permanece recolhida."
+    },
+    {
+      "label": "Dashboard com comunicação mais precisa",
+      "text": "percentuais da composição usam a mesma precisão, as linhas de investimento usam identificação compacta da fonte e o texto esclarece que o Saldo total inclui contas e investimentos, não apenas dinheiro disponível."
+    },
+    {
+      "label": "Metas modernizadas",
+      "text": "o resumo apresenta “Gastos nas metas”, “Disponível nas metas” e “Limite total” quando as coberturas não se sobrepõem, com decaimento automático para o resumo simples na sobreposição; os cartões trazem “Disponível neste mês”, barra de “Limite utilizado” com percentual à direita e rodapé Utilizado/Limite mensal."
+    },
+    {
+      "label": "",
+      "text": "Percentual único entre Metas e Dashboard: o percentual exibido é arredondado por um helper compartilhado (R$ 462,50 de R$ 1.800,00 mostra 26% nas duas telas), com os critérios de cor e seus limiares preservados sobre o valor exato."
+    },
+    {
+      "label": "Investimentos responsivos no mobile",
+      "text": "patrimônio em largura integral, valorização e capital aplicado lado a lado quando há espaço, “Valor no Dashboard” em linha própria, gráfico centralizado e legenda em lista, com filtros, grupos e registros adaptados ao toque."
+    },
+    {
+      "label": "Detalhe do investimento",
+      "text": "nome em destaque, valor atual como indicador principal, valorização subordinada, capital aplicado e rodapé com data de referência e composição; evolução, aportes e resgates em blocos expansíveis com todos os metadados; menu contextual com ações administrativas e justificativas acessíveis por teclado e toque; fechamento do menu e retorno de foco ao abrir formulários."
+    },
+    {
+      "label": "Privacidade no detalhe",
+      "text": "o modo global também mascara os valores do resumo, histórico, aportes, resgates e blocos expansíveis."
     },
     {
       "label": "",
       "text": "Correções"
     },
     {
-      "label": "Permissões do bundle",
-      "text": "diretórios são normalizados para 0755, arquivos para 0644 e binários/wrapper para 0755, independentemente do umask herdado, e symlinks são rejeitados antes do swap. Preflight do usuário do serviço: runuser comprova a travessia dos ancestrais, o acesso ao diretório, a leitura de VERSION, assets e templates, a execução do binário e o cd no bundle antes da parada. Runtime anterior preservado: falha de staging aborta antes de parar o serviço; o bundle anterior permanece intacto e o staging é removido pelo trap. Estado após healthcheck: contabase.env e install-state.env continuam sendo publicados somente depois de restart, healthcheck e verificação do runtime. Regressão: novos testes cobrem umasks 022/027/077, rejeição de symlink, ordem staging → parada e o fluxo systemd completo Beta 7 → Beta 9 com usuário não-root."
+      "label": "",
+      "text": "Renderização do detalhe de Investimentos: corrigida a interrupção da página causada pelo uso da função index do template sobre a lista de posições; os estados de zero, uma e múltiplas posições voltam a renderizar."
+    },
+    {
+      "label": "Aplicações encerradas na conferência",
+      "text": "aplicações legadas integralmente resgatadas ou arquivadas sem patrimônio remanescente deixam de bloquear a conferência das demais aplicações da conta. O reconhecimento exige lote RESGATADA, data de encerramento, última posição na data do encerramento e resgate com alocações que representam o valor recebido; igualdade isolada entre posição e resgate não é prova suficiente. Posição remanescente, compra posterior à última posição ou informação insuficiente continua exigindo regularização. Nenhum encerramento, settlement ou movimentação é fabricado."
+    },
+    {
+      "label": "",
+      "text": "Posições manuais da Beta 10 sem fechamento não ficam mais indiscriminadamente indisponíveis após a importação; a leitura reconhece a observação histórica, ajusta aportes posteriores e mantém resgates sem C2A indisponíveis."
+    },
+    {
+      "label": "",
+      "text": "Tipos legados e personalizados usam o seletor na edição, preservam o texto original e só mudam com reclassificação explícita."
+    },
+    {
+      "label": "",
+      "text": "Salvar “valor atualizado dos investimentos” não confirma conferência; o feedback explica quando o Dashboard continua no saldo registrado na conta e a central lista as pendências reais."
+    },
+    {
+      "label": "",
+      "text": "O formulário de novo aporte reutiliza o padrão visual do cadastro e mantém as condições específicas da compra."
+    },
+    {
+      "label": "",
+      "text": "Estorno de compra posterior à posição não reduz o patrimônio duas vezes."
+    },
+    {
+      "label": "",
+      "text": "Recibo de transferência C2A legítimo não invalida a conferência."
+    },
+    {
+      "label": "",
+      "text": "Settlement C2A parcial atualiza a evidência do fechamento sem alterar a posição selada."
+    },
+    {
+      "label": "",
+      "text": "Aplicações canceladas não compõem patrimônio ativo, capital ativo ou contadores."
+    },
+    {
+      "label": "",
+      "text": "Estornos e cancelamentos históricos não bloqueiam permanentemente nova confirmação dos investimentos."
+    },
+    {
+      "label": "",
+      "text": "Arredondamento de percentual negativo é simétrico (-8,00%, não -7,99%)."
+    },
+    {
+      "label": "",
+      "text": "Resgate rejeita data anterior a posição válida passada, ignorando posição futura legada."
+    },
+    {
+      "label": "",
+      "text": "Formulário de posição exige decisão explícita para operações ambíguas e rejeita token de operações concorrente."
+    },
+    {
+      "label": "",
+      "text": "Importação de backups antigos em conexões lentas: a rota administrativa estende leitura e resposta para 15 minutos, acima dos timeouts globais de 60 s e 120 s. Backups de schema 83 (Beta 10/9/8) e 84 são aceitos; versões futuras, arquivos corrompidos e uploads interrompidos são rejeitados sem alterar o banco. O limite de 50 MiB e o modo legado explícito permanecem."
+    },
+    {
+      "label": "",
+      "text": "Metas com metas simultâneas em categoria pai e filha não somam mais o lançamento da interseção duas vezes no resumo consolidado: cada lançamento elegível entra uma única vez, e cada cartão preserva o consumo próprio."
+    },
+    {
+      "label": "",
+      "text": "Pagamentos e estornos de pagamento de fatura não entram na apuração de limites em Metas, seguindo a mesma regra de competência do Dashboard."
+    },
+    {
+      "label": "",
+      "text": "A confirmação de pagamento na edição de lançamentos passou a usar um único campo de data com rótulo dinâmico: o lançamento pendente mostra a data de vencimento e, ao marcar como pago, o mesmo campo vira \"Data de pagamento\", preenchido automaticamente com a data civil atual e editável. Pagamento imediato, retroativo ou agendamento futuro preservam a competência e o vencimento, movimentam o saldo uma única vez na data escolhida e, em séries e parcelamentos, aplicam-se apenas à ocorrência escolhida. A confirmação rápida pela listagem permanece inalterada."
     },
     {
       "label": "",
@@ -33,7 +209,23 @@
     },
     {
       "label": "",
-      "text": "Confirme a disponibilidade da tag v1.0.0-beta.10, da GitHub Release e dos artefatos do método escolhido antes de instalar. Release binário em LXC/VPS com systemd: helper da tag a partir de um checkout completo, com artifacts amd64/arm64 e verificação de checksums.txt. Docker: imagem ghcr.io/contabase-app/contabase:v1.0.0-beta.10 por tag, após publicação e homologação. Source: build local com Go/Node. Use uma versão fixa; não use main, beta, dev, stable ou latest como versão de instalação."
+      "text": "Confirme a disponibilidade da tag v1.0.0-beta.11, da GitHub Release e dos artefatos do método escolhido antes de instalar."
+    },
+    {
+      "label": "Release binário em LXC/VPS com systemd",
+      "text": "helper da tag a partir de um checkout completo, com artifacts amd64/arm64 e verificação de checksums.txt."
+    },
+    {
+      "label": "Docker",
+      "text": "imagem ghcr.io/contabase-app/contabase:v1.0.0-beta.11 por tag."
+    },
+    {
+      "label": "Source",
+      "text": "build local com Go/Node."
+    },
+    {
+      "label": "",
+      "text": "Use uma versão fixa; não use main, beta, dev, stable ou latest como versão de instalação."
     },
     {
       "label": "",
@@ -41,7 +233,19 @@
     },
     {
       "label": "",
-      "text": "v1.0.0-beta.9 ou v1.0.0-beta.8 (schema 83) → v1.0.0-beta.10: nenhuma migration, nenhuma reescrita de dados. v1.0.0-beta.7 (schema 82) → v1.0.0-beta.10: a migration 83 é aplicada uma vez na inicialização, com backup pré-migration verificável. Docker por tag, updater Release autenticado e update Source por tag continuam suportados; flock é obrigatório nos caminhos que o exigem. Faça backup antes de atualizar. Não há downgrade automático após o schema 83."
+      "text": "v1.0.0-beta.10, v1.0.0-beta.9 ou v1.0.0-beta.8 (schema 83) → v1.0.0-beta.11: a migration 84 é aplicada uma vez na inicialização, com backup pré-migration verificável."
+    },
+    {
+      "label": "",
+      "text": "v1.0.0-beta.7 (schema 82) → v1.0.0-beta.11: as migrations 83 e 84 são aplicadas uma vez."
+    },
+    {
+      "label": "",
+      "text": "Docker por tag, updater Release autenticado e update Source por tag continuam suportados; flock é obrigatório nos caminhos que o exigem."
+    },
+    {
+      "label": "",
+      "text": "Faça backup antes de atualizar e teste o restore. Não há downgrade automático após o schema 84."
     },
     {
       "label": "",
@@ -49,16 +253,48 @@
     },
     {
       "label": "",
-      "text": "Schema 83, sem migration nova. Nenhuma alteração em saldo, faturas, cartões, pagamentos, recorrências, Investimentos, autenticação, RBAC ou isolamento por workspace_id. Instalações novas continuam com CONTABASE_FEATURE_INVESTMENTS=false; atualizações preservam a configuração existente."
+      "text": "Schema 84, com migration 84 aplicada uma única vez a partir do schema 83."
+    },
+    {
+      "label": "",
+      "text": "A migration não reescreve tipos, saldos, aportes, resgates, posições ou lançamentos existentes."
+    },
+    {
+      "label": "",
+      "text": "Nenhuma alteração em faturas, pagamentos, recorrências, transferências, autenticação, RBAC ou isolamento por workspace_id."
+    },
+    {
+      "label": "",
+      "text": "Instalações novas continuam com CONTABASE_FEATURE_INVESTMENTS=false; atualizações preservam a configuração existente."
     },
     {
       "label": "",
       "text": "Limitações"
     },
     {
-      "label": "A Beta 10 é uma candidata",
-      "text": "estas notas não comprovam publicação, artifacts, GHCR, canal ou homologação operacional. O Release Bootstrap permanece desabilitado até a homologação da Beta 10 e a publicação do canal em gate separado. A migration 83 é irreversível por down migration; o rollback exige restore explícito do snapshot pré-migration. A pendência herdada da Beta 7 sobre recorrências legadas permanece aberta. Testes manuais com leitor de tela e Safari/WebKit não foram executados nesta versão."
+      "label": "",
+      "text": "A migration 84 é irreversível por down migration; o rollback exige restore explícito do snapshot pré-migration e descarta gravações posteriores."
+    },
+    {
+      "label": "",
+      "text": "A evolução patrimonial de 30 dias permanece indisponível quando a fonte histórica não é comprovável."
+    },
+    {
+      "label": "",
+      "text": "Resgates sem C2A aplicado permanecem em fallback FINANCIAL identificado."
+    },
+    {
+      "label": "",
+      "text": "O fluxo C2A completo é coberto por testes automatizados; não há cenário C2A interativo incluído nesta versão."
+    },
+    {
+      "label": "",
+      "text": "Testes manuais com leitor de tela, Safari/WebKit e HTMX interativo permanecem pendentes."
+    },
+    {
+      "label": "",
+      "text": "A pendência herdada da Beta 7 sobre recorrências legadas permanece aberta."
     }
   ],
-  "updated_at": "2026-11-19T17:26:24Z"
+  "updated_at": "2026-12-07T01:58:17Z"
 }
