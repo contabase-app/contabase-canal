@@ -2,6 +2,40 @@
   "releases": [
     {
       "channel": "beta",
+      "commit": "ed91d6aefd3790c3647df13aa929a156b44d65c1",
+      "methods": {
+        "docker": {
+          "amd64": {
+            "evidence_id": "beta12-docker-20261218-amd64",
+            "index_sha256": "c29e175d2299a01a18886a64525b34fe79d840515685f7d7f94ef391047c1152",
+            "payload_sha256": "c5b28ad5fbbde8b5e2518a5a17e43e45bb03f2bfc29184e4ebf59672931fd691"
+          },
+          "arm64": {
+            "evidence_id": "beta12-docker-20261218-arm64",
+            "index_sha256": "c29e175d2299a01a18886a64525b34fe79d840515685f7d7f94ef391047c1152",
+            "payload_sha256": "e97c5c1171482d2f7c32be417226824e32c09eb034d4864e0b4572b9a82a65ff"
+          }
+        },
+        "release": {
+          "amd64": {
+            "checksums_sha256": "398edd3c8b6a7a80e47877b29e45d9c0e07ce7fd3ace9954d10f5d113fae43a9",
+            "evidence_id": "beta12-release-20261218-amd64",
+            "payload_sha256": "016d035a8f9f629364f68a219801f54169b8fb38e511ec44eced7521d88248d6"
+          },
+          "arm64": {
+            "checksums_sha256": "398edd3c8b6a7a80e47877b29e45d9c0e07ce7fd3ace9954d10f5d113fae43a9",
+            "evidence_id": "beta12-release-20261218-arm64",
+            "payload_sha256": "5298b8945aad16e26ee44440229518e9e29622f67365e5a1a4da0e343d13b4fe"
+          }
+        }
+      },
+      "published_at": "2026-12-18T19:26:59Z",
+      "state": "homologated",
+      "updater_manifest_sha256": "d15e5e1778666b3835584c3678118f4d0f873fb2510340bf41d5cfa2a189f303",
+      "version": "v1.0.0-beta.12"
+    },
+    {
+      "channel": "beta",
       "commit": "bd0442a81bf6241606ebe385cca164a6bee27e81",
       "methods": {
         "docker": {
